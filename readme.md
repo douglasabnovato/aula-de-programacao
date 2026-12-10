@@ -18,15 +18,15 @@ O painel de ensino da ByteClass: 7 módulos e 70 aulas, com teoria, desafio e pr
 
 As telas são de 24/11/2026, do build da `developer/sprint-2026-11-26`.
 
-> **Estado em 16/11/2026:** Publicado no GitHub Pages. Verificação: `node scripts/verificar-conteudo.mjs`, `npm ci`, `npx playwright install chromium` e `npm test`. O conteúdo das aulas não foi revisado uma a uma. Critérios em [docs/MVP.md](docs/MVP.md).
+> **Estado em 09/12/2026:** Publicado no GitHub Pages. Verificação: `node scripts/verificar-conteudo.mjs`, `npm ci`, `npx playwright install chromium` e `npm test`. O conteúdo das aulas não foi revisado uma a uma. Critérios em [docs/MVP.md](docs/MVP.md).
 
-## Estado e próximos passos (ciclo de 16/11/2026)
+## Estado e próximos passos (ciclo de 16/11/2026, conferido em 09/12/2026)
 
 **Estado:** Estudo (N1), 9 de 10 critérios aplicáveis atendidos; **Finalizado: sim**. O critério 9 fica Parcial só pelo que é do responsável: validar os vídeos de apoio (#21). Os 8 alertas do Dependabot (todos do `vite` no `package.json` de uma atividade de aula, que não é instalada nem publicada) estão aceitos na [ADR-0001](docs/adr/0001-aceitar-alertas-de-desenvolvimento.md), por ordem do responsável em 16/11/2026 (#37). A `main` exige PR e o job `verificar` do CI verde. Detalhes em [`docs/MVP.md`](docs/MVP.md).
 
-**No ar:** [douglasabnovato.github.io/aula-de-programacao](https://douglasabnovato.github.io/aula-de-programacao/) (HTTP 200 em 16/11/2026, igual à `main`).
+**No ar:** [douglasabnovato.github.io/aula-de-programacao](https://douglasabnovato.github.io/aula-de-programacao/) (HTTP 200 em 09/12/2026, igual à `main`).
 
-**O que foi feito neste ciclo** (PR #35 para a `developer/sprint-2026-11-19`; a `main` espera a revisão do responsável)
+**O que foi feito neste ciclo** (PR #35 para a `developer/sprint-2026-11-19`; na `main` desde 19/11/2026, PR #42)
 - Axe (WCAG A e AA) dentro do teste do navegador: painel, busca, aula real e tela de erro. Ele achou e o ciclo corrigiu o nome dos botões de módulo, que não batia com o texto visível.
 - Link direto para cada aula: `#aula-5` abre a Aula 5 (#22).
 - Apagar a busca devolve os módulos ao estado de antes (#27).
@@ -35,13 +35,14 @@ As telas são de 24/11/2026, do build da `developer/sprint-2026-11-26`.
 **Ciclos anteriores:** teste de ponta a ponta com a aula real (PR #32) e imagens abaixo de 500 KB (PR #28), na `main` desde 16/11/2026 (PR #30).
 
 **Próximos passos**
-- #37 Alertas do `vite` na atividade de aula: aceitos na ADR-0001; migrar a atividade para o `vite` 6 fica para uma revisão da aula 1.
+- Alertas do `vite` na atividade de aula: aceitos na ADR-0001 (#37, fechada em 17/11/2026); migrar a atividade para o `vite` 6 fica para uma revisão da aula 1.
 - #33 Ligar os alertas do Dependabot (ligados pelo responsável em 16/11/2026; falta fechar a issue).
 - #21 Validar os vídeos de apoio (responsável).
 - #17 Validar com uma pessoa de fora (validação de produto, responsável).
-- #34 Rodar o axe em todas as aulas publicadas (feito em 18/11/2026, no PR da `feature/2026-11-18` para a `developer/sprint-2026-11-19`: 70 aulas, 0 violações; falta chegar à `main`).
+- #34 Rodar o axe em todas as aulas publicadas (feito em 18/11/2026, no PR da `feature/2026-11-18` para a `developer/sprint-2026-11-19`: 70 aulas, 0 violações; na `main` desde 19/11/2026, PR #42).
+- #43 Conferir as aulas no celular (375 px) sem rolagem horizontal: feito na sprint (PR #50); falta chegar à `main`.
 - #18 Marcar aula como concluída e continuar de onde parou.
-- #19 e #24 peso da mídia; #25 e #26 decisões do responsável sobre banners e histórico.
+- #24 peso da mídia (#19 fechada em 18/11/2026); #25 e #26 decisões do responsável sobre banners e histórico.
 
 **Onde está a documentação**
 - Estado dos critérios: [`docs/MVP.md`](docs/MVP.md)
