@@ -17,6 +17,10 @@
         padding: 30px;
     }
 
+    .conteudo::before{
+        display: none;
+    }
+
     .conteudo .nome-personagem{
         font-size: 30px;
     }

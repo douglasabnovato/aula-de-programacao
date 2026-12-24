@@ -188,3 +188,9 @@ function init() {
 
 // Executa ao carregar a página
 document.addEventListener("DOMContentLoaded", init);
+
+// No celular, o menu rola para o lado: o item com o foco do teclado aparece inteiro
+document.getElementById("menuList").addEventListener("focusin", (evento) => {
+  if (!evento.target.matches(":focus-visible")) return; // com o mouse ou o toque, o menu fica parado
+  evento.target.scrollIntoView({ inline: "center", block: "nearest" });
+});

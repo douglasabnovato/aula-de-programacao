@@ -265,16 +265,18 @@ body {
 /* Projeto em destaque: a imagem entra como fundo, sem quebrar a leitura. */
 .project-card.featured {
   min-height: 186px;
+  padding-top: 72px; /* a faixa de 56px no alto mostra a foto, sem texto por cima */
   background-size: cover;
   background-position: center;
+  background-clip: padding-box; /* a foto não aparece por baixo da borda */
   border-color: var(--border-forte);
 }
 
 .project-card.featured::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(13, 17, 23, 0.72) 0%, rgba(13, 17, 23, 0.94) 72%);
+  inset: 56px 0 0;
+  background: var(--card); /* liso: o texto não fica sobre a foto */
 }
 
 .project-card.featured > * {
