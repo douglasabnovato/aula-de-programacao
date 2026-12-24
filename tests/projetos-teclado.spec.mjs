@@ -414,6 +414,14 @@ for (const width of [320, 375]) {
   });
 }
 
+test('calcados-ecommerce: no celular, o menu não cobre o texto ao rolar', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await abrir(page, 'calcados-ecommerce');
+  await expect(page.getByRole('link', { name: 'Tecnologia' })).toBeInViewport();
+  await page.locator('#faq').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('link', { name: 'Tecnologia' })).not.toBeInViewport();
+});
+
 test('calcados-ecommerce: a lista de e-mail recusa vazio e confirma com Enter', async ({ page }) => {
   await abrir(page, 'calcados-ecommerce');
   const campo = page.getByRole('textbox', { name: 'Seu e-mail' });

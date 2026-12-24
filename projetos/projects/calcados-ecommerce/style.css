@@ -1193,6 +1193,7 @@
       /* No celular, uma coluna: nada sai da tela */
       @media (max-width: 768px) {
         nav {
+          position: absolute; /* fica no topo: fixo, cobriria o texto ao rolar */
           flex-wrap: wrap;
           gap: 0.25rem 1rem;
           padding: 1rem;
