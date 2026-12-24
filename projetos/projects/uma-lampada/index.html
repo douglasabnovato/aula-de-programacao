@@ -74,7 +74,23 @@
             justify-content: center;
         }
 
+        .lamp-button {
+            display: block;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+        }
+
+        .lamp-button:focus-visible,
+        .btn:focus-visible {
+            outline: 3px solid var(--dark);
+            outline-offset: 4px;
+            border-radius: 8px;
+        }
+
         .lamp-display img {
+            display: block;
             max-width: 220px;
             height: auto;
             cursor: pointer;
@@ -155,9 +171,11 @@
         </header>
 
         <main class="lamp-display">
-            <img src="lampada-apagada.jpg" id="luz" alt="Lâmpada do Projeto Nexus">
+            <button type="button" id="btnLuz" class="lamp-button">
+                <img src="lampada-apagada.jpg" id="luz" alt="Lâmpada apagada">
+            </button>
             
-            <div id="statusLabel" class="status-badge">
+            <div id="statusLabel" class="status-badge" role="status">
                 Aguardando interação...
             </div>
         </main>
@@ -175,6 +193,7 @@
          */
 
         const lampElement = document.getElementById("luz");
+        const lampButton = document.getElementById("btnLuz");
         const statusLabel = document.getElementById("statusLabel");
         const btnReset = document.getElementById("btnReset");
 
@@ -185,6 +204,12 @@
             BROKEN: "lampada-quebrada.jpg"
         };
 
+        const STATE_NAMES = {
+            OFF: "Lâmpada apagada",
+            ON: "Lâmpada acesa",
+            BROKEN: "Lâmpada quebrada"
+        };
+
         // Estado Interno
         let isLampBroken = false;
 
@@ -193,6 +218,7 @@
             if (isLampBroken) return; // Bloqueio de estado se estiver quebrada
 
             lampElement.src = STATE_ASSETS[state];
+            lampElement.alt = STATE_NAMES[state];
             statusLabel.innerText = message;
 
             if (state === 'BROKEN') {
@@ -205,6 +231,7 @@
         const resetSystem = () => {
             isLampBroken = false;
             lampElement.src = STATE_ASSETS.OFF;
+            lampElement.alt = STATE_NAMES.OFF;
             statusLabel.innerText = "Lâmpada Restaurada";
             statusLabel.style.color = 'inherit';
             statusLabel.style.borderColor = '#eee';
@@ -213,7 +240,10 @@
         // Event Listeners (Separação total de HTML e JS)
         lampElement.addEventListener('mouseenter', () => setLampState('ON', 'Lâmpada Acesa'));
         lampElement.addEventListener('mouseleave', () => setLampState('OFF', 'Lâmpada Apagada'));
-        lampElement.addEventListener('click', () => setLampState('BROKEN', 'Lâmpada Quebrada!'));
+        // No teclado: Tab acende, sair apaga, Enter ou espaço quebra
+        lampButton.addEventListener('focus', () => setLampState('ON', 'Lâmpada Acesa'));
+        lampButton.addEventListener('blur', () => setLampState('OFF', 'Lâmpada Apagada'));
+        lampButton.addEventListener('click', () => setLampState('BROKEN', 'Lâmpada Quebrada!'));
         btnReset.addEventListener('click', resetSystem);
 
     </script>
