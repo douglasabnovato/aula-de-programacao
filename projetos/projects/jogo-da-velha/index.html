@@ -64,6 +64,11 @@
             height: 25px;
         }
 
+        .turn-indicator .icon-small {
+            width: 25px;
+            height: 25px;
+        }
+
         /* TABULEIRO RESPONSIVO */
         .tabuleiro {
             display: grid;
@@ -384,6 +389,10 @@
         function closeModal() {
             modal.style.display = "none";
             atrasDoAviso.forEach((parte) => { parte.inert = false; });
+            if (!gameActive) {
+                document.getElementById("vez").textContent = "Fim de jogo: use Reiniciar Core";
+                spaces.forEach((s) => s.setAttribute("aria-disabled", "true"));
+            }
             document.getElementById("reiniciar").focus();
         }
 
@@ -400,6 +409,7 @@
             spaces.forEach((s, i) => {
                 s.innerHTML = "";
                 s.setAttribute("aria-label", `Casa ${i + 1}, vazia`);
+                s.removeAttribute("aria-disabled");
             });
             updateTurnUI();
         }

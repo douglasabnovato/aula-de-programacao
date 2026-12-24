@@ -37,6 +37,7 @@ for (const tecla of ['Enter', 'Space']) {
     await tabAte(page, page.getByRole('button', { name: 'Próxima foto' }));
     await page.keyboard.press(tecla);
     await expect(numero).toHaveText('2 / 3');
+    await expect(page.getByRole('status')).toHaveText('Foto 2 de 3: Montanhas cobertas de neve sob céu azul');
     await tabAte(page, page.getByRole('button', { name: 'Foto 3', exact: true }));
     await page.keyboard.press(tecla);
     await expect(numero).toHaveText('3 / 3');
@@ -150,6 +151,30 @@ test('jogo-da-velha: Esc fecha o aviso e o foco volta para o reinício', async (
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page.locator('#reiniciar')).toBeFocused();
+  // O jogo acabou: as casas e o aviso dizem isso, até reiniciar
+  await expect(page.getByRole('status')).toHaveText('Fim de jogo: use Reiniciar Core');
+  await expect(page.locator('.espaco[aria-disabled="true"]')).toHaveCount(9);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Vez do X');
+  await expect(page.locator('.espaco[aria-disabled]')).toHaveCount(0);
+});
+
+test('jogo-da-velha: o X e o O de quem joga são quadrados', async ({ page }) => {
+  await abrir(page, 'jogo-da-velha');
+  for (const id of ['#turn-icon-x', '#turn-icon-o']) {
+    const { width, height } = await page.locator(id).evaluate((el) => {
+      el.style.display = 'block';
+      return { width: el.offsetWidth, height: el.offsetHeight };
+    });
+    expect({ width, height }, id).toEqual({ width: 25, height: 25 });
+  }
+});
+
+test('uma-lampada: passar o mouse não faz o leitor de tela falar', async ({ page }) => {
+  await abrir(page, 'uma-lampada');
+  await page.locator('#luz').hover();
+  await expect(page.locator('#statusLabel')).toHaveText('Lâmpada Acesa');
+  await expect(page.getByRole('status')).toHaveText('');
 });
 
 test('uma-lampada: Tab acende, sair apaga e Enter quebra', async ({ page }) => {

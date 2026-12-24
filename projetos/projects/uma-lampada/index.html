@@ -74,6 +74,16 @@
             justify-content: center;
         }
 
+        /* Só para o leitor de tela */
+        .so-leitor {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+
         .lamp-button {
             display: block;
             padding: 0;
@@ -175,9 +185,10 @@
                 <img src="lampada-apagada.jpg" id="luz" alt="Lâmpada apagada">
             </button>
             
-            <div id="statusLabel" class="status-badge" role="status">
+            <div id="statusLabel" class="status-badge">
                 Aguardando interação...
             </div>
+            <p id="aviso" class="so-leitor" role="status"></p>
         </main>
 
         <footer class="controls">
@@ -196,6 +207,7 @@
         const lampButton = document.getElementById("btnLuz");
         const statusLabel = document.getElementById("statusLabel");
         const btnReset = document.getElementById("btnReset");
+        const aviso = document.getElementById("aviso");
 
         // Configuração de Estados (Assets)
         const STATE_ASSETS = {
@@ -243,8 +255,14 @@
         // No teclado: Tab acende, sair apaga, Enter ou espaço quebra
         lampButton.addEventListener('focus', () => setLampState('ON', 'Lâmpada Acesa'));
         lampButton.addEventListener('blur', () => setLampState('OFF', 'Lâmpada Apagada'));
-        lampButton.addEventListener('click', () => setLampState('BROKEN', 'Lâmpada Quebrada!'));
-        btnReset.addEventListener('click', resetSystem);
+        lampButton.addEventListener('click', () => {
+            setLampState('BROKEN', 'Lâmpada Quebrada!');
+            aviso.textContent = statusLabel.innerText;
+        });
+        btnReset.addEventListener('click', () => {
+            resetSystem();
+            aviso.textContent = statusLabel.innerText;
+        });
 
     </script>
 </body>
