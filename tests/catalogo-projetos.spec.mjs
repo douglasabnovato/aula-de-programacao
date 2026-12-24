@@ -83,3 +83,23 @@ test('em aulas-fundamentais, o quadro da aula aberta tem título para o leitor d
   await expect(page.locator('#dynamic-lesson-frame')).toHaveAttribute('src', 'aulas/aula2/index.html');
   await expect(page.locator('#dynamic-lesson-frame')).toHaveAttribute('title', /\S/);
 });
+
+for (const projeto of ['treinar-js', 'aulas-fundamentais']) {
+  test(`em ${projeto}, todo botão da lista chama uma função que existe`, async ({ page }) => {
+    test.skip(!temProjetos, 'a pasta projetos/ não veio neste checkout');
+    await page.goto(`/projetos/projects/${projeto}/index.html`);
+    await expect(page.locator('.sidebar-nav button').first()).toBeVisible();
+    const semFuncao = await page.locator('.sidebar-nav button').evaluateAll((botoes) => botoes
+      .map((b) => b.getAttribute('onclick')?.match(/^\w+/)?.[0])
+      .filter((nome) => typeof window[nome] !== 'function'));
+    expect(semFuncao).toEqual([]);
+  });
+}
+
+test('em ligadajustica, o Home já abre anunciado como o item atual', async ({ page }) => {
+  test.skip(!temProjetos, 'a pasta projetos/ não veio neste checkout');
+  await page.goto('/projetos/projects/ligadajustica/index.html');
+  await expect(page.locator('[aria-current="true"]')).toHaveAccessibleName('Home');
+  await page.locator('[data-hero="Batman"]').click();
+  await expect(page.locator('[aria-current="true"]')).toHaveAccessibleName('Batman');
+});
