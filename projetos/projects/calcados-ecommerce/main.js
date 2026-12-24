@@ -23,13 +23,12 @@ function marcar(grupo, btn) {
   });
 }
 
-// GALERIA — há um desenho só: cada ângulo gira esse desenho
+// GALERIA — há um desenho só, o do lado: cada ângulo gira esse desenho.
+// Traseira e sola pedem desenhos próprios
 const ANGULOS = [
   { giro: "none", rotulo: "0°" },
   { giro: "perspective(900px) rotateY(60deg)", rotulo: "60°" },
   { giro: "perspective(900px) rotateX(50deg)", rotulo: "50°" },
-  { giro: "perspective(900px) rotateY(180deg)", rotulo: "180°" },
-  { giro: "perspective(900px) rotateX(180deg)", rotulo: "180°" },
 ];
 let anguloAtual = 0;
 

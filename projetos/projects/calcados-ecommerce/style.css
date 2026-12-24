@@ -1190,7 +1190,7 @@
         color: var(--white);
       }
 
-      /* No celular, a lista de e-mail e os ângulos cabem na tela */
+      /* No celular, a lista de e-mail cabe na tela */
       @media (max-width: 768px) {
         .newsletter-inner {
           grid-template-columns: minmax(0, 1fr);
@@ -1201,9 +1201,5 @@
         }
         .newsletter-input {
           border-right: 0.5px solid rgba(255, 255, 255, 0.12);
-        }
-        .gallery-thumbs {
-          flex-wrap: wrap;
-          justify-content: center;
         }
       }

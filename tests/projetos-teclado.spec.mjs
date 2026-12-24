@@ -345,7 +345,8 @@ test('calcados-ecommerce: a galeria muda de ângulo pelo teclado e arrastando', 
   await page.mouse.down();
   await page.mouse.move(palco.x + 200, palco.y + 80);
   await page.mouse.up();
-  await expect(page.getByRole('button', { name: 'Traseira' })).toHaveAttribute('aria-pressed', 'true');
+  // Topo é o último: arrastar volta ao primeiro
+  await expect(page.getByRole('button', { name: 'Lateral' })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('calcados-ecommerce: a pergunta abre e fecha, e a resposta fechada não é lida', async ({ page }) => {
