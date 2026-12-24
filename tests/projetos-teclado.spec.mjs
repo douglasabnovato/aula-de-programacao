@@ -382,6 +382,89 @@ test('calcados-ecommerce: no celular, os ângulos e a lista de e-mail cabem na t
   expect(fora).toEqual([]);
 });
 
+test('sidebar-green: o menu abre e fecha, e a busca abre o menu', async ({ page }) => {
+  await abrir(page, 'sidebar-green');
+  const menu = page.getByRole('button', { name: 'Menu' });
+  await tabAte(page, menu);
+  await page.keyboard.press('Enter');
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.sidebar')).toHaveCSS('width', '250px');
+  await page.keyboard.press('Space');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  // Fechado, o campo fica atrás da lupa: com o foco, o menu abre
+  await tabAte(page, page.getByRole('textbox', { name: 'Search' }));
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('dio-spread: o menu troca o conteúdo e marca o item atual', async ({ page }) => {
+  await abrir(page, 'dio-spread');
+  const usp = page.getByRole('button', { name: 'USP - ICMC' });
+  await tabAte(page, usp);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('USP');
+  await expect(usp).toHaveAttribute('aria-current', 'true');
+  await expect(usp).toBeFocused();
+});
+
+test('computer-science-in-world: toca, reordena e remove sem perder o foco', async ({ page }) => {
+  await abrir(page, 'computer-science-in-world');
+  const titulos = () => page.locator('.card-play').allInnerTexts();
+  const [primeiro, segundo, terceiro] = await titulos();
+  const tocar = page.getByRole('button', { name: segundo, exact: true });
+  await tabAte(page, tocar);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#active-title')).toHaveText(segundo);
+  await expect(tocar).toBeFocused();
+  await expect(tocar).toHaveAttribute('aria-current', 'true');
+
+  const subir = page.getByRole('button', { name: `Mover para Cima: ${segundo}` });
+  await tabAte(page, subir);
+  await expect(page.locator('.card-actions').nth(1)).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Space');
+  expect((await titulos()).slice(0, 2)).toEqual([segundo, primeiro]);
+  await expect(subir).toBeFocused();
+  await expect(page.getByRole('status')).toHaveText(`${segundo}: posição 1 de 5`);
+
+  await tabAte(page, page.getByRole('button', { name: `Remover: ${primeiro}` }));
+  await page.keyboard.press('Enter');
+  expect((await titulos()).slice(0, 2)).toEqual([segundo, terceiro]);
+  await expect(page.getByRole('button', { name: terceiro, exact: true })).toBeFocused();
+});
+
+test('internet-periodic-table: tema, filtro e janela do elemento pelo teclado', async ({ page }) => {
+  await abrir(page, 'internet-periodic-table');
+  const tema = page.getByRole('button', { name: 'Dark theme' });
+  await tabAte(page, tema);
+  await page.keyboard.press('Enter');
+  await expect(tema).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+  const elemento = page.locator('.table-item').first();
+  await tabAte(page, elemento);
+  await page.keyboard.press('Enter');
+  const janela = page.getByRole('dialog');
+  await expect(janela).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Close' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Close' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(janela).toBeHidden();
+  await expect(elemento).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(janela).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(janela).toBeHidden();
+  await expect(elemento).toBeFocused();
+
+  const filtro = page.getByRole('checkbox').first();
+  for (let i = 0; i < 60 && !(await filtro.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('Tab');
+  await expect(filtro).toBeFocused();
+  await expect(page.locator('.legend-item').first()).toHaveCSS('outline-style', 'solid');
+  await page.keyboard.press('Space');
+  await expect(filtro).toBeChecked();
+  expect(await page.locator('.table-item-inner.highlight').count()).toBeGreaterThan(0);
+});
+
 test('catálogo: todo botão com onclick chama uma função que existe', async ({ page }) => {
   test.setTimeout(120_000);
   const faltam = [];
@@ -395,7 +478,7 @@ test('catálogo: todo botão com onclick chama uma função que existe', async (
   expect([...new Set(faltam)]).toEqual([]);
 });
 
-for (const projeto of ['calcados-ecommerce', 'slide-show', 'jogo-da-memoria', 'jogo-da-velha', 'uma-lampada', 'mini-kanban', 'countdown', 'onepiece', 'ligadajustica']) {
+for (const projeto of ['sidebar-green', 'dio-spread', 'computer-science-in-world', 'internet-periodic-table', 'calcados-ecommerce', 'slide-show', 'jogo-da-memoria', 'jogo-da-velha', 'uma-lampada', 'mini-kanban', 'countdown', 'onepiece', 'ligadajustica']) {
   test(`${projeto}: sem violações WCAG A e AA, com alvos de toque de 24 px`, async ({ page }) => {
     await abrir(page, projeto);
     // No meio da animação de entrada, a legenda ainda está apagada

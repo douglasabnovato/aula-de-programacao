@@ -23,20 +23,20 @@
 
 <body>
     <div class="modal">
-        <div class="modal-content">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <div class="modal-header">
                 <div>
-                    <div class="modal-title"></div>
+                    <div class="modal-title" id="modal-title"></div>
                     <div class="modal-group"></div>
                 </div>
-                <button class="modal-close">×</button>
+                <button type="button" class="modal-close" aria-label="Close">×</button>
             </div>
             <div class="modal-description"></div>
         </div>
     </div>
-    <div class="toggler-container" id="theme-toggler">
-        <span class="mdi mdi-theme-light-dark"></span>
-    </div>
+    <button type="button" class="toggler-container" id="theme-toggler" aria-label="Dark theme" aria-pressed="true">
+        <span class="mdi mdi-theme-light-dark" aria-hidden="true"></span>
+    </button>
     <div id="table">
         <div id="table-inner"></div>
     </div>
@@ -45,16 +45,16 @@
     </div>
     <footer>
         <div>
-            <a href="https://www.linkedin.com/in/douglasabnovato" target="_blank" rel="noopener">
+            <a href="https://www.linkedin.com/in/douglasabnovato" aria-label="LinkedIn" target="_blank" rel="noopener">
                 <i class="icon-social-linkedin icons"></i>
             </a>
-            <a href="https://twitter.com/douglasabnovato" target="_blank" rel="noopener">
+            <a href="https://twitter.com/douglasabnovato" aria-label="Twitter" target="_blank" rel="noopener">
                 <i class="icon-social-twitter icons"></i>
             </a>
-            <a href="https://github.com/douglasabnovato" target="_blank" rel="noopener">
+            <a href="https://github.com/douglasabnovato" aria-label="GitHub" target="_blank" rel="noopener">
                 <i class="icon-social-github icons"></i>
             </a>
-            <a href="https://dribbble.com/douglasabnovato" target="_blank" rel="noopener">
+            <a href="https://dribbble.com/douglasabnovato" aria-label="Dribbble" target="_blank" rel="noopener">
                 <i class="icon-social-dribbble icons"></i>
             </a>
         </div>
