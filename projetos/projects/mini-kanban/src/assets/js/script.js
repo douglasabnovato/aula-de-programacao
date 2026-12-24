@@ -20,20 +20,23 @@ window.showInput = function (element) {
   input.type = "text";
   input.className = "task-input";
   input.placeholder = "O que precisa ser feito?";
+  input.setAttribute(
+    "aria-label",
+    `Nova tarefa em ${nomeDaColuna(column.querySelector(".task-list"))}`,
+  );
 
   // Insere o input antes do botão "Adicionar"
   column.insertBefore(input, element);
   input.focus();
 
-  // Listener para concluir a criação
-  input.addEventListener("keypress", (e) => {
-    if (e.key === "Enter") {
-      const taskText = input.value.trim();
-      if (taskText !== "") {
-        addCard(column, taskText);
-      }
-      input.remove();
-    }
+  // Enter cria, Esc desiste; nos dois, o foco volta para o botão
+  input.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== "Escape") return;
+    e.preventDefault(); // senão, o mesmo Enter apertaria o botão que recebe o foco
+    const taskText = input.value.trim();
+    if (e.key === "Enter" && taskText !== "") addCard(column, taskText);
+    input.value = "";
+    element.focus(); // ao perder o foco vazio, o campo sai da tela
   });
 
   // Remove se o usuário clicar fora sem digitar
@@ -58,17 +61,28 @@ function addCard(targetColumn, text) {
   card.style.transform = "translateY(10px)";
 
   card.innerHTML = `
-        <p>${text}</p>
-        <span class="remove-btn" onclick="removeCard('${id}')">
-            <i class="fas fa-trash-alt"></i>
-        </span>
+        <p></p>
+        <div class="task-actions">
+            <button type="button" class="move-btn" data-passo="-1"><span aria-hidden="true">←</span></button>
+            <button type="button" class="move-btn" data-passo="1"><span aria-hidden="true">→</span></button>
+            <button type="button" class="remove-btn" onclick="removeCard('${id}')">
+                <i class="fas fa-trash-alt" aria-hidden="true"></i>
+            </button>
+        </div>
     `;
+  card.querySelector("p").textContent = text; // como texto, e não como HTML
+  card.querySelector(".remove-btn").setAttribute("aria-label", `Arquivar ${text}`);
+  card.querySelectorAll(".move-btn").forEach((btn) => {
+    btn.addEventListener("click", () => moveCard(card, Number(btn.dataset.passo)));
+  });
 
   // Eventos de Drag registrados via código
   card.addEventListener("dragstart", window.handleDragStart);
   card.addEventListener("dragend", window.handleDragEnd);
 
   targetList.appendChild(card);
+  updateMoveButtons(card);
+  avisar(`${text}: criada em ${nomeDaColuna(targetList)}`);
 
   // Trigger da animação de entrada
   requestAnimationFrame(() => {
@@ -78,6 +92,57 @@ function addCard(targetColumn, text) {
   });
 
   updateCounters();
+}
+
+// Alternativa ao arrastar: os botões levam o card para a coluna ao lado
+const COLUNAS = ["todo", "doing", "done"];
+
+function nomeDaColuna(list) {
+  return list.closest(".column").querySelector("h3").textContent.trim();
+}
+
+function avisar(texto) {
+  document.getElementById("aviso").textContent = texto;
+}
+
+function vizinha(card, passo) {
+  const atual = COLUNAS.indexOf(card.closest(".task-list").id);
+  return document.getElementById(COLUNAS[atual + passo]);
+}
+
+// Diz para onde cada botão leva, e esconde o que não tem para onde levar
+function updateMoveButtons(card) {
+  const text = card.querySelector("p").textContent;
+  card.querySelectorAll(".move-btn").forEach((btn) => {
+    const destino = vizinha(card, Number(btn.dataset.passo));
+    btn.hidden = !destino;
+    if (destino) {
+      btn.setAttribute("aria-label", `Mover ${text} para ${nomeDaColuna(destino)}`);
+    }
+  });
+}
+
+function placeCard(card, targetList) {
+  targetList.appendChild(card);
+  updateCounters();
+  updateMoveButtons(card);
+  avisar(
+    `${card.querySelector("p").textContent}: agora em ${nomeDaColuna(targetList)}`,
+  );
+
+  // Feedback visual de sucesso
+  card.style.animation = "dropPulse 0.4s ease";
+}
+
+function moveCard(card, passo) {
+  const destino = vizinha(card, passo);
+  if (!destino) return;
+  placeCard(card, destino);
+
+  // O foco segue o card; no fim do quadro, passa para o botão de volta
+  const mesmo = card.querySelector(`.move-btn[data-passo="${passo}"]`);
+  const volta = card.querySelector(`.move-btn[data-passo="${-passo}"]`);
+  (mesmo.hidden ? volta : mesmo).focus();
 }
 
 // 4. CRUD: REMOÇÃO
@@ -94,8 +159,11 @@ window.removeCard = function (id) {
     card.style.transform = "scale(0.8)";
 
     setTimeout(() => {
+      const column = card.closest(".column");
+      avisar(`${card.querySelector("p").textContent}: arquivada`);
       card.remove();
       updateCounters();
+      column.querySelector(".add-action").focus();
     }, UI_CONFIG.animationDuration);
   }
 };
@@ -131,11 +199,7 @@ window.drop = function (event) {
   const targetList = event.target.closest(".task-list");
 
   if (card && targetList) {
-    targetList.appendChild(card);
-    updateCounters();
-
-    // Feedback visual de sucesso no drop
-    card.style.animation = "dropPulse 0.4s ease";
+    placeCard(card, targetList);
   }
 };
 

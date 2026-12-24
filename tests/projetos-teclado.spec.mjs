@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { existsSync } from 'node:fs';
 
-// Quatro projetos do catálogo que só funcionavam com o mouse: aqui, tudo é feito pelo teclado.
+// Projetos do catálogo que só funcionavam com o mouse: aqui, tudo é feito pelo teclado.
 // A CI não baixa projetos/: lá estes testes são pulados.
 const temProjetos = existsSync('projetos/projects.json');
 
@@ -15,7 +15,7 @@ const abrir = (page, projeto) => page.goto(`/projetos/projects/${projeto}/index.
 
 /* Aperta Tab até o foco chegar no elemento, e confere que o foco aparece na tela */
 async function tabAte(page, alvo) {
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 40; i++) {
     await page.keyboard.press('Tab');
     if (await alvo.evaluate((el) => el === document.activeElement)) {
       const { outlineStyle, outlineWidth } = await alvo.evaluate((el) => {
@@ -194,11 +194,147 @@ test('uma-lampada: Tab acende, sair apaga e Enter quebra', async ({ page }) => {
   await expect(lampada).toHaveAccessibleName('Lâmpada apagada');
 });
 
-for (const projeto of ['slide-show', 'jogo-da-memoria', 'jogo-da-velha', 'uma-lampada']) {
+test('mini-kanban: cria, move sem arrastar e arquiva uma tarefa pelo teclado', async ({ page }) => {
+  await abrir(page, 'mini-kanban');
+  const aviso = page.getByRole('status');
+  const lista = (nome) => page.getByRole('list', { name: nome });
+  const criar = page.getByRole('button', { name: 'Adicionar tarefa' }).first();
+  await tabAte(page, criar);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('textbox', { name: 'Nova tarefa em À Fazer' })).toBeFocused();
+  await page.keyboard.type('Estudar <b>DOM</b>');
+  await page.keyboard.press('Enter');
+  await expect(criar).toBeFocused();
+  await expect(page.getByRole('textbox')).toHaveCount(0);
+  // O que foi digitado aparece como texto, e não vira HTML
+  await expect(lista('À Fazer').getByText('Estudar <b>DOM</b>')).toBeVisible();
+  await expect(page.locator('#count-todo')).toHaveText('1');
+
+  await page.keyboard.press('Shift+Tab'); // arquivar
+  await page.keyboard.press('Shift+Tab'); // mover para a direita
+  await expect(page.getByRole('button', { name: 'Mover Estudar <b>DOM</b> para Fazendo' })).toBeFocused();
+  await expect(page.locator('.move-btn:visible')).toHaveCount(1); // na 1ª coluna, só há para onde ir à direita
+  await page.keyboard.press('Space');
+  await expect(aviso).toHaveText('Estudar <b>DOM</b>: agora em Fazendo');
+  await expect(lista('Fazendo').getByRole('listitem')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Mover Estudar <b>DOM</b> para Feito' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(lista('Feito').getByRole('listitem')).toHaveCount(1);
+  // No fim do quadro, o foco fica no único botão que ainda move
+  await expect(page.getByRole('button', { name: 'Mover Estudar <b>DOM</b> para Fazendo' })).toBeFocused();
+  await expect(page.locator('#count-todo')).toHaveText('0');
+  await expect(page.locator('#count-done')).toHaveText('1');
+
+  page.once('dialog', (d) => d.accept());
+  await tabAte(page, page.getByRole('button', { name: 'Arquivar Estudar <b>DOM</b>' }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('listitem')).toHaveCount(0);
+  await expect(aviso).toHaveText('Estudar <b>DOM</b>: arquivada');
+  await expect(page.getByRole('button', { name: 'Adicionar tarefa' }).last()).toBeFocused();
+});
+
+test('mini-kanban: Esc desiste da tarefa, e arrastar com o mouse continua valendo', async ({ page }) => {
+  await abrir(page, 'mini-kanban');
+  const criar = page.getByRole('button', { name: 'Adicionar tarefa' }).first();
+  await criar.click();
+  await page.keyboard.type('Não quero');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('textbox')).toHaveCount(0);
+  await expect(criar).toBeFocused();
+  await expect(page.getByRole('listitem')).toHaveCount(0);
+
+  await criar.click();
+  await page.keyboard.type('Ler');
+  await page.keyboard.press('Enter');
+  await page.locator('.task-card p').dragTo(page.locator('#done'));
+  await expect(page.locator('#done .task-card')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Mover Ler para Fazendo' })).toBeVisible();
+  await expect(page.locator('.move-btn:visible')).toHaveCount(1);
+});
+
+test('countdown: abre o cadastro, envia com Enter, remove e fecha pelo teclado', async ({ page }) => {
+  await abrir(page, 'countdown');
+  const abrirCadastro = page.getByRole('link', { name: 'Inscreva-se' });
+  await tabAte(page, abrirCadastro);
+  // Fechado, o cadastro não recebe o Tab: o próximo foco sai da página
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => Boolean(document.activeElement.closest('.modal')))).toBe(false);
+  await abrirCadastro.focus();
+  await page.keyboard.press('Enter');
+  const cadastro = page.getByRole('dialog', { name: 'Venha comigo' });
+  await expect(cadastro).toBeVisible();
+  await expect(page.locator('#name')).toBeFocused();
+  // O Tab dá a volta dentro do cadastro
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => Boolean(document.activeElement.closest('.modal')))).toBe(true);
+  }
+  await page.locator('#name').focus();
+  await page.keyboard.type('Ana');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type('ana@exemplo.com');
+  await tabAte(page, page.getByRole('button', { name: 'Enviar' }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Cadastrado com sucesso!');
+  await page.keyboard.press('Escape');
+  await expect(cadastro).toBeHidden();
+  await expect(abrirCadastro).toBeFocused();
+  await tabAte(page, page.getByRole('button', { name: 'Remover Ana' }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Ana: ana@exemplo.com')).toBeHidden();
+});
+
+test('countdown: o cadastro cabe na tela do celular', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/projetos/projects/countdown/index.html#abrirModal', { waitUntil: 'load' });
+  const fora = await page.locator('.container-modal, .container-modal *').evaluateAll((els) => els
+    .filter((el) => el.getBoundingClientRect().right > 375 || el.getBoundingClientRect().left < 0)
+    .map((el) => el.tagName));
+  expect(fora).toEqual([]);
+});
+
+test('onepiece: os pontos trocam o vídeo, e o Tab só entra no vídeo da tela', async ({ page }) => {
+  await abrir(page, 'onepiece');
+  const luffy = page.getByRole('button', { name: 'Ver Monkey D. Luffy' });
+  await tabAte(page, luffy);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#char-name')).toHaveText('Monkey D. Luffy');
+  await expect(page.locator('.dot[aria-current="true"]')).toHaveAccessibleName('Ver Monkey D. Luffy');
+  expect(await page.locator('#carrossel video').evaluateAll((v) => v.map((el) => el.inert))).toEqual([true, false, true, true]);
+});
+
+test('ligadajustica: os traços trocam a foto de fundo', async ({ page }) => {
+  await abrir(page, 'ligadajustica');
+  const segunda = page.getByRole('button', { name: /^Foto 2 de / });
+  await tabAte(page, segunda);
+  await page.keyboard.press('Space');
+  await expect(segunda).toHaveAttribute('aria-current', 'true');
+  expect(await page.locator('.carousel-bg img').evaluateAll((fotos) => fotos.findIndex((f) => f.classList.contains('active')))).toBe(1);
+});
+
+for (const [projeto, espera] of [['onepiece', 8000], ['ligadajustica', 5000]]) {
+  test(`${projeto}: a troca automática espera enquanto o foco está no carrossel`, async ({ page }) => {
+    await page.clock.install();
+    await abrir(page, projeto);
+    const atual = page.locator('.dot[aria-current="true"]');
+    const nome = await atual.getAttribute('aria-label');
+    await tabAte(page, page.locator('.dot').first());
+    await page.clock.runFor(espera * 2 + 100);
+    await expect(atual).toHaveAttribute('aria-label', nome);
+    // Sem o foco, a troca volta
+    await page.evaluate(() => document.activeElement.blur());
+    await page.clock.runFor(espera + 100);
+    await expect(atual).not.toHaveAttribute('aria-label', nome);
+  });
+}
+
+for (const projeto of ['slide-show', 'jogo-da-memoria', 'jogo-da-velha', 'uma-lampada', 'mini-kanban', 'countdown', 'onepiece', 'ligadajustica']) {
   test(`${projeto}: sem violações WCAG A e AA, com alvos de toque de 24 px`, async ({ page }) => {
     await abrir(page, projeto);
     // No meio da animação de entrada, a legenda ainda está apagada
-    await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
+    await page.evaluate(() => document.getAnimations().forEach((a) => {
+      if (a.effect.getComputedTiming().endTime !== Infinity) a.finish();
+    }));
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([]);
   });

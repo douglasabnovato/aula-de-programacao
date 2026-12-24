@@ -478,25 +478,43 @@ video {
 .carrossel-dots {
   display: flex;
   justify-content: center;
-  gap: 10px;
-  margin-top: 28px;
+  margin-top: 19px;
 }
 
+/* O botão tem 24px para o toque; o ponto desenhado continua com 6px */
 .dot {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
   width: 6px;
   height: 6px;
   background: var(--glass-border);
   border-radius: 50%;
-  cursor: pointer;
   transition: var(--transition);
   border: 1px solid var(--gold-dim);
 }
 
-.dot.active {
+.dot.active::before {
   background: var(--gold);
   border-color: var(--gold);
   width: 28px;
   border-radius: 3px;
+}
+
+.dot:focus-visible,
+.botao:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 /* ════════════════════════════════════════
@@ -886,7 +904,7 @@ footer {
 
 .footer-copy a {
   color: var(--gold-dim);
-  text-decoration: none;
+  text-decoration: underline; /* a cor sozinha não mostra que é link */
 }
 
 /* ════════════════════════════════════════

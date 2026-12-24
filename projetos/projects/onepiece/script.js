@@ -57,6 +57,8 @@ const initCarrossel = () => {
   const charName = document.getElementById("char-name");
   const charRole = document.getElementById("char-role");
 
+  const carrossel = document.querySelector("#home .container");
+
   let currentIndex = 0;
   let autoplayTimer;
 
@@ -66,12 +68,23 @@ const initCarrossel = () => {
 
   // Gera dots
   PERSONAGENS.forEach((_, i) => {
-    const dot = document.createElement("div");
+    const dot = document.createElement("button");
+    dot.type = "button";
     dot.classList.add("dot");
-    if (i === 0) dot.classList.add("active");
+    dot.setAttribute("aria-label", `Ver ${PERSONAGENS[i].nome}`);
+    if (i === 0) {
+      dot.classList.add("active");
+      dot.setAttribute("aria-current", "true");
+    }
     dot.addEventListener("click", () => goToSlide(i));
     dotsContainer.appendChild(dot);
   });
+
+  // O Tab só entra no vídeo que está na tela
+  const soOAtual = () =>
+    videos.forEach((video, i) => {
+      video.inert = i !== currentIndex;
+    });
 
   const goToSlide = (index) => {
     const dots = dotsContainer.querySelectorAll(".dot");
@@ -80,11 +93,14 @@ const initCarrossel = () => {
     videos[currentIndex].pause();
     videos[currentIndex].currentTime = 0;
     dots[currentIndex].classList.remove("active");
+    dots[currentIndex].removeAttribute("aria-current");
 
     currentIndex = (index + videos.length) % videos.length;
 
     track.style.transform = `translateX(-${currentIndex * containerWidth}px)`;
     dots[currentIndex].classList.add("active");
+    dots[currentIndex].setAttribute("aria-current", "true");
+    soOAtual();
 
     // Atualiza label do personagem
     charName.textContent = PERSONAGENS[currentIndex].nome;
@@ -96,11 +112,15 @@ const initCarrossel = () => {
 
   const startAutoplay = () => {
     clearInterval(autoplayTimer);
+    if (carrossel.querySelector(":focus-visible")) return; // não troca sob o foco do teclado
     autoplayTimer = setInterval(() => goToSlide(currentIndex + 1), 8000);
   };
 
   btnAnterior.addEventListener("click", () => goToSlide(currentIndex - 1));
   btnProximo.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+  carrossel.addEventListener("focusin", startAutoplay);
+  carrossel.addEventListener("focusout", () => setTimeout(startAutoplay));
 
   // Resize
   window.addEventListener("resize", () => {
@@ -134,6 +154,7 @@ const initCarrossel = () => {
     { passive: true },
   );
 
+  soOAtual();
   startAutoplay();
 };
 
@@ -153,8 +174,8 @@ const initEpisodios = () => {
             <div class="ep-status">
               ${
                 ep.assistido
-                  ? '<i class="fas fa-check-circle" aria-label="Assistido"></i>'
-                  : '<i class="far fa-circle" aria-label="Não assistido"></i>'
+                  ? '<i class="fas fa-check-circle" role="img" aria-label="Assistido"></i>'
+                  : '<i class="far fa-circle" role="img" aria-label="Não assistido"></i>'
               }
             </div>
             <span class="ep-code">${ep.codigo}</span>

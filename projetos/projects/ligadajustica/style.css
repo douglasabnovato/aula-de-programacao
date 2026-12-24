@@ -215,17 +215,26 @@ p {
   z-index: 10;
 }
 
+/* O botão tem 24px de altura para o toque; o traço desenhado continua com 4px */
 .dot {
   width: 40px;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.2);
+  height: 24px;
+  margin: -10px 0;
+  padding: 10px 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.2) content-box;
   cursor: pointer;
   transition: all 0.4s var(--easing);
 }
 
 .dot.active {
-  background: var(--primary-gold);
+  background-color: var(--primary-gold);
   width: 80px;
+}
+
+.dot:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 
 /* --- RESPONSIVIDADE (MOBILE UX) --- */

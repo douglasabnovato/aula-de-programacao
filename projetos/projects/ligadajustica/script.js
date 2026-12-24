@@ -80,7 +80,7 @@ function renderHero(heroKey) {
   const dotsHTML = data.images
     .map(
       (_, i) =>
-        `<div class="dot ${i === 0 ? "active" : ""}" onclick="setSlide(${i})"></div>`,
+        `<button type="button" class="dot ${i === 0 ? "active" : ""}" aria-label="Foto ${i + 1} de ${data.images.length}"${i === 0 ? ' aria-current="true"' : ""} onclick="setSlide(${i})"></button>`,
     )
     .join("");
 
@@ -109,6 +109,7 @@ function startCarousel() {
   const dots = document.querySelectorAll(".dot");
 
   if (imgs.length <= 1) return;
+  if (document.querySelector(".dot:focus-visible")) return; // não troca sob o foco do teclado
 
   slideInterval = setInterval(() => {
     changeSlide(imgs, dots, (slideIndex + 1) % imgs.length);
@@ -121,11 +122,13 @@ function startCarousel() {
 function changeSlide(imgs, dots, nextIndex) {
   imgs[slideIndex].classList.remove("active");
   dots[slideIndex].classList.remove("active");
+  dots[slideIndex].removeAttribute("aria-current");
 
   slideIndex = nextIndex;
 
   imgs[slideIndex].classList.add("active");
   dots[slideIndex].classList.add("active");
+  dots[slideIndex].setAttribute("aria-current", "true");
 }
 
 /**
@@ -181,6 +184,11 @@ function init() {
       }
     });
   });
+
+  // A troca automática espera enquanto o foco do teclado está nos indicadores
+  const content = document.getElementById("content");
+  content.addEventListener("focusin", startCarousel);
+  content.addEventListener("focusout", () => setTimeout(startCarousel));
 
   // Inicia na Home
   renderHero("Home");

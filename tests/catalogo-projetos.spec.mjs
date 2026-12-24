@@ -100,7 +100,7 @@ for (const projeto of ['treinar-js', 'aulas-fundamentais']) {
 test('em ligadajustica, o Home já abre anunciado como o item atual', async ({ page }) => {
   test.skip(!temProjetos, 'a pasta projetos/ não veio neste checkout');
   await page.goto('/projetos/projects/ligadajustica/index.html');
-  await expect(page.locator('[aria-current="true"]')).toHaveAccessibleName('Home');
+  await expect(page.locator('.menu-item[aria-current="true"]')).toHaveAccessibleName('Home');
   await page.locator('[data-hero="Batman"]').click();
-  await expect(page.locator('[aria-current="true"]')).toHaveAccessibleName('Batman');
+  await expect(page.locator('.menu-item[aria-current="true"]')).toHaveAccessibleName('Batman');
 });

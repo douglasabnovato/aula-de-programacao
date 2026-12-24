@@ -149,7 +149,10 @@ body {
     color: #737198;
 }
 
-.message a button {
+.message .botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: absolute;
     width: 160px;
     height: 46px;
@@ -184,17 +187,34 @@ body {
     opacity: 0;
     -webkit-transition: opacity 400ms ease-in;
     -moz-transition: opacity 400ms ease-in;
-    transition: opacity 400ms ease-in;
+    transition: opacity 400ms ease-in, visibility 400ms;
     pointer-events: none;
+    visibility: hidden; /* fechado, o Tab não entra nele */
 }
 
 .modal:target {
     opacity: 1;
     pointer-events: auto;
+    visibility: visible;
+    transition: opacity 400ms ease-in; /* visível já no início, para receber o foco */
+}
+
+.botao:focus-visible,
+.sendBtn:focus-visible,
+.close:focus-visible,
+.container-modal input:focus-visible {
+    outline: 3px solid #201b7e;
+    outline-offset: 2px;
+}
+
+.fechar:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
 }
 
 .modal>div {
     width: 490px;
+    max-width: calc(100vw - 40px); /* cabe no celular */
     position: relative;
     margin: 10% auto;
     padding: 15px 20px;
@@ -225,7 +245,7 @@ body {
     background: #645bff;
     border-radius: 50%;
     font-size: 16px;
-    color: #201b7e;
+    color: #ffffff;
     text-decoration: none;
 }
 
@@ -243,6 +263,8 @@ body {
 }
 
 .container-modal form .sendBtn {
+    font-family: inherit;
+    font-weight: inherit;
     background-color: #645bff;
     color: white;
     border: 2px solid #645bff;
@@ -305,6 +327,10 @@ ul li:hover {
 }
 
 .close {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
     position: absolute;
     right: 0;
     top: 0;
