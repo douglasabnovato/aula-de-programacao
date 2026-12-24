@@ -4,6 +4,12 @@ let modeDarkTheme = localStorage.getItem("theme");
 
 // Na primeira visita não há tema salvo: fica o tema escuro escrito no HTML
 if (modeDarkTheme) document.documentElement.setAttribute("data-theme", modeDarkTheme);
+showTheme();
+
+function showTheme() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  themeToggler.setAttribute("aria-pressed", String(dark));
+}
 
 themeToggler.addEventListener("click", () => {
   let targetTheme;
@@ -17,6 +23,7 @@ themeToggler.addEventListener("click", () => {
 
   localStorage.setItem("theme", targetTheme);
   document.documentElement.setAttribute("data-theme", targetTheme);
+  showTheme();
 });
 
 function main() {
@@ -51,6 +58,7 @@ function renderLegend(groups) {
 function createTableItem(company) {
   let tableItem = document.createElement("div");
   tableItem.tabIndex = "0";
+  tableItem.setAttribute("role", "button");
   tableItem.className = "table-item";
   tableItem.style.gridRow = company.Linha;
   tableItem.style.gridColumn = company.Coluna;
@@ -59,6 +67,7 @@ function createTableItem(company) {
   tableItem.addEventListener("click", () => onTableItemClicked(company));
   tableItem.addEventListener("keydown", function (e) {
     if (e.key === "Enter") {
+      e.preventDefault(); // senão, o mesmo Enter apertaria o "Close" que recebe o foco
       onTableItemClicked(company);
     }
     if (e.which === 32) {
@@ -88,7 +97,6 @@ function createTableItem(company) {
 
 function createLegendItem(group) {
   let legendItem = document.createElement("div");
-  legendItem.tabIndex = "0";
   legendItem.className = "legend-item";
 
   let checkbox = document.createElement("input");
@@ -114,6 +122,8 @@ function createLegendItem(group) {
   return legendItem;
 }
 
+let openedBy = null; // quem abriu a janela recebe o foco de volta
+
 function onTableItemClicked(company) {
   title = document.querySelector(".modal-title");
   title.style.color = company.Cor;
@@ -125,6 +135,8 @@ function onTableItemClicked(company) {
 
   document.querySelector(".modal-description").innerHTML = company.Descricao;
   document.querySelector(".modal").style.display = "flex";
+  openedBy = document.activeElement;
+  document.querySelector(".modal-close").focus();
 }
 
 function onLegendItemClicked(legendItem) {
@@ -166,8 +178,13 @@ function setEventListeners() {
 function closeModal(e) {
   const target = e.target.className;
 
-  if (target === "modal" || target === "modal-close" || e.key === "Escape") {
+  // Aberta, a janela só tem o "Close" para receber o foco
+  if (e.key === "Tab" && openedBy) e.preventDefault();
+
+  if (target === "modal" || (target === "modal-close" && e.type === "click") || e.key === "Escape") {
     document.querySelector(".modal").style.display = "none";
+    openedBy?.focus();
+    openedBy = null;
   }
 }
 

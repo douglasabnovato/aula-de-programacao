@@ -35,6 +35,11 @@ window.addEventListener("hashchange", function () {
   }
 });
 
+/* quem abre o endereço já com #abrirModal também começa no nome */
+window.addEventListener("load", function () {
+  if (location.hash === "#abrirModal") document.getElementById("name").focus();
+});
+
 document.addEventListener("keydown", function (e) {
   if (location.hash !== "#abrirModal") return;
   if (e.key === "Escape") location.hash = "#fechar";
@@ -70,10 +75,15 @@ var close = document.getElementsByClassName("close");
 var i;
 
 for (i = 0; i < close.length; i++) {
-  close[i].onclick = function () {
-    var div = this.parentElement;
-    div.style.display = "none";
-  };
+  close[i].onclick = removeElement;
+}
+
+/* o foco passa para o vizinho; sem nenhum, volta para "Inscreva-se" */
+function removeElement() {
+  var li = this.parentElement;
+  var vizinho = li.nextElementSibling || li.previousElementSibling;
+  li.remove();
+  (vizinho ? vizinho.querySelector(".close") : btn).focus();
 }
 
 function newElement() {
@@ -101,9 +111,6 @@ function newElement() {
   }
 
   for (i = 0; i < close.length; i++) {
-    close[i].onclick = function () {
-      var div = this.parentElement;
-      div.style.display = "none";
-    };
+    close[i].onclick = removeElement;
   }
 }
