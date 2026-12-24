@@ -1190,8 +1190,86 @@
         color: var(--white);
       }
 
-      /* No celular, a lista de e-mail cabe na tela */
+      /* No celular, uma coluna: nada sai da tela */
       @media (max-width: 768px) {
+        nav {
+          position: absolute; /* fica no topo: fixo, cobriria o texto ao rolar */
+          flex-wrap: wrap;
+          gap: 0.25rem 1rem;
+          padding: 1rem;
+        }
+        .nav-links {
+          width: 100%;
+          justify-content: space-between;
+          gap: 0.5rem;
+        }
+        .nav-links a {
+          display: block;
+          padding: 0.4rem 0;
+          font-size: 0.7rem;
+          letter-spacing: 0.02em;
+        }
+        .hero,
+        .features-grid,
+        .specs-inner,
+        .testimonials-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-left {
+          padding: 8rem 1.25rem 1rem;
+        }
+        .hero-right {
+          min-height: 430px;
+        }
+        .price-badge {
+          top: auto;
+          bottom: 1.25rem;
+          right: 1.25rem;
+        }
+        .features,
+        .specs,
+        .colors-section,
+        .testimonials,
+        .gallery-section,
+        .compare-section,
+        .faq-section,
+        .newsletter-section,
+        .cta-section {
+          padding: 5rem 1.25rem;
+        }
+        .stock-bar,
+        footer {
+          flex-wrap: wrap;
+          padding: 1.1rem 1.25rem;
+        }
+        .feature-card {
+          border-right: 0;
+          border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+        }
+        .specs-inner {
+          gap: 2rem;
+        }
+        .specs-item {
+          gap: 1rem;
+        }
+        .proof-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          padding: 2rem 1.25rem;
+        }
+        .compare-table th,
+        .compare-table td {
+          padding: 0.9rem 0.3rem;
+          font-size: clamp(0.62rem, 3vw, 0.7rem);
+          letter-spacing: 0;
+          text-transform: none;
+        }
+        .col-badge {
+          margin-left: 0;
+        }
+        .hero-actions,
+        .cta-actions {
+          flex-wrap: wrap;
+        }
         .newsletter-inner {
           grid-template-columns: minmax(0, 1fr);
           gap: 2rem;

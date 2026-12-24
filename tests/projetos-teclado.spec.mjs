@@ -306,6 +306,16 @@ test('countdown: ao remover, o foco vai para o inscrito vizinho', async ({ page 
   await expect(page.getByRole('button', { name: 'Remover Ana' })).toBeFocused();
 });
 
+test('countdown: ao abrir o cadastro, tudo nele já pode receber o foco', async ({ page }) => {
+  await abrir(page, 'countdown');
+  const escondidos = await page.evaluate(() => new Promise((ok) => {
+    window.addEventListener('hashchange', () => ok([...document.querySelectorAll('.modal a, .modal input, .modal button')]
+      .filter((el) => getComputedStyle(el).visibility !== 'visible').map((el) => el.className || el.id)));
+    document.getElementById('inscrever').click();
+  }));
+  expect(escondidos).toEqual([]);
+});
+
 test('countdown: aberta já no cadastro, a página começa no nome', async ({ page }) => {
   await page.goto('/projetos/projects/countdown/index.html#abrirModal', { waitUntil: 'load' });
   await expect(page.locator('#name')).toBeFocused();
@@ -389,6 +399,29 @@ test('calcados-ecommerce: a pergunta abre e fecha, e a resposta fechada não é 
   await expect(resposta).toBeHidden();
 });
 
+for (const width of [320, 375]) {
+  test(`calcados-ecommerce: nada sai da tela a ${width} px, e o tênis do topo aparece`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await abrir(page, 'calcados-ecommerce');
+    // O body esconde a sobra, então medir a rolagem não basta: mede cada elemento
+    const fora = await page.locator('body *').evaluateAll((els) => els
+      .filter((el) => !el.closest('.marquee-wrap, [aria-hidden="true"], #cursor') && (el.tagName === 'svg' || !el.closest('svg')))
+      .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+      .filter((el) => { const r = el.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1); })
+      .map((el) => `${el.tagName}.${el.getAttribute('class')}`));
+    expect([...new Set(fora)]).toEqual([]);
+    expect((await page.locator('.shoe-svg').boundingBox()).width).toBeGreaterThan(width * 0.7);
+  });
+}
+
+test('calcados-ecommerce: no celular, o menu não cobre o texto ao rolar', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await abrir(page, 'calcados-ecommerce');
+  await expect(page.getByRole('link', { name: 'Tecnologia' })).toBeInViewport();
+  await page.locator('#faq').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('link', { name: 'Tecnologia' })).not.toBeInViewport();
+});
+
 test('calcados-ecommerce: a lista de e-mail recusa vazio e confirma com Enter', async ({ page }) => {
   await abrir(page, 'calcados-ecommerce');
   const campo = page.getByRole('textbox', { name: 'Seu e-mail' });
@@ -398,6 +431,16 @@ test('calcados-ecommerce: a lista de e-mail recusa vazio e confirma com Enter', 
   await page.keyboard.type('ana@exemplo.com');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('status')).toContainText('Você está na lista');
+  await expect(page.locator('#nl-ok')).toBeVisible();
+  // A segunda inscrição também avisa: a mensagem some e volta
+  await page.evaluate(() => {
+    const ok = document.getElementById('nl-ok');
+    window.passos = [];
+    new MutationObserver(() => window.passos.push(ok.classList.contains('show'))).observe(ok, { attributeFilter: ['class'] });
+  });
+  await page.keyboard.type('bia@exemplo.com');
+  await page.keyboard.press('Enter');
+  await expect.poll(() => page.evaluate(() => window.passos)).toEqual([false, true]);
   expect(page.url()).not.toContain('?');
 });
 
@@ -498,6 +541,7 @@ test('internet-periodic-table: tema, filtro e janela do elemento pelo teclado', 
 
 test('catálogo: todo botão com onclick chama uma função que existe', async ({ page }) => {
   test.setTimeout(120_000);
+  // Vê só a primeira chamada de cada onclick, e só o que existe ao carregar a página
   const faltam = [];
   for (const { slug, path } of JSON.parse(readFileSync('projetos/projects.json', 'utf8'))) {
     await page.goto(`/projetos/${path.replace('./', '')}`, { waitUntil: 'load' });
