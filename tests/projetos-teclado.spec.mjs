@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 // Projetos do catálogo que só funcionavam com o mouse: aqui, tudo é feito pelo teclado.
 // A CI não baixa projetos/: lá estes testes são pulados.
@@ -15,7 +15,7 @@ const abrir = (page, projeto) => page.goto(`/projetos/projects/${projeto}/index.
 
 /* Aperta Tab até o foco chegar no elemento, e confere que o foco aparece na tela */
 async function tabAte(page, alvo) {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 60; i++) {
     await page.keyboard.press('Tab');
     if (await alvo.evaluate((el) => el === document.activeElement)) {
       const { outlineStyle, outlineWidth } = await alvo.evaluate((el) => {
@@ -328,14 +328,83 @@ for (const [projeto, espera] of [['onepiece', 8000], ['ligadajustica', 5000]]) {
   });
 }
 
-for (const projeto of ['slide-show', 'jogo-da-memoria', 'jogo-da-velha', 'uma-lampada', 'mini-kanban', 'countdown', 'onepiece', 'ligadajustica']) {
+test('calcados-ecommerce: a galeria muda de ângulo pelo teclado e arrastando', async ({ page }) => {
+  await abrir(page, 'calcados-ecommerce');
+  const topo = page.getByRole('button', { name: 'Topo' });
+  await tabAte(page, topo);
+  await page.keyboard.press('Enter');
+  await expect(topo).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Lateral' })).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#angle-badge')).toHaveText('50°');
+  expect(await page.locator('#gallery-frame').evaluate((el) => el.style.transform)).toContain('rotateX(50deg)');
+  await expect(page.locator('#drag-hint')).toHaveCSS('opacity', '0');
+
+  await page.locator('#gallery-stage').scrollIntoViewIfNeeded();
+  const palco = await page.locator('#gallery-stage').boundingBox();
+  await page.mouse.move(palco.x + 300, palco.y + 80);
+  await page.mouse.down();
+  await page.mouse.move(palco.x + 200, palco.y + 80);
+  await page.mouse.up();
+  await expect(page.getByRole('button', { name: 'Traseira' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('calcados-ecommerce: a pergunta abre e fecha, e a resposta fechada não é lida', async ({ page }) => {
+  await abrir(page, 'calcados-ecommerce');
+  const pergunta = page.getByRole('button', { name: /^O tênis serve para corrida/ });
+  const resposta = page.getByText('Sim. O VLTX-01 foi projetado');
+  await expect(resposta).toBeHidden();
+  await tabAte(page, pergunta);
+  await page.keyboard.press('Space');
+  await expect(pergunta).toHaveAttribute('aria-expanded', 'true');
+  await expect(resposta).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(resposta).toBeHidden();
+});
+
+test('calcados-ecommerce: a lista de e-mail recusa vazio e confirma com Enter', async ({ page }) => {
+  await abrir(page, 'calcados-ecommerce');
+  const campo = page.getByRole('textbox', { name: 'Seu e-mail' });
+  await tabAte(page, campo);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#nl-ok')).toBeHidden();
+  await page.keyboard.type('ana@exemplo.com');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toContainText('Você está na lista');
+  expect(page.url()).not.toContain('?');
+});
+
+test('calcados-ecommerce: no celular, os ângulos e a lista de e-mail cabem na tela', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await abrir(page, 'calcados-ecommerce');
+  const fora = await page.locator('.gallery-thumb, .newsletter-input, .newsletter-submit').evaluateAll((els) => els
+    .filter((el) => el.getBoundingClientRect().right > 375 || el.getBoundingClientRect().left < 0)
+    .map((el) => el.textContent.trim() || el.id));
+  expect(fora).toEqual([]);
+});
+
+test('catálogo: todo botão com onclick chama uma função que existe', async ({ page }) => {
+  test.setTimeout(120_000);
+  const faltam = [];
+  for (const { slug, path } of JSON.parse(readFileSync('projetos/projects.json', 'utf8'))) {
+    await page.goto(`/projetos/${path.replace('./', '')}`, { waitUntil: 'load' });
+    faltam.push(...await page.evaluate((nome) => [...document.querySelectorAll('[onclick]')]
+      .map((el) => /^\s*(\w+)\(/.exec(el.getAttribute('onclick'))?.[1])
+      .filter((f) => f && f !== 'if' && new Function(`return typeof ${f}`)() !== 'function') // vê também as declaradas com const
+      .map((f) => `${nome}: ${f}`), slug));
+  }
+  expect([...new Set(faltam)]).toEqual([]);
+});
+
+for (const projeto of ['calcados-ecommerce', 'slide-show', 'jogo-da-memoria', 'jogo-da-velha', 'uma-lampada', 'mini-kanban', 'countdown', 'onepiece', 'ligadajustica']) {
   test(`${projeto}: sem violações WCAG A e AA, com alvos de toque de 24 px`, async ({ page }) => {
     await abrir(page, projeto);
     // No meio da animação de entrada, a legenda ainda está apagada
     await page.evaluate(() => document.getAnimations().forEach((a) => {
       if (a.effect.getComputedTiming().endTime !== Infinity) a.finish();
     }));
-    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    const { violations } = await new AxeBuilder({ page })
+      .exclude('.hero-bg-text') // "VLTX" ao fundo do calcados: enfeite, com aria-hidden
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([]);
   });
 }
