@@ -262,21 +262,23 @@ body {
   overflow: hidden;
 }
 
-/* Projeto em destaque: a imagem entra como fundo, sem quebrar a leitura. */
+/* Projeto em destaque: a foto fica numa faixa no alto do cartão, sem texto por cima. */
 .project-card.featured {
   min-height: 186px;
-  padding-top: 72px; /* a faixa de 56px no alto mostra a foto, sem texto por cima */
-  background-size: cover;
-  background-position: center;
-  background-clip: padding-box; /* a foto não aparece por baixo da borda */
+  padding-top: 72px;
+  background-size: 0 0; /* a foto vem no style do cartão; quem a mostra é a faixa */
+  background-repeat: no-repeat;
   border-color: var(--border-forte);
 }
 
 .project-card.featured::before {
   content: "";
   position: absolute;
-  inset: 56px 0 0;
-  background: var(--card); /* liso: o texto não fica sobre a foto */
+  inset: 0 0 auto;
+  height: 56px;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center 14%; /* a parte de cima da tela do projeto, onde fica o título */
 }
 
 .project-card.featured > * {
