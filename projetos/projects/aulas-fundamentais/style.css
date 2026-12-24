@@ -93,11 +93,6 @@ body {
   text-transform: uppercase;
 }
 
-.sidebar-nav:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: -3px;
-}
-
 .sidebar-nav {
   flex-grow: 1;
   overflow-y: auto;
@@ -116,6 +111,20 @@ body {
   list-style: none;
 }
 
+/* O item é um botão, para o teclado abrir; estas linhas tiram a aparência padrão */
+.nav-item {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+}
+
+.nav-item:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+
 .nav-item {
   padding: 12px 25px;
   display: flex;
@@ -126,6 +135,17 @@ body {
   white-space: nowrap;
   font-size: 0.9rem;
   color: var(--text-main);
+  border-left: 3px solid transparent;
+}
+
+/* Só texto: ainda não existe uma tela de Dashboard para abrir */
+.nav-texto {
+  padding: 12px 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  font-size: 0.9rem;
   border-left: 3px solid transparent;
 }
 
@@ -141,6 +161,7 @@ body {
   font-weight: 600;
 }
 
+.nav-texto .icon,
 .nav-item .icon {
   font-style: normal;
   width: 18px;
@@ -373,7 +394,8 @@ body {
     padding: 15px;
   }
 
-  .nav-item {
+  .nav-item,
+  .nav-texto {
     padding: 10px 15px;
     font-size: 0.8rem;
     gap: 8px;
