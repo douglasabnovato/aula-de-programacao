@@ -29,6 +29,11 @@
         cursor: none;
       }
 
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+
       /* CURSOR CUSTOMIZADO */
       .cursor {
         width: 12px;
@@ -832,6 +837,7 @@
         overflow: hidden;
         cursor: none;
         user-select: none;
+        touch-action: pan-y; /* arrastar de lado gira; para cima e para baixo, a página rola */
       }
       .gallery-shoe-frame {
         width: 100%;
@@ -1033,7 +1039,9 @@
       .faq-answer {
         max-height: 0;
         overflow: hidden;
+        visibility: hidden; /* fechada, o leitor de tela não lê */
         transition:
+          visibility 0.4s,
           max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
           padding 0.3s;
         color: var(--light);
@@ -1042,6 +1050,7 @@
       }
       .faq-answer.open {
         max-height: 300px;
+        visibility: visible;
         padding-bottom: 1.5rem;
       }
 
@@ -1087,6 +1096,10 @@
       }
       .newsletter-input::placeholder {
         color: var(--mid);
+      }
+      .newsletter-input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
       }
       .newsletter-input:focus {
         border-color: rgba(232, 255, 71, 0.4);
@@ -1175,4 +1188,18 @@
         font-size: 0.9rem;
         font-weight: 500;
         color: var(--white);
-      } 
+      }
+
+      /* No celular, a lista de e-mail cabe na tela */
+      @media (max-width: 768px) {
+        .newsletter-inner {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2rem;
+        }
+        .newsletter-form {
+          flex-direction: column;
+        }
+        .newsletter-input {
+          border-right: 0.5px solid rgba(255, 255, 255, 0.12);
+        }
+      }

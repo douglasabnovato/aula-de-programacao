@@ -37,13 +37,13 @@
           máxima, cabedal de malha termoregulada e design que faz a rua parar.
         </p>
         <div class="size-selector">
-          <button class="size-btn" onclick="selectSize(this)">38</button>
-          <button class="size-btn" onclick="selectSize(this)">39</button>
-          <button class="size-btn active" onclick="selectSize(this)">40</button>
-          <button class="size-btn" onclick="selectSize(this)">41</button>
-          <button class="size-btn" onclick="selectSize(this)">42</button>
-          <button class="size-btn" onclick="selectSize(this)">43</button>
-          <button class="size-btn" onclick="selectSize(this)">44</button>
+          <button type="button" class="size-btn" aria-pressed="false" onclick="selectSize(this)">38</button>
+          <button type="button" class="size-btn" aria-pressed="false" onclick="selectSize(this)">39</button>
+          <button type="button" class="size-btn active" aria-pressed="true" onclick="selectSize(this)">40</button>
+          <button type="button" class="size-btn" aria-pressed="false" onclick="selectSize(this)">41</button>
+          <button type="button" class="size-btn" aria-pressed="false" onclick="selectSize(this)">42</button>
+          <button type="button" class="size-btn" aria-pressed="false" onclick="selectSize(this)">43</button>
+          <button type="button" class="size-btn" aria-pressed="false" onclick="selectSize(this)">44</button>
         </div>
         <div class="hero-actions">
           <a href="#" class="btn-primary" id="buy-btn">Comprar Agora</a>
@@ -1245,14 +1245,12 @@
           <div class="gallery-label">VLTX-01 — Void Black</div>
           <div class="gallery-angle-badge" id="angle-badge">0°</div>
         </div>
-        <div class="gallery-thumbs">
-          <div class="gallery-thumb active" onclick="setAngle(0, this)">
+        <div class="gallery-thumbs" role="group" aria-label="Ângulo do tênis">
+          <button type="button" class="gallery-thumb active" aria-pressed="true" onclick="setAngle(0, this)">
             Lateral
-          </div>
-          <div class="gallery-thumb" onclick="setAngle(1, this)">Frente</div>
-          <div class="gallery-thumb" onclick="setAngle(2, this)">Topo</div>
-          <div class="gallery-thumb" onclick="setAngle(3, this)">Traseira</div>
-          <div class="gallery-thumb" onclick="setAngle(4, this)">Sola</div>
+          </button>
+          <button type="button" class="gallery-thumb" aria-pressed="false" onclick="setAngle(1, this)">Frente</button>
+          <button type="button" class="gallery-thumb" aria-pressed="false" onclick="setAngle(2, this)">Topo</button>
         </div>
       </div>
     </section>
@@ -1327,9 +1325,9 @@
       <h2 class="section-title reveal">Temos respostas.</h2>
       <div class="faq-list reveal">
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
             O tênis serve para corrida e uso casual?
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
             Sim. O VLTX-01 foi projetado para performance em treinos, corridas
@@ -1339,9 +1337,9 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
             Qual a numeração correta? Devo pedir meu número usual?
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
             O VLTX-01 tem caimento fiel ao número. Recomendamos pedir seu número
@@ -1350,9 +1348,9 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
             Qual é o prazo de entrega?
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
             Entregas para capitais em até 24h úteis. Para demais regiões, de 2 a
@@ -1361,9 +1359,9 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
             Posso trocar se não servir?
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
             Sim. Você tem 30 dias a partir da data de entrega para solicitar
@@ -1373,9 +1371,9 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
             Como funciona a garantia de 12 meses?
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
             A garantia cobre defeitos de fabricação, como descolamento de sola,
@@ -1385,9 +1383,9 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
             O tênis é vegano?
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
             Sim! O VLTX-01 não utiliza nenhum material de origem animal em sua
@@ -1409,20 +1407,24 @@
           </p>
         </div>
         <div class="reveal">
-          <div class="newsletter-form">
+          <form class="newsletter-form" onsubmit="submitNewsletter(); return false;">
             <input
               class="newsletter-input"
               type="email"
               placeholder="seu@email.com"
               id="nl-input"
+              aria-label="Seu e-mail"
+              required
             />
-            <button class="newsletter-submit" onclick="submitNewsletter()">
+            <button type="submit" class="newsletter-submit">
               Entrar na lista
             </button>
-          </div>
+          </form>
+          <div role="status">
           <div class="newsletter-ok" id="nl-ok">
             <span style="color: var(--accent); font-size: 1rem">✓</span> Você
             está na lista. Bem-vindo ao clube.
+          </div>
           </div>
         </div>
       </div>

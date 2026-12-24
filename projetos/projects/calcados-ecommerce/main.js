@@ -12,10 +12,64 @@ document
 
 // SIZE SELECTOR
 function selectSize(btn) {
-  document
-    .querySelectorAll(".size-btn")
-    .forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
+  marcar(".size-btn", btn);
+}
+
+// Marca o botão escolhido do grupo, na tela e para o leitor de tela
+function marcar(grupo, btn) {
+  document.querySelectorAll(grupo).forEach((b) => {
+    b.classList.toggle("active", b === btn);
+    b.setAttribute("aria-pressed", String(b === btn));
+  });
+}
+
+// GALERIA — há um desenho só, o do lado: cada ângulo gira esse desenho.
+// Traseira e sola pedem desenhos próprios
+const ANGULOS = [
+  { giro: "none", rotulo: "0°" },
+  { giro: "perspective(900px) rotateY(60deg)", rotulo: "60°" },
+  { giro: "perspective(900px) rotateX(50deg)", rotulo: "50°" },
+];
+let anguloAtual = 0;
+
+function setAngle(indice, btn) {
+  anguloAtual = indice;
+  document.getElementById("gallery-frame").style.transform = ANGULOS[indice].giro;
+  document.getElementById("angle-badge").textContent = ANGULOS[indice].rotulo;
+  document.getElementById("drag-hint").classList.add("hidden");
+  marcar(".gallery-thumb", btn);
+}
+
+// Arrastar de lado passa para o ângulo vizinho
+const palco = document.getElementById("gallery-stage");
+let inicioDoArrasto = null;
+palco.addEventListener("pointerdown", (e) => {
+  inicioDoArrasto = e.clientX;
+});
+window.addEventListener("pointercancel", () => {
+  inicioDoArrasto = null;
+});
+window.addEventListener("pointerup", (e) => {
+  if (inicioDoArrasto === null) return;
+  const distancia = e.clientX - inicioDoArrasto;
+  inicioDoArrasto = null;
+  if (Math.abs(distancia) < 40) return;
+  const total = ANGULOS.length;
+  const proximo = (anguloAtual + (distancia < 0 ? 1 : -1) + total) % total;
+  setAngle(proximo, document.querySelectorAll(".gallery-thumb")[proximo]);
+});
+
+// PERGUNTAS FREQUENTES
+function toggleFaq(btn) {
+  const aberta = btn.classList.toggle("open");
+  btn.nextElementSibling.classList.toggle("open", aberta);
+  btn.setAttribute("aria-expanded", String(aberta));
+}
+
+// LISTA DE E-MAIL — demonstração: nada é enviado nem guardado
+function submitNewsletter() {
+  document.getElementById("nl-input").value = "";
+  document.getElementById("nl-ok").classList.add("show");
 }
 
 // SCROLL REVEAL
