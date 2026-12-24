@@ -123,6 +123,10 @@ body {
   color: #222;
 }
 
+.enterprise.table-item-inner:hover, .enterprise.highlight {
+  color: #fff;
+}
+
 /* A cor da categoria puxada para a cor do texto do tema, para dar leitura no claro e no escuro */
 .table-item-inner > * {
   color: color-mix(in srgb, currentColor var(--tom-categoria, 60%), var(--theme-titulo));

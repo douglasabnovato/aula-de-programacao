@@ -36,6 +36,9 @@ for (const pagina of paginas) {
       const resposta = await page.goto(pagina, { waitUntil: 'load' });
       expect(resposta.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', EM_INGLES.includes(pagina) ? /^en/ : /^pt(-br)?$/i);
+      // Sem o charset na página, quem abre o arquivo do disco vê "programaÃ§Ã£o" (o GitHub Pages esconde o defeito)
+      expect(await page.evaluate(() => document.querySelector('meta[charset], meta[http-equiv="Content-Type" i]')?.outerHTML ?? 'sem charset')).toMatch(/utf-8/i);
+      expect(await page.locator('body').innerText()).not.toMatch(/[ÃÂ][\u0080-\u00BF]/);
       // Leva ao fim as entradas animadas: no meio delas, o axe mede um tom que ninguém lê
       await page.waitForTimeout(300);
       await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
