@@ -14,7 +14,7 @@
   --error: #f7768e;
 
   --text-main: #a9b1d6;
-  --text-dim: #565f89;
+  --text-dim: #828ab1;
   --white: #c0caf5;
 
   /* Variáveis dinâmicas para controle fácil */
@@ -91,6 +91,11 @@ body {
   font-size: 0.65rem;
   color: var(--text-dim);
   text-transform: uppercase;
+}
+
+.sidebar-nav:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
 }
 
 .sidebar-nav {

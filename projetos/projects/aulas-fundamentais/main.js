@@ -60,6 +60,7 @@ async function carregarDesafio(id) {
 
     const iframe = document.createElement("iframe");
     iframe.id = "dynamic-lesson-frame";
+    iframe.title = "Prévia da aula";
     iframe.src = path;
     iframe.style.width = "100%";
     iframe.style.height = "100%";

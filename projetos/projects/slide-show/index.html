@@ -48,6 +48,7 @@
 
       .mySlides {
         display: none;
+        position: relative; /* a legenda encosta na foto, e não no fim da página */
       }
       img {
         vertical-align: middle;
@@ -85,10 +86,11 @@
       /* Caption text */
       .text {
         color: #f2f2f2;
+        background-color: rgba(0, 0, 0, 0.75);
         font-size: 15px;
         padding: 8px 12px;
         position: absolute;
-        bottom: 8px;
+        bottom: 0;
         width: 100%;
         text-align: center;
       }
@@ -167,6 +169,7 @@
         <div class="numbertext">1 / 3</div>
         <img
           src="https://www.w3schools.com/howto/img_nature_wide.jpg"
+          alt="Encosta de pedra com mata ao fundo, sob luz dourada"
           style="width: 100%"
         />
         <div class="text">Caption Text</div>
@@ -176,6 +179,7 @@
         <div class="numbertext">2 / 3</div>
         <img
           src="https://www.w3schools.com/howto/img_snow_wide.jpg"
+          alt="Montanhas cobertas de neve sob céu azul"
           style="width: 100%"
         />
         <div class="text">Caption Two</div>
@@ -185,6 +189,7 @@
         <div class="numbertext">3 / 3</div>
         <img
           src="https://www.w3schools.com/howto/img_mountains_wide.jpg"
+          alt="Montanhas e um vale, sob nuvens"
           style="width: 100%"
         />
         <div class="text">Caption Three</div>

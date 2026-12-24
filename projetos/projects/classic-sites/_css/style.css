@@ -57,7 +57,7 @@ header#cabecalho h1{
 header#cabecalho h2{
     font-family: 'Titillium Web', sans-serif;
     font-size: 15pt;
-    color: #888888;
+    color: #757575;
     padding: 0px;
     margin-top: 0px;
 }
@@ -155,7 +155,7 @@ header#cabecalho-artigo h1{
 }
 header#cabecalho-artigo h2{
     font-size: 13pt;
-    color: #cecece;
+    color: #757575;
     background-color: #ffffff;
     margin: 0px;
 }
@@ -192,7 +192,7 @@ table#tabelaspec td.cd{
 }
 
 table#tabelaspec caption{ 
-    color: #888888;
+    color: #757575;
     font-size: 13pt;
     font-weight: bolder;
 }

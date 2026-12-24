@@ -27,7 +27,7 @@ body {
 .cabecalhoPrincipal-nav-link {
 	padding: 10px;
 	margin-bottom: 10px;
-	color: #9799A6;
+	color: #717484;
 	background-color: #FFF;
 	text-decoration: none;
 	transition: .5s;
@@ -123,8 +123,8 @@ body {
 	margin-top: 0;
 }
 
-.navmap-list-title-bancoDeDados { color: #EC6E5A; border-left: 4px solid #EC6E5A; }
-.navmap-list-title-framework { color: #AD85BF; border-left: 4px solid #AD85BF; }
+.navmap-list-title-bancoDeDados { color: #ed7663; border-left: 4px solid #EC6E5A; }
+.navmap-list-title-framework { color: #b18cc3; border-left: 4px solid #AD85BF; }
 .navmap-list-title-frontend { color: #5EC6F3; border-left: 4px solid #5EC6F3; }
 .navmap-list-title-backend { color: #25D285; border-left: 4px solid #25D285; }
 
@@ -156,7 +156,7 @@ body {
 .rodapePrincipal-contatoForm-submit {
 	border-top-right-radius: 5px;
 	border-bottom-right-radius: 5px;
-	background-color: #4DBA7A;
+	background-color: #338354;
 	color: #FFF;
 	cursor: pointer;
 	
@@ -165,13 +165,13 @@ body {
 .rodapePrincipal-contatoForm-submit,
 .rodapePrincipal-contatoForm-emailInput {
 	outline: 0;
-	border: 1px solid #4DBA7A;
+	border: 1px solid #338354;
 	box-sizing: border-box;
 	font-size: 16px;
 }
 
 .videoSobre {
-	background-color: #5E9EDC;
+	background-color: #2a77c2;
 	padding: 25px 0;
 
 }
@@ -196,7 +196,7 @@ body {
 
 .videoSobre-button {
 	border-radius: 8px;
-	background-color: #ec6e5a;
+	background-color: #db3419;
 	display: block;
 	color: #FFF;
 	border: none;
