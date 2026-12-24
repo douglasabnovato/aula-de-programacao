@@ -74,3 +74,12 @@ for (const [projeto, item, conteudo] of [
     });
   }
 }
+
+test('em aulas-fundamentais, o quadro da aula aberta tem título para o leitor de tela', async ({ page }) => {
+  test.skip(!temProjetos, 'a pasta projetos/ não veio neste checkout');
+  await page.goto('/projetos/projects/aulas-fundamentais/index.html');
+  await page.locator('#menu-desafio-2').click();
+  // Este quadro nasce no main.js ao abrir a aula: não é o <iframe> que já vem no HTML
+  await expect(page.locator('#dynamic-lesson-frame')).toHaveAttribute('src', 'aulas/aula2/index.html');
+  await expect(page.locator('#dynamic-lesson-frame')).toHaveAttribute('title', /\S/);
+});
