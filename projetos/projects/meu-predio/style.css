@@ -4,11 +4,12 @@
   --bg-card: #ffffff;
   --bg-hero: linear-gradient(135deg, #1e293b 0%, #334155 100%);
   --text-main: #0f172a;
-  --text-muted: #64748b;
-  --accent: #3b82f6;
-  --accent-vazia: #10b981; /* Verde para disponibilidade/sucesso */
+  --text-muted: #617187;
+  --accent: #1a6df4;
+  --accent-vazia: #0b7f58; /* Verde para disponibilidade/sucesso */
   --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   --border: #e2e8f0;
+  --sobre-accent: #ffffff;
   --skeleton-bg: #e2e8f0;
 }
 
@@ -22,6 +23,7 @@
   --accent-vazia: #34d399;
   --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
   --border: #334155;
+  --sobre-accent: #0f172a;
   --skeleton-bg: #334155;
 }
 
@@ -127,7 +129,7 @@ body {
 
 .filter-btn.active {
   background: var(--accent);
-  color: white;
+  color: var(--sobre-accent);
   border-color: var(--accent);
 }
 
@@ -140,7 +142,7 @@ body {
 .btn-negocios.active,
 .btn-negocios:hover {
   background: var(--accent-vazia) !important;
-  color: white !important;
+  color: var(--sobre-accent) !important;
 }
 
 /* 6. Grid de Diretório */
@@ -214,7 +216,7 @@ body {
 }
 .card-vazia .badge {
   background: var(--accent-vazia);
-  color: white;
+  color: var(--sobre-accent);
 }
 
 /* 9. Skeleton Screen */

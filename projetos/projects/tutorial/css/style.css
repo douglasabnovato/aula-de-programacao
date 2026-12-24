@@ -17,7 +17,7 @@ body {
 /* HEADER */
 
 header {
-    background-color: #0080ed;
+    background-color: #0075d9;
 }
 
 header .container {
@@ -108,11 +108,11 @@ form input {
     height: 45px;
     margin-bottom: 13px;
     border-radius: 20px;
-    border: 2px solid #0080ed;
+    border: 2px solid #0075d9;
 }
 
 form [type="submit"] {
-    background-color: #0080ed;
+    background-color: #0075d9;
     color: white;
     width: 150px;
     padding-left: 0px;
@@ -149,7 +149,7 @@ a {
     font-size: 16px;
     line-height: 26px;
     font-weight: 400;
-    color: rgb(187, 185, 185);
+    color: #777474;
 }
 
 .card {

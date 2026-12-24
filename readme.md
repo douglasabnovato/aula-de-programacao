@@ -142,6 +142,8 @@ Antes eram 56 ícones diferentes vindos do Font Awesome por CDN. Dois problemas:
 | `featured` | `true` dá borda destacada e card maior; exige `image` |
 | `image` | opcional; sem ela o card mostra só o ícone da tecnologia |
 
+O catálogo e a página de entrada de cada projeto seguem o contraste, o idioma e o texto de imagem da WCAG (`tests/catalogo-projetos.spec.mjs`); as páginas de dentro dos projetos ficam como registro de estudo, sem ajuste.
+
 ---
 
 ### Aulas publicadas por módulo

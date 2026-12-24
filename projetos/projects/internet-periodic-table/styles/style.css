@@ -123,6 +123,19 @@ body {
   color: #222;
 }
 
+/* A cor da categoria puxada para a cor do texto do tema, para dar leitura no claro e no escuro */
+.table-item-inner > * {
+  color: color-mix(in srgb, currentColor var(--tom-categoria, 60%), var(--theme-titulo));
+}
+
+html[data-theme="light"] {
+  --tom-categoria: 30%;
+}
+
+.table-item-inner:hover > *, .highlight > * {
+  color: inherit;
+}
+
 .short-title {
   font-size: 35px;
   font-weight: 700;

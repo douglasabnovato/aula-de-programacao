@@ -22,7 +22,7 @@ function atualizarSaldo() {
   }, 0);
 
   saldoDisplay.textContent = `R$ ${total.toFixed(2)}`;
-  saldoDisplay.style.color = total >= 0 ? "#2ecc71" : "#e74c3c";
+  saldoDisplay.style.color = total >= 0 ? "#1e864a" : "#e74c3c";
 }
 
 // 3. Adicionar na Interface

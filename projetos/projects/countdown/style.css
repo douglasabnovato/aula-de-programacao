@@ -2,9 +2,9 @@
 
 :root {
     --black: #4D4C59;
-    --purple: #6C63FF;
-    --light-grey: #C8C8C8;
-    --text-color: #9C9AB6;
+    --purple: #645bff;
+    --light-grey: #757575;
+    --text-color: #737198;
 }
 
 * {
@@ -58,7 +58,7 @@ body {
     line-height: 54px;
     letter-spacing: 0.105em;
     text-transform: uppercase;
-    color: #6C63FF;
+    color: #645bff;
 }
 
 .title .day-title {
@@ -73,7 +73,7 @@ body {
     font-size: 14px;
     line-height: 21px;
     text-transform: capitalize;
-    color: #C8C8C8;
+    color: #757575;
 }
 
 .title .hour-title {
@@ -88,7 +88,7 @@ body {
     font-size: 14px;
     line-height: 21px;
     text-transform: capitalize;
-    color: #C8C8C8;
+    color: #757575;
 }
 
 .title .minute-title {
@@ -103,7 +103,7 @@ body {
     font-size: 14px;
     line-height: 21px;
     text-transform: capitalize;
-    color: #C8C8C8;
+    color: #757575;
 }
 
 .title .second-title {
@@ -118,7 +118,7 @@ body {
     font-size: 14px;
     line-height: 21px;
     text-transform: capitalize;
-    color: #C8C8C8;
+    color: #757575;
 }
 
 .counter {
@@ -146,7 +146,7 @@ body {
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
-    color: #9C9AB6;
+    color: #737198;
 }
 
 .message a button {
@@ -161,9 +161,9 @@ body {
     font-size: 16px;
     line-height: 24px;
     color: #FFFFFF;
-    background: #6C63FF;
+    background: #645bff;
     border-radius: 10px;
-    border: #6C63FF;
+    border: #645bff;
     cursor: pointer;
 }
 
@@ -202,14 +202,14 @@ body {
 }
 
 .container-modal {
-    color: #6C63FF;
+    color: #645bff;
     font-weight: 700;
 }
 
 .header-modal {
     padding: 20px 30px;
     text-align: center;
-    background: #6C63FF;
+    background: #645bff;
     color: white;
     font-size: 30px;
 }
@@ -222,7 +222,7 @@ body {
     text-align: center;
     line-height: 30px;
     margin-top: 5px;
-    background: #6C63FF;
+    background: #645bff;
     border-radius: 50%;
     font-size: 16px;
     color: #201b7e;
@@ -239,13 +239,13 @@ body {
     padding: 12px 20px;
     margin: 8px 0;
     box-sizing: border-box;
-    border: 1px solid #6C63FF;
+    border: 1px solid #645bff;
 }
 
 .container-modal form .sendBtn {
-    background-color: #6C63FF;
+    background-color: #645bff;
     color: white;
-    border: 2px solid #6C63FF;
+    border: 2px solid #645bff;
     padding: 16px 32px;
     text-align: center;
     text-decoration: none;
@@ -258,7 +258,7 @@ body {
 
 .container-modal form input[type=submit]:hover {
     background-color: white;
-    color: #6C63FF;
+    color: #645bff;
 }
 
 .data-list {
@@ -312,7 +312,7 @@ ul li:hover {
 }
 
 .close:hover {
-    background-color: #6C63FF;
+    background-color: #645bff;
     color: white;
     cursor: pointer;
 }

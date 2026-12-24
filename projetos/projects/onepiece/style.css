@@ -10,13 +10,13 @@
   --bg-card: #111010;
   --gold: #c9a84c;
   --gold-light: #e8c96a;
-  --gold-dim: #7a6130;
+  --gold-dim: #9c7c3d;
   --red: #c0392b;
   --red-glow: rgba(192, 57, 43, 0.25);
   --cream: #f0e6cc;
   --cream-dim: #a89878;
   --text: #ede8df;
-  --text-muted: #7a7065;
+  --text-muted: #8a7e72;
   --glass: rgba(255, 255, 255, 0.03);
   --glass-border: rgba(201, 168, 76, 0.12);
   --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
