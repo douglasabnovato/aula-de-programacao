@@ -90,7 +90,8 @@ for (const projeto of ['treinar-js', 'aulas-fundamentais']) {
     await page.goto(`/projetos/projects/${projeto}/index.html`);
     await expect(page.locator('.sidebar-nav button').first()).toBeVisible();
     const semFuncao = await page.locator('.sidebar-nav button').evaluateAll((botoes) => botoes
-      .map((b) => b.getAttribute('onclick')?.match(/^\w+/)?.[0])
+      .filter((b) => b.hasAttribute('onclick')) // sem onclick, o botão pode usar addEventListener
+      .map((b) => b.getAttribute('onclick').match(/^\w+/)?.[0])
       .filter((nome) => typeof window[nome] !== 'function'));
     expect(semFuncao).toEqual([]);
   });

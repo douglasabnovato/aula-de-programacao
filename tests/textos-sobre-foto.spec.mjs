@@ -14,13 +14,21 @@ async function piorContraste(page, texto) {
     if (a.effect?.getComputedTiming().endTime === Infinity) a.pause();
     else a.finish();
   }));
+  await expect.poll(() => texto.evaluate((el) => {
+    let opacidade = 1;
+    for (let pai = el; pai; pai = pai.parentElement) opacidade *= Number(getComputedStyle(pai).opacity);
+    return opacidade;
+  }), 'o texto aparece por inteiro').toBe(1);
   const { cor, clip } = await texto.evaluate((el) => {
     const faixa = document.createRange();
     faixa.selectNodeContents(el);
-    const { x, y, width, height } = faixa.getBoundingClientRect();
-    return { cor: getComputedStyle(el).color, clip: { x, y, width, height } };
+    const letras = faixa.getBoundingClientRect();
+    const { left: x, top: y, right } = letras;
+    // Texto cortado com reticências: as linhas escondidas passam da caixa e não contam
+    const fim = getComputedStyle(el).overflowY === 'hidden' ? Math.min(letras.bottom, el.getBoundingClientRect().bottom) : letras.bottom;
+    return { cor: getComputedStyle(el).webkitTextFillColor, clip: { x, y, width: right - x, height: fim - y } };
   });
-  const esconder = await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; transition: none !important; }' });
+  const esconder = await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; transition: none !important; }' });
   const foto = (await page.screenshot({ clip })).toString('base64');
   await esconder.evaluate((el) => el.remove());
   return page.evaluate(async ([png, corTexto]) => {
@@ -47,11 +55,18 @@ async function piorContraste(page, texto) {
   }, [foto, cor]);
 }
 
+// Letra grande na WCAG: 24 px, ou 18,66 px em negrito
+const letraGrande = (texto) => texto.evaluate((el) => {
+  const { fontSize, fontWeight } = getComputedStyle(el);
+  return parseFloat(fontSize) >= 24 || (parseFloat(fontSize) >= 18.66 && Number(fontWeight) >= 700);
+});
+
 // Mede todos os textos do seletor e devolve só os fracos, para a falha dizer quais são
 async function fracos(page, seletor, minimo) {
   const lista = [];
   await expect(page.locator(seletor).first()).toBeVisible();
   for (const texto of await page.locator(seletor).filter({ visible: true }).all()) {
+    if (minimo < 4.5) expect(await letraGrande(texto), 'o mínimo 3 só vale em letra grande').toBe(true);
     const valor = await piorContraste(page, texto);
     if (!(valor >= minimo)) lista.push(`${(await texto.innerText()).trim()}: ${valor.toFixed(2)}`);
   }
@@ -136,3 +151,25 @@ for (const width of LARGURAS) {
     expect(await fracos(page, ':is(.prev, .next, .numbertext)', 4.5)).toEqual([]);
   });
 }
+
+test('catálogo: no alto dos cartões em destaque, a foto aparece sem texto por cima', async ({ page }) => {
+  for (const width of LARGURAS) {
+    await abrir(page, '', width);
+    const folgas = await page.locator('.project-card.featured').evaluateAll((cartoes) => cartoes.map((c) =>
+      Math.min(...[...c.children].map((el) => el.getBoundingClientRect().top)) - c.getBoundingClientRect().top));
+    expect(folgas.length).toBeGreaterThan(0);
+    for (const folga of folgas) expect(folga, `a ${width} px`).toBeGreaterThanOrEqual(56);
+  }
+});
+
+test('ligadajustica: a 375 px, cada item do menu aparece inteiro com o foco', async ({ page }) => {
+  await abrir(page, 'ligadajustica', 375);
+  const itens = await page.locator('.menu-item').all();
+  expect(itens.length).toBe(10);
+  await itens[0].focus();
+  for (const item of itens) {
+    await expect(item).toBeFocused();
+    await expect(item).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('Tab');
+  }
+});

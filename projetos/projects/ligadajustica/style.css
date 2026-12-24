@@ -256,6 +256,7 @@ p {
     margin: 0 5px;
     padding: 8px;
     min-width: 60px;
+    min-height: 44px;
     justify-content: center;
     border-left: none;
   }
