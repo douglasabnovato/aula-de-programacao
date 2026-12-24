@@ -22,52 +22,56 @@
       <main class="kanban-board" tabindex="0" aria-label="Quadro de tarefas">
         <section class="column">
           <div class="column-header">
-            <h3><i class="fas fa-list-ul"></i> À Fazer</h3>
+            <h3 id="titulo-todo"><i class="fas fa-list-ul" aria-hidden="true"></i> À Fazer</h3>
             <span class="count" id="count-todo">0</span>
           </div>
           <ul
             id="todo"
             class="task-list"
+            aria-labelledby="titulo-todo"
             ondrop="drop(event)"
             ondragover="allowDrop(event)"
           ></ul>
-          <div class="add-action" onclick="showInput(this)">
-            <i class="fas fa-plus"></i> Adicionar tarefa
-          </div>
+          <button type="button" class="add-action" onclick="showInput(this)">
+            <i class="fas fa-plus" aria-hidden="true"></i> Adicionar tarefa
+          </button>
         </section>
 
         <section class="column">
           <div class="column-header">
-            <h3><i class="fas fa-spinner fa-spin"></i> Fazendo</h3>
+            <h3 id="titulo-doing"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Fazendo</h3>
             <span class="count" id="count-doing">0</span>
           </div>
           <ul
             id="doing"
             class="task-list"
+            aria-labelledby="titulo-doing"
             ondrop="drop(event)"
             ondragover="allowDrop(event)"
           ></ul>
-          <div class="add-action" onclick="showInput(this)">
-            <i class="fas fa-plus"></i> Adicionar tarefa
-          </div>
+          <button type="button" class="add-action" onclick="showInput(this)">
+            <i class="fas fa-plus" aria-hidden="true"></i> Adicionar tarefa
+          </button>
         </section>
 
         <section class="column">
           <div class="column-header">
-            <h3><i class="fas fa-check-double"></i> Feito</h3>
+            <h3 id="titulo-done"><i class="fas fa-check-double" aria-hidden="true"></i> Feito</h3>
             <span class="count" id="count-done">0</span>
           </div>
           <ul
             id="done"
             class="task-list"
+            aria-labelledby="titulo-done"
             ondrop="drop(event)"
             ondragover="allowDrop(event)"
           ></ul>
-          <div class="add-action" onclick="showInput(this)">
-            <i class="fas fa-plus"></i> Adicionar tarefa
-          </div>
+          <button type="button" class="add-action" onclick="showInput(this)">
+            <i class="fas fa-plus" aria-hidden="true"></i> Adicionar tarefa
+          </button>
         </section>
       </main>
+      <p id="aviso" class="so-leitor" role="status"></p>
 
       <footer class="app-footer">
         <div class="footer-content">

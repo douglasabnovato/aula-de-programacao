@@ -26,6 +26,33 @@ btn.onclick = function () {
   modal.style.display = "block";
 };
 
+/* o endereço diz se o modal está aberto: o foco entra nele e, ao fechar, volta */
+window.addEventListener("hashchange", function () {
+  if (location.hash === "#abrirModal") {
+    document.getElementById("name").focus();
+  } else {
+    btn.focus();
+  }
+});
+
+document.addEventListener("keydown", function (e) {
+  if (location.hash !== "#abrirModal") return;
+  if (e.key === "Escape") location.hash = "#fechar";
+  if (e.key !== "Tab") return;
+
+  /* com o modal aberto, o Tab dá a volta dentro dele */
+  var itens = modal.querySelectorAll("a, input, button");
+  var primeiro = itens[0];
+  var ultimo = itens[itens.length - 1];
+  if (e.shiftKey && document.activeElement === primeiro) {
+    e.preventDefault();
+    ultimo.focus();
+  } else if (!e.shiftKey && document.activeElement === ultimo) {
+    e.preventDefault();
+    primeiro.focus();
+  }
+});
+
 /* adicionar list */
 
 var myNodelist = document.getElementsByTagName("LI");
@@ -63,7 +90,9 @@ function newElement() {
     document.getElementById("myUL").appendChild(li);
     document.getElementById("name").value = "";
     document.getElementById("email").value = "";
-    var span = document.createElement("SPAN");
+    var span = document.createElement("button");
+    span.type = "button";
+    span.setAttribute("aria-label", "Remover " + inputValueName);
     var txt = document.createTextNode("\u00D7");
     span.className = "close";
     span.appendChild(txt);
