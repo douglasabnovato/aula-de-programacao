@@ -282,6 +282,33 @@ test('countdown: abre o cadastro, envia com Enter, remove e fecha pelo teclado',
   await tabAte(page, page.getByRole('button', { name: 'Remover Ana' }));
   await page.keyboard.press('Enter');
   await expect(page.getByText('Ana: ana@exemplo.com')).toBeHidden();
+  await expect(abrirCadastro).toBeFocused(); // sem mais ninguém na lista
+});
+
+test('countdown: ao remover, o foco vai para o inscrito vizinho', async ({ page }) => {
+  await abrir(page, 'countdown');
+  await page.getByRole('link', { name: 'Inscreva-se' }).click();
+  for (const nome of ['Ana', 'Bia', 'Caio']) {
+    await page.locator('#name').fill(nome);
+    await page.locator('#email').fill(`${nome.toLowerCase()}@exemplo.com`);
+    await page.keyboard.press('Enter');
+  }
+  // Sem @, o navegador recusa
+  await page.locator('#name').fill('Davi');
+  await page.locator('#email').fill('davi');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#myUL li')).toHaveCount(3);
+  await page.keyboard.press('Escape');
+  await tabAte(page, page.getByRole('button', { name: 'Remover Bia' }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Remover Caio' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Remover Ana' })).toBeFocused();
+});
+
+test('countdown: aberta já no cadastro, a página começa no nome', async ({ page }) => {
+  await page.goto('/projetos/projects/countdown/index.html#abrirModal', { waitUntil: 'load' });
+  await expect(page.locator('#name')).toBeFocused();
 });
 
 test('countdown: o cadastro cabe na tela do celular', async ({ page }) => {
@@ -402,6 +429,9 @@ test('dio-spread: o menu troca o conteúdo e marca o item atual', async ({ page 
   await tabAte(page, usp);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('USP');
+  // Só o título é anunciado, e não o texto inteiro
+  await expect(page.getByRole('status')).toHaveText(await page.getByRole('heading', { level: 1 }).innerText());
+  await expect(page.locator('[aria-live]')).toHaveCount(0);
   await expect(usp).toHaveAttribute('aria-current', 'true');
   await expect(usp).toBeFocused();
 });

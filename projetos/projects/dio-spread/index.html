@@ -73,6 +73,16 @@
         font-size: 0.9rem;
       }
 
+      /* Só para o leitor de tela */
+      .so-leitor {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
       .nav-item:focus-visible,
       .data-card button:focus-visible {
         outline: 3px solid white;
@@ -156,7 +166,8 @@
     </aside>
 
     <main class="main" tabindex="0">
-      <div id="display-area" aria-live="polite">
+      <p id="aviso" class="so-leitor" role="status"></p>
+      <div id="display-area">
         <div class="content-header">
           <h1>Selecione um Módulo</h1>
         </div>
@@ -221,6 +232,9 @@
                     </button>
                 </div>
             `;
+
+        // O leitor de tela anuncia só o título; o texto fica para quem quiser ler
+        document.getElementById("aviso").textContent = data.title;
 
         // Gerencia classe Active
         document

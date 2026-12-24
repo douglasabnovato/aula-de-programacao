@@ -101,7 +101,7 @@ function renderPlaylist() {
         </div>
         <div class="card-content">
           <h4>
-            <button type="button" class="card-play" data-acao="play"${isActive && ' aria-current="true"'} onclick="playVideo('${video.id}')"><span>${video.title}</span></button>
+            <button type="button" class="card-play" data-acao="play"${isActive ? ' aria-current="true"' : ""} onclick="playVideo('${video.id}')"><span>${video.title}</span></button>
           </h4>
           <div class="card-channel" onclick="playVideo('${video.id}')">
             <i class="fas fa-check-circle"></i> ${video.channel}
