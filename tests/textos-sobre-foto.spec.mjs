@@ -163,13 +163,20 @@ test('catálogo: no alto dos cartões em destaque, a foto aparece sem texto por 
 });
 
 test('catálogo: a faixa dos cartões em destaque mostra algo da foto, e não só um fundo liso', async ({ page }) => {
-  for (const width of LARGURAS) {
+  for (const width of [...LARGURAS, 700]) {
     await abrir(page, '', width);
     await page.waitForLoadState('networkidle');
     for (const cartao of await page.locator('.project-card.featured').all()) {
       await cartao.scrollIntoViewIfNeeded();
       const { x, y, width: largura } = await cartao.boundingBox();
-      const foto = (await page.screenshot({ clip: { x: x + 16, y: y + 4, width: largura - 32, height: 48 } })).toString('base64');
+      const { altura, texto } = await cartao.evaluate((c) => ({
+        altura: parseFloat(getComputedStyle(c, '::before').height),
+        texto: c.querySelector('.project-card__topo').getBoundingClientRect().top - c.getBoundingClientRect().top,
+      }));
+      // A faixa acompanha a largura do cartão, e o texto começa abaixo dela
+      expect(largura / altura, `proporção da faixa a ${width} px`).toBeCloseTo(300 / 56, 0);
+      expect(texto, `texto abaixo da faixa a ${width} px`).toBeGreaterThan(altura);
+      const foto = (await page.screenshot({ clip: { x: x + 16, y: y + 4, width: largura - 32, height: altura - 8 } })).toString('base64');
       // Parte dos pontos que se destaca do tom mais comum da faixa
       const parte = await page.evaluate(async (png) => {
         const imagem = new Image();
@@ -187,7 +194,7 @@ test('catálogo: a faixa dos cartões em destaque mostra algo da foto, e não s�
         const comum = [...conta].sort((a, b) => b[1] - a[1])[0][0];
         return tons.filter((t) => Math.abs(t - comum) > 40).length / tons.length;
       }, foto);
-      expect(parte, `${await cartao.getAttribute('data-slug')}, a ${width} px`).toBeGreaterThan(0.005);
+      expect(parte, `${await cartao.getAttribute('data-slug')}, a ${width} px`).toBeGreaterThan(0.02);
     }
   }
 });

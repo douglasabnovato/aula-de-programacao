@@ -134,7 +134,9 @@
     "category": "Lógica & Algoritmos",
     "path": "./projects/desafios-codigo/index.html",
     "featured": true,
-    "image": "./assets/thumbnails/desafios-de-codigo.jpg"
+    "image": "./assets/thumbnails/desafios-de-codigo.jpg",
+    "faixaPosicao": "center 31%",
+    "faixaTamanho": "225% auto"
   },
   {
     "id": 16,
@@ -263,7 +265,9 @@
     "category": "Lógica & Algoritmos",
     "path": "./projects/dio-spread-contador/index.html",
     "featured": true,
-    "image": "./assets/thumbnails/counter-project.png"
+    "image": "./assets/thumbnails/counter-project.png",
+    "faixaPosicao": "center 27%",
+    "faixaTamanho": "170% auto"
   },
   {
     "id": 30,
@@ -336,7 +340,8 @@
     "category": "Landing Pages",
     "path": "./projects/calcados-ecommerce/index.html",
     "featured": true,
-    "image": "./assets/thumbnails/calcados.jpg"
+    "image": "./assets/thumbnails/calcados.jpg",
+    "faixaPosicao": "center 25%"
   },
   {
     "id": 38,

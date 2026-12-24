@@ -265,7 +265,7 @@ body {
 /* Projeto em destaque: a foto fica numa faixa no alto do cartão, sem texto por cima. */
 .project-card.featured {
   min-height: 186px;
-  padding-top: 72px;
+  padding-top: calc(100% * 56 / 300 + 16px); /* a altura da faixa e um respiro */
   background-size: 0 0; /* a foto vem no style do cartão; quem a mostra é a faixa */
   background-repeat: no-repeat;
   border-color: var(--border-forte);
@@ -275,10 +275,12 @@ body {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 56px;
+  aspect-ratio: 300 / 56; /* cresce com o cartão: o corte é o mesmo em toda largura */
   background-image: inherit;
-  background-size: cover;
-  background-position: center 14%; /* a parte de cima da tela do projeto, onde fica o título */
+  background-repeat: no-repeat;
+  /* Padrão: a parte de cima da tela do projeto. faixaPosicao e faixaTamanho, no projects.json, ajustam por projeto. */
+  background-size: var(--faixa-tamanho, cover);
+  background-position: var(--faixa-posicao, center 14%);
 }
 
 .project-card.featured > * {
