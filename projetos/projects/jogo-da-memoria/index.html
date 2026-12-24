@@ -47,8 +47,9 @@
 
         /* TABULEIRO NEXUS */
         .memory-game {
-            width: 640px;
-            height: 640px;
+            --lado: min(640px, calc(100vw - 20px)); /* cabe no celular */
+            width: var(--lado);
+            height: var(--lado);
             display: flex;
             flex-wrap: wrap;
             perspective: 1000px;
@@ -68,6 +69,25 @@
             transform-style: preserve-3d;
             transition: transform .5s;
             cursor: pointer;
+            padding: 0;
+            border: 0;
+            background: none;
+        }
+
+        .memory-card:focus-visible {
+            outline: 4px solid var(--corAmarelo);
+            outline-offset: 1px;
+            border-radius: 8px;
+        }
+
+        /* Só para o leitor de tela */
+        .so-leitor {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
         }
 
         .memory-card:active {
@@ -86,6 +106,7 @@
             height: 100%;
             padding: 15px;
             position: absolute;
+            inset: 0;
             border-radius: 8px;
             backface-visibility: hidden;
             border: 2px solid var(--corAzul);
@@ -117,66 +138,77 @@
     </header>
 
     <main class="memory-game">
-        <div class="memory-card" data-framework="aurelia">
+        <button type="button" class="memory-card" data-framework="aurelia">
             <img class="front-face" src="img/aurelia.svg" alt="Aurelia" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
-        <div class="memory-card" data-framework="aurelia">
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
+        <button type="button" class="memory-card" data-framework="aurelia">
             <img class="front-face" src="img/aurelia.svg" alt="Aurelia" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
 
-        <div class="memory-card" data-framework="vue">
+        <button type="button" class="memory-card" data-framework="vue">
             <img class="front-face" src="img/vue.svg" alt="Vue" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
-        <div class="memory-card" data-framework="vue">
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
+        <button type="button" class="memory-card" data-framework="vue">
             <img class="front-face" src="img/vue.svg" alt="Vue" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
 
-        <div class="memory-card" data-framework="angular">
+        <button type="button" class="memory-card" data-framework="angular">
             <img class="front-face" src="img/angular.svg" alt="Angular" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
-        <div class="memory-card" data-framework="angular">
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
+        <button type="button" class="memory-card" data-framework="angular">
             <img class="front-face" src="img/angular.svg" alt="Angular" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
 
-        <div class="memory-card" data-framework="ember">
+        <button type="button" class="memory-card" data-framework="ember">
             <img class="front-face" src="img/ember.svg" alt="Ember" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
-        <div class="memory-card" data-framework="ember">
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
+        <button type="button" class="memory-card" data-framework="ember">
             <img class="front-face" src="img/ember.svg" alt="Ember" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
 
-        <div class="memory-card" data-framework="backbone">
+        <button type="button" class="memory-card" data-framework="backbone">
             <img class="front-face" src="img/backbone.svg" alt="Backbone" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
-        <div class="memory-card" data-framework="backbone">
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
+        <button type="button" class="memory-card" data-framework="backbone">
             <img class="front-face" src="img/backbone.svg" alt="Backbone" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
 
-        <div class="memory-card" data-framework="react">
+        <button type="button" class="memory-card" data-framework="react">
             <img class="front-face" src="img/react.svg" alt="React" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
-        <div class="memory-card" data-framework="react">
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
+        <button type="button" class="memory-card" data-framework="react">
             <img class="front-face" src="img/react.svg" alt="React" />
-            <div class="back-face"><img src="img/js-badge.svg" alt="JS"></div>
-        </div>
+            <span class="back-face"><img src="img/js-badge.svg" alt=""></span>
+        </button>
     </main>
+    <p id="aviso" class="so-leitor" role="status"></p>
 
     <script>
         /**
          * LÓGICA MEMORY NEXUS
          */
+        const board = document.querySelector(".memory-game");
         const cards = document.querySelectorAll(".memory-card");
+        const aviso = document.getElementById("aviso");
+
+        // O que o leitor de tela diz de cada carta: o desenho só depois de virada
+        function nomear(card, situacao) {
+            const posicao = [...board.children].indexOf(card) + 1;
+            card.setAttribute("aria-label", `Carta ${posicao}, ${situacao}`);
+        }
+
+        const desenho = (card) => card.querySelector(".front-face").alt;
 
         let hasFlippedCard = false;
         let lockBoard = false;
@@ -187,6 +219,8 @@
             if (this === firstCard) return;
 
             this.classList.add("flip");
+            nomear(this, desenho(this));
+            aviso.textContent = desenho(this);
 
             if (!hasFlippedCard) {
                 hasFlippedCard = true;
@@ -206,14 +240,21 @@
         function disableCards() {
             firstCard.removeEventListener("click", flipCard);
             secondCard.removeEventListener("click", flipCard);
+            [firstCard, secondCard].forEach((card) => {
+                nomear(card, `${desenho(card)}, par encontrado`);
+                card.setAttribute("aria-disabled", "true");
+            });
+            aviso.textContent = `${desenho(secondCard)}, par encontrado`;
             resetBoard();
         }
 
         function unflipCards() {
             lockBoard = true;
+            aviso.textContent = `${desenho(secondCard)}, não é par`;
             setTimeout(() => {
                 firstCard.classList.remove("flip");
                 secondCard.classList.remove("flip");
+                [firstCard, secondCard].forEach((card) => nomear(card, "virada para baixo"));
                 resetBoard();
             }, 1000); // Tempo reduzido para 1s para melhor UX Nexus
         }
@@ -224,10 +265,14 @@
         }
 
         (function shuffle() {
-            cards.forEach((card) => {
-                let randomPos = Math.floor(Math.random() * 12);
-                card.style.order = randomPos;
-            });
+            // Embaralha a ordem de verdade: só na aparência, a tecla Tab passaria pelos pares em sequência
+            const ordem = [...cards];
+            for (let i = ordem.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [ordem[i], ordem[j]] = [ordem[j], ordem[i]];
+            }
+            board.append(...ordem);
+            cards.forEach((card) => nomear(card, "virada para baixo"));
         })();
 
         cards.forEach((card) => card.addEventListener("click", flipCard));

@@ -64,6 +64,11 @@
             height: 25px;
         }
 
+        .turn-indicator .icon-small {
+            width: 25px;
+            height: 25px;
+        }
+
         /* TABULEIRO RESPONSIVO */
         .tabuleiro {
             display: grid;
@@ -88,6 +93,24 @@
             cursor: pointer;
             transition: all 0.2s ease;
             position: relative;
+            border: 0;
+        }
+
+        .espaco:focus-visible,
+        .btn-nexus:focus-visible,
+        .btn-modal:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 2px;
+        }
+
+        /* Só para o leitor de tela */
+        .so-leitor {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
         }
 
         .espaco:hover {
@@ -116,6 +139,7 @@
             height: 5px;
             background-color: var(--corVermelho);
             top: 50%;
+            left: 0;
             border-radius: 5px;
         }
         .icon-x::before { transform: rotate(45deg); }
@@ -236,33 +260,34 @@
 </head>
 <body>
 
-    <div class="status-container">
+    <div class="status-container" id="placar">
         <h1>Tic-Tac-Toe Nexus</h1>
         <div class="turn-indicator">
-            <span>VEZ DE:</span>
+            <span aria-hidden="true">VEZ DE:</span>
+            <span id="vez" class="so-leitor" role="status">Vez do X</span>
             <div id="turn-icon-x" class="icon-small icon-x" style="display:block"></div>
             <div id="turn-icon-o" class="icon-small icon-o" style="display:none"></div>
         </div>
     </div>
 
     <div class="tabuleiro" id="board">
-        <div class="espaco" data-index="0"></div>
-        <div class="espaco" data-index="1"></div>
-        <div class="espaco" data-index="2"></div>
-        <div class="espaco" data-index="3"></div>
-        <div class="espaco" data-index="4"></div>
-        <div class="espaco" data-index="5"></div>
-        <div class="espaco" data-index="6"></div>
-        <div class="espaco" data-index="7"></div>
-        <div class="espaco" data-index="8"></div>
+        <button type="button" class="espaco" data-index="0" aria-label="Casa 1, vazia"></button>
+        <button type="button" class="espaco" data-index="1" aria-label="Casa 2, vazia"></button>
+        <button type="button" class="espaco" data-index="2" aria-label="Casa 3, vazia"></button>
+        <button type="button" class="espaco" data-index="3" aria-label="Casa 4, vazia"></button>
+        <button type="button" class="espaco" data-index="4" aria-label="Casa 5, vazia"></button>
+        <button type="button" class="espaco" data-index="5" aria-label="Casa 6, vazia"></button>
+        <button type="button" class="espaco" data-index="6" aria-label="Casa 7, vazia"></button>
+        <button type="button" class="espaco" data-index="7" aria-label="Casa 8, vazia"></button>
+        <button type="button" class="espaco" data-index="8" aria-label="Casa 9, vazia"></button>
     </div>
 
-    <div class="controls">
-        <button class="btn-nexus" onclick="resetGame()">Reiniciar Core</button>
+    <div class="controls" id="controles">
+        <button type="button" id="reiniciar" class="btn-nexus" onclick="resetGame()">Reiniciar Core</button>
     </div>
 
     <div id="nexusModal" class="modal-overlay">
-        <div class="modal-content">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
             <div class="modal-header">
                 <h2 id="modalTitle">SISTEMA NEXUS</h2>
             </div>
@@ -270,8 +295,8 @@
                 <p id="modalMessage">Aguardando resultado...</p>
             </div>
             <div class="modal-footer">
-                <button class="btn-modal secondary" onclick="closeModal()">Fechar</button>
-                <button class="btn-modal primary" onclick="confirmAction()">Jogar Novamente</button>
+                <button type="button" class="btn-modal secondary" onclick="closeModal()">Fechar</button>
+                <button type="button" id="jogarDeNovo" class="btn-modal primary" onclick="confirmAction()">Jogar Novamente</button>
             </div>
         </div>
     </div>
@@ -283,6 +308,9 @@
         const modal = document.getElementById("nexusModal");
         const modalMessage = document.getElementById("modalMessage");
         const modalTitle = document.getElementById("modalTitle");
+        
+        // Enquanto o aviso está aberto, o teclado não alcança o que fica atrás dele
+        const atrasDoAviso = ['placar', 'board', 'controles'].map((id) => document.getElementById(id));
         
         let currentPlayer = 'X';
         let gameState = ["", "", "", "", "", "", "", "", ""];
@@ -303,10 +331,11 @@
             gameState[clickedIndex] = currentPlayer;
             
             // Renderiza o ícone
-            const icon = document.createElement('div');
+            const icon = document.createElement('span');
             icon.className = currentPlayer === 'X' ? 'icon-x' : 'icon-o';
             icon.style.display = 'block';
             clickedSpace.appendChild(icon);
+            clickedSpace.setAttribute('aria-label', `Casa ${clickedIndex + 1}, ${currentPlayer}`);
 
             checkResult();
         }
@@ -339,6 +368,7 @@
         }
 
         function updateTurnUI() {
+            document.getElementById('vez').textContent = `Vez do ${currentPlayer}`;
             if (currentPlayer === 'X') {
                 turnIconX.style.display = 'block';
                 turnIconO.style.display = 'none';
@@ -352,28 +382,44 @@
             modalTitle.innerText = title;
             modalMessage.innerHTML = msg;
             modal.style.display = "flex";
+            atrasDoAviso.forEach((parte) => { parte.inert = true; });
+            document.getElementById("jogarDeNovo").focus();
         }
 
         function closeModal() {
             modal.style.display = "none";
+            atrasDoAviso.forEach((parte) => { parte.inert = false; });
+            if (!gameActive) {
+                document.getElementById("vez").textContent = "Fim de jogo: use Reiniciar Core";
+                spaces.forEach((s) => s.setAttribute("aria-disabled", "true"));
+            }
+            document.getElementById("reiniciar").focus();
         }
 
         function confirmAction() {
             resetGame();
             closeModal();
+            spaces[0].focus();
         }
 
         function resetGame() {
             currentPlayer = 'X';
             gameState = ["", "", "", "", "", "", "", "", ""];
             gameActive = true;
-            spaces.forEach(s => s.innerHTML = "");
+            spaces.forEach((s, i) => {
+                s.innerHTML = "";
+                s.setAttribute("aria-label", `Casa ${i + 1}, vazia`);
+                s.removeAttribute("aria-disabled");
+            });
             updateTurnUI();
         }
 
         spaces.forEach(s => s.addEventListener('click', handleSpaceClick));
  
         window.onclick = (e) => { if (e.target == modal) closeModal(); }
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal.style.display === "flex") closeModal();
+        });
     </script>
 </body>
 </html>
