@@ -52,3 +52,25 @@ for (const pagina of paginas) {
     }
   });
 }
+
+// A lista ao lado é a entrada do conteúdo: tem de abrir sem mouse.
+for (const [projeto, item, conteudo] of [
+  ['treinar-js', '#menu-desafio-2', '#code-content'],
+  ['aulas-fundamentais', '#menu-desafio-2', '#code-content'],
+  ['ligadajustica', '[data-hero="Superman"]', '#content'],
+]) {
+  for (const tecla of ['Enter', 'Space']) {
+    test(`em ${projeto}, a tecla ${tecla} abre um item da lista`, async ({ page }) => {
+      test.skip(!temProjetos, 'a pasta projetos/ não veio neste checkout');
+      await page.goto(`/projetos/projects/${projeto}/index.html`);
+      const alvo = page.locator(item);
+      const antes = await page.locator(conteudo).innerText();
+      for (let i = 0; i < 10 && !(await alvo.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('Tab');
+      await expect(alvo).toBeFocused();
+      await expect(alvo).toHaveCSS('outline-style', 'solid');
+      await page.keyboard.press(tecla);
+      await expect.poll(() => page.locator(conteudo).innerText()).not.toBe(antes);
+      await expect(alvo).toHaveAttribute('aria-current', 'true');
+    });
+  }
+}

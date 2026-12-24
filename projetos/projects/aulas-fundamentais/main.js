@@ -35,10 +35,16 @@ async function carregarDesafio(id) {
   // A. Feedback Visual na Sidebar
   document
     .querySelectorAll(".nav-item") // Certifique-se que seus links de aula tenham essa classe
-    .forEach((el) => el.classList.remove("active"));
+    .forEach((el) => {
+      el.classList.remove("active");
+      el.removeAttribute("aria-current");
+    });
     
   const item = document.getElementById(`menu-desafio-${id}`);
-  if (item) item.classList.add("active");
+  if (item) {
+    item.classList.add("active");
+    item.setAttribute("aria-current", "true");
+  }
 
   // B. Atualização do Breadcrumb e Títulos (AQUI ESTÁ A MÁGICA)
   document.getElementById("source-name").innerText = `aula-${idFormatado}/index.html`;

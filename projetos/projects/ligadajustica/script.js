@@ -154,6 +154,7 @@ function init() {
       const label = document.createElement("span");
       label.className = "hero-label";
       label.textContent = heroName;
+      label.ariaHidden = "true"; // o nome já vem do texto da imagem
       item.appendChild(label);
     }
 
@@ -164,8 +165,12 @@ function init() {
       }
 
       // Atualiza classe 'active' no menu
-      menuItems.forEach((i) => i.classList.remove("active"));
+      menuItems.forEach((i) => {
+        i.classList.remove("active");
+        i.removeAttribute("aria-current");
+      });
       item.classList.add("active");
+      item.setAttribute("aria-current", "true");
 
       // Renderiza o novo herói
       renderHero(heroName);

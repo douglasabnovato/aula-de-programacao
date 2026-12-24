@@ -93,11 +93,6 @@ body {
   text-transform: uppercase;
 }
 
-.sidebar-nav:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: -3px;
-}
-
 .sidebar-nav {
   flex-grow: 1;
   overflow-y: auto;
@@ -114,6 +109,20 @@ body {
 
 .nav-list {
   list-style: none;
+}
+
+/* O item é um botão, para o teclado abrir; estas linhas tiram a aparência padrão */
+.nav-item {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+}
+
+.nav-item:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
 }
 
 .nav-item {

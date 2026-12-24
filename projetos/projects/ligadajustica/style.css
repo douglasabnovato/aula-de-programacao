@@ -51,14 +51,24 @@ nav.open {
   width: 250px;
 }
 
-#menu:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: -3px;
-}
-
 #menuList {
   list-style: none;
   width: 100%;
+}
+
+/* O item é um botão, para o teclado abrir; estas linhas tiram a aparência padrão */
+.menu-item {
+  width: calc(100% - 20px); /* a margem lateral é de 10px */
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+.menu-item:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
 }
 
 .menu-item {

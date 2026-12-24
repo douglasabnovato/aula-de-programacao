@@ -27,9 +27,15 @@ async function carregarDesafio(id) {
   // A. Feedback Visual na Sidebar (Seleção)
   document
     .querySelectorAll(".nav-item")
-    .forEach((el) => el.classList.remove("active"));
+    .forEach((el) => {
+      el.classList.remove("active");
+      el.removeAttribute("aria-current");
+    });
   const item = document.getElementById(`menu-desafio-${id}`);
-  if (item) item.classList.add("active");
+  if (item) {
+    item.classList.add("active");
+    item.setAttribute("aria-current", "true");
+  }
 
   // B. Atualização do Breadcrumb e Títulos
   document.getElementById("source-name").innerText =
