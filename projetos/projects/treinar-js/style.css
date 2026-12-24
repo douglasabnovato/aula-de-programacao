@@ -87,6 +87,11 @@ body {
   text-transform: uppercase;
 }
 
+.sidebar-nav:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+
 .sidebar-nav {
   flex-grow: 1;
   overflow-y: auto; /* Barra de rolagem no menu de desafios */

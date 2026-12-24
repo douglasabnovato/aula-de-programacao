@@ -132,12 +132,12 @@
         <header><h1>Tabuada</h1></header>
         <div>
           <p>
-            Número: <input type="number" id="intabuada" placeholder="Ex: 5" />
+            Número: <input type="number" id="intabuada" aria-label="Número da tabuada" placeholder="Ex: 5" />
           </p>
           <input type="button" value="Gerar Tabuada" onclick="toCalculate()" />
         </div>
         <div id="selectcalcular">
-          <select id="tabuada" size="6">
+          <select id="tabuada" size="6" aria-label="Resultado da tabuada">
             <option>Resultado...</option>
           </select>
         </div>
@@ -146,9 +146,9 @@
       <section>
         <header><h1>Contador</h1></header>
         <div id="dados">
-          <p>Início: <input type="number" id="start" /></p>
-          <p>Fim: <input type="number" id="end" /></p>
-          <p>Passo: <input type="number" id="step" /></p>
+          <p>Início: <input type="number" id="start" aria-label="Início" /></p>
+          <p>Fim: <input type="number" id="end" aria-label="Fim" /></p>
+          <p>Passo: <input type="number" id="step" aria-label="Passo" /></p>
           <input type="button" value="Contar" onclick="toCount()" />
         </div>
         <div id="contar-dados">Aguardando contagem...</div>
@@ -157,10 +157,10 @@
       <section>
         <header><h1>Verificador de Idade</h1></header>
         <div class="data">
-          <p>Ano Nascimento: <input type="number" id="txtyear" /></p>
+          <p>Ano Nascimento: <input type="number" id="txtyear" aria-label="Ano de nascimento" /></p>
           <p>
-            <input type="radio" name="radsex" id="mas" checked /> Masculino
-            <input type="radio" name="radsex" id="fem" /> Feminino
+            <label><input type="radio" name="radsex" id="mas" checked /> Masculino</label>
+            <label><input type="radio" name="radsex" id="fem" /> Feminino</label>
           </p>
           <input type="button" value="Verificar" onclick="toCheck()" />
         </div>

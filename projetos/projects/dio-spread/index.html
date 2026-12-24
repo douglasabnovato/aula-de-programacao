@@ -86,6 +86,11 @@
         background: radial-gradient(circle at top right, #1a051d, #0f111a);
       }
 
+      .main:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: -3px;
+      }
+
       .content-header {
         border-bottom: 1px solid var(--border-ui);
         padding-bottom: 20px;
@@ -139,7 +144,7 @@
       </div>
     </aside>
 
-    <main class="main">
+    <main class="main" tabindex="0">
       <div id="display-area">
         <div class="content-header">
           <h1>Selecione um Módulo</h1>

@@ -102,6 +102,11 @@ body {
 }
 
 /* 4. Grid de Colunas - Responsividade de Excelência */
+.kanban-board:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+
 .kanban-board {
   display: flex;
   padding: 2.5rem;

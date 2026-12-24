@@ -248,6 +248,11 @@ pre {
   font-family: "Courier New", Courier, monospace;
 }
 
+/* O contorno verde do rolagem-teclado.js não aparece sobre o cartão branco */
+pre[data-rola-teclado]:focus-visible {
+  outline-color: var(--primary-color);
+}
+
 /* Media Query para telas pequenas */
 @media (max-width: 768px) {
   .card-preview {

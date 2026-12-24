@@ -51,6 +51,11 @@ nav.open {
   width: 250px;
 }
 
+#menu:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+
 #menuList {
   list-style: none;
   width: 100%;
