@@ -65,9 +65,13 @@ function iconeDe(categoria) {
 /* Monta um card. É um button porque dispara ação, não navega por href:
    quem navega é o painel, quando existe. */
 function montarCard(projeto) {
+  // Enquadramento da foto na faixa, quando o padrão não serve ao projeto
+  const faixa =
+    (projeto.faixaPosicao ? `--faixa-posicao:${escapar(projeto.faixaPosicao)};` : "") +
+    (projeto.faixaTamanho ? `--faixa-tamanho:${escapar(projeto.faixaTamanho)};` : "");
   const fundo =
     projeto.featured && projeto.image
-      ? ` style="background-image:url('${escapar(projeto.image)}');"`
+      ? ` style="background-image:url('${escapar(projeto.image)}');${faixa}"`
       : "";
 
   return `

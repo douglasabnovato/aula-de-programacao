@@ -162,6 +162,43 @@ test('catálogo: no alto dos cartões em destaque, a foto aparece sem texto por 
   }
 });
 
+test('catálogo: a faixa dos cartões em destaque mostra algo da foto, e não só um fundo liso', async ({ page }) => {
+  for (const width of [...LARGURAS, 700]) {
+    await abrir(page, '', width);
+    await page.waitForLoadState('networkidle');
+    for (const cartao of await page.locator('.project-card.featured').all()) {
+      await cartao.scrollIntoViewIfNeeded();
+      const { x, y, width: largura } = await cartao.boundingBox();
+      const { altura, texto } = await cartao.evaluate((c) => ({
+        altura: parseFloat(getComputedStyle(c, '::before').height),
+        texto: c.querySelector('.project-card__topo').getBoundingClientRect().top - c.getBoundingClientRect().top,
+      }));
+      // A faixa acompanha a largura do cartão, e o texto começa abaixo dela
+      expect(largura / altura, `proporção da faixa a ${width} px`).toBeCloseTo(300 / 56, 0);
+      expect(texto, `texto abaixo da faixa a ${width} px`).toBeGreaterThan(altura);
+      const foto = (await page.screenshot({ clip: { x: x + 16, y: y + 4, width: largura - 32, height: altura - 8 } })).toString('base64');
+      // Parte dos pontos que se destaca do tom mais comum da faixa
+      const parte = await page.evaluate(async (png) => {
+        const imagem = new Image();
+        imagem.src = `data:image/png;base64,${png}`;
+        await imagem.decode();
+        const tela = document.createElement('canvas');
+        tela.width = imagem.width;
+        tela.height = imagem.height;
+        const ctx = tela.getContext('2d');
+        ctx.drawImage(imagem, 0, 0);
+        const { data } = ctx.getImageData(0, 0, tela.width, tela.height);
+        const tons = [];
+        for (let i = 0; i < data.length; i += 4) tons.push(Math.round((data[i] + data[i + 1] + data[i + 2]) / 3));
+        const conta = tons.reduce((c, t) => c.set(t, (c.get(t) ?? 0) + 1), new Map());
+        const comum = [...conta].sort((a, b) => b[1] - a[1])[0][0];
+        return tons.filter((t) => Math.abs(t - comum) > 40).length / tons.length;
+      }, foto);
+      expect(parte, `${await cartao.getAttribute('data-slug')}, a ${width} px`).toBeGreaterThan(0.02);
+    }
+  }
+});
+
 test('ligadajustica: a 375 px, cada item do menu aparece inteiro com o foco', async ({ page }) => {
   await abrir(page, 'ligadajustica', 375);
   const itens = await page.locator('.menu-item').all();
