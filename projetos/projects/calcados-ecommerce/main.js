@@ -69,7 +69,9 @@ function toggleFaq(btn) {
 // LISTA DE E-MAIL — demonstração: nada é enviado nem guardado
 function submitNewsletter() {
   document.getElementById("nl-input").value = "";
-  document.getElementById("nl-ok").classList.add("show");
+  const ok = document.getElementById("nl-ok");
+  ok.classList.remove("show"); // some e volta: a segunda inscrição também é anunciada
+  setTimeout(() => ok.classList.add("show"), 100);
 }
 
 // SCROLL REVEAL

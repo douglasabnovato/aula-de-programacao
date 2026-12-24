@@ -274,7 +274,8 @@ body {
     display: inline-block;
     font-size: 16px;
     margin: 4px 2px;
-    transition-duration: 0.4s;
+    /* só as cores: com todas as propriedades, a visibilidade atrasa, e o Tab pula o botão */
+    transition: background-color 0.4s, color 0.4s;
     cursor: pointer;
 }
 
