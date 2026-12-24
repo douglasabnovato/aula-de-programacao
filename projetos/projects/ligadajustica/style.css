@@ -204,7 +204,7 @@ h1 {
 p {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: var(--text-dim);
+  color: var(--text-main); /* claro: atrás há a foto do personagem */
   margin-bottom: 30px;
 }
 
