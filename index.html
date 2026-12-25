@@ -19,7 +19,7 @@
     <meta property="og:image" content="https://douglasabnovato.github.io/aula-de-programacao/assets/cartao.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Aula de Programação: 70 aulas em 7 módulos, com desafio e prática guiada">
+    <meta property="og:image:alt" content="ByteClass, Aula de Programação: 70 aulas em 7 módulos, com desafio e prática guiada">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -892,7 +892,7 @@
                     <div class="highlight-item"><span>✔</span> Conteúdo Estruturado</div>
                     <div class="highlight-item"><span>✔</span> Prática Guiada Real</div>
                     <div class="highlight-item"><span>✔</span> Foco em Lógica e Código</div>
-                    <div class="highlight-item"><span>✔</span> Teste no Fim de Cada Prática</div>
+                    <div class="highlight-item"><span>✔</span> Desafio e Teste em Cada Tema</div>
                 </div>
 
                 <div class="grade-progresso" id="gradeProgresso" hidden>
@@ -1029,7 +1029,7 @@
             const pct = Math.round((publicadas / todas.length) * 100);
             document.getElementById("gradeProgressoBarra").style.width = pct + "%";
             document.getElementById("gradeProgressoTexto").innerHTML =
-                `<strong>${publicadas} de ${todas.length} aulas publicadas</strong> — as demais estão em preparação pela coordenação e já aparecem na grade para você ver a jornada inteira.`;
+                `<strong>${publicadas} de ${todas.length} aulas publicadas</strong>${publicadas < todas.length ? ' — as demais estão em preparação pela coordenação e já aparecem na grade para você ver a jornada inteira.' : ': a grade está completa.'}`;
             document.getElementById("gradeProgresso").hidden = false;
         }
 
