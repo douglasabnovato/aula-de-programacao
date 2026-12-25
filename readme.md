@@ -203,10 +203,12 @@ Projeto estático. Como o painel carrega aulas e catálogo por iframe, e o catá
 
 ```bash
 npm ci
-npx http-server . -p 4173 -a 127.0.0.1 -s
+npx http-server . -p 4173 -a 127.0.0.1 -s   # http://127.0.0.1:4173
 # ou
-python -m http.server 3000
+python -m http.server 3000                  # http://localhost:3000
 ```
+
+Pare o servidor com Ctrl+C antes do `npm test`, que usa a porta 4173.
 
 Abrir uma aula direto pelo endereço: `#aula-N` (por exemplo, `#aula-5`).
 
