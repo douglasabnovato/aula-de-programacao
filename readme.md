@@ -22,7 +22,7 @@ As telas são de 24/11/2026, do build da `developer/sprint-2026-11-26`.
 
 ## Estado e próximos passos (ciclo de 16/11/2026, conferido em 09/12/2026)
 
-**Estado:** Estudo (N1), 9 de 10 critérios aplicáveis atendidos; **Finalizado: sim**. O critério 9 fica Parcial só pelo que é do responsável: validar os vídeos de apoio (#21). Os 8 alertas do Dependabot (todos do `vite` no `package.json` de uma atividade de aula, que não é instalada nem publicada) estão aceitos na [ADR-0001](docs/adr/0001-aceitar-alertas-de-desenvolvimento.md), por ordem do responsável em 16/11/2026 (#37). A `main` exige PR e o job `verificar` do CI verde. Detalhes em [`docs/MVP.md`](docs/MVP.md).
+**Estado:** Estudo (N1), 9 de 10 critérios aplicáveis atendidos; **Finalizado: sim**. O critério 9 fica Parcial só pelo que é do responsável: validar os vídeos de apoio (#21). Em 25/12/2026 há 9 alertas do Dependabot. O nº 9 (`vite`, crítico, de 16/12/2026) ainda está sem decisão. Os outros 8 (todos do `vite` no `package.json` de uma atividade de aula, que não é instalada nem publicada) estão aceitos na [ADR-0001](docs/adr/0001-aceitar-alertas-de-desenvolvimento.md), por ordem do responsável em 16/11/2026 (#37). A `main` exige PR e o job `verificar` do CI verde. Detalhes em [`docs/MVP.md`](docs/MVP.md).
 
 **No ar:** [douglasabnovato.github.io/aula-de-programacao](https://douglasabnovato.github.io/aula-de-programacao/) (HTTP 200 em 09/12/2026, igual à `main`).
 
