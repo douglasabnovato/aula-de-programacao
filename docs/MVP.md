@@ -6,11 +6,11 @@
 
 **Resumo:** 9 de 10 aplicáveis atendidos
 
-**Finalizado:** não, desde 25/12/2026: o alerta nº 9 do Dependabot (`vite`, crítico) está sem decisão
+**Finalizado:** não, desde 25/12/2026: a correção do alerta nº 9 do Dependabot (`vite`, crítico) está na sprint e falta chegar à `main`
 
 **Hipótese:** acreditamos que achar a aula pela busca ou por um link direto (`#aula-N`) e abri-la na mesma tela faz o aluno abrir uma aula. Meta: 1 em cada 3 visitantes abre uma aula (decisão D1 de 10/11/2026, revisável pelo responsável). Saberemos quando a validação com aluno (#17) ou uma medição de uso, fora do N1, mostrar essa proporção.
 
-Falta só o critério 9, e o que falta é do responsável: validar os vídeos de apoio (#21, com `depende-do-responsavel`) e decidir o alerta nº 9 (`vite`, crítico, da mesma atividade, aberto em 16/12/2026, corrigido na 6.4.6), sem decisão em 25/12/2026. Os outros 8 alertas do Dependabot, todos do `vite` numa atividade de aula que não é instalada nem publicada, estão aceitos na [ADR-0001](adr/0001-aceitar-alertas-de-desenvolvimento.md) por ordem do responsável (16/11/2026). Por isso o Finalizado era "sim" até 25/12/2026. Antes do ciclo de 16/11/2026, o resumo dizia 9 de 10, mas o critério 8 não tinha axe no navegador, como a régua pede: pela régua de hoje eram 8 de 10.
+Falta só o critério 9, e o que falta é do responsável: validar os vídeos de apoio (#21, com `depende-do-responsavel`) e decidir o alerta nº 9 (`vite`, crítico, da mesma atividade, aberto em 16/12/2026, corrigido na 6.4.6). Em 25/12/2026 a atividade passou a pedir `vite ^6.4.6`, que corrige os 9; eles fecham quando a mudança chegar à `main`. Os outros 8 alertas do Dependabot, todos do `vite` numa atividade de aula que não é instalada nem publicada, estão aceitos na [ADR-0001](adr/0001-aceitar-alertas-de-desenvolvimento.md) por ordem do responsável (16/11/2026). Por isso o Finalizado era "sim" até 25/12/2026. Antes do ciclo de 16/11/2026, o resumo dizia 9 de 10, mas o critério 8 não tinha axe no navegador, como a régua pede: pela régua de hoje eram 8 de 10.
 
 | # | Critério | Como verificar | Situação em 09/12/2026 |
 |---|---|---|---|
