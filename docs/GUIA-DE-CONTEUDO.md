@@ -1,0 +1,171 @@
+# Guia de conteúdo
+
+Como o painel, a grade e o catálogo funcionam, e como publicar uma aula ou um projeto.
+
+## 🧭 Como o painel se organiza
+
+O painel é uma aplicação de página única: um `index.html` com todas as telas, e uma função que apaga todas antes de acender a certa.
+
+| Tela | O que mostra |
+| --- | --- |
+| Home | apresentação e barra de progresso da grade |
+| 🎬 Aula Experimental | playlists de vídeo e player |
+| **📁 Projetos** | **o catálogo, carregado de `projetos/`** |
+| Módulos 1 a 7 | as aulas, carregadas no frame |
+| Em Construção | aviso das aulas ainda não escritas |
+
+### O rastro de navegação
+
+Quando o aluno abre um projeto, aparece um rastro no topo: **Projetos › *nome do projeto***.
+
+Esse rastro vive **no painel, fora do iframe** — e isso é de propósito. O projeto aberto é uma página independente, com navegação própria; cada clique dentro dele empilha entrada no histórico do topo, o que torna o botão Voltar do navegador imprevisível. Com o rastro do lado de fora, o caminho de volta não depende do histórico: é um botão que está sempre ali.
+
+---
+
+## 🗂️ O catálogo de projetos
+
+Fica em `projetos/`, com fonte única em `projetos/projects.json`.
+
+### As 8 tecnologias
+
+| Tecnologia | Projetos |
+| --- | ---: |
+| HTML & CSS | 18 |
+| JavaScript & DOM | 15 |
+| Jogos | 7 |
+| Lógica & Algoritmos | 5 |
+| Landing Pages | 5 |
+| APIs & Dados | 3 |
+| Formulários | 3 |
+| Multimídia | 3 |
+
+> A taxonomia anterior tinha **24 categorias para 59 projetos, 14 delas com um item só** — e misturava tecnologia com origem ("Bootcamp", "Desafio", "Estudos"). O eixo agora é só tecnologia, que é o que o aluno procura quando quer ver um exemplo de uma coisa específica.
+
+### Os ícones
+
+Cada tecnologia tem **um ícone, desenhado em SVG dentro do `catalog.js`**.
+
+Antes eram 56 ícones diferentes vindos do Font Awesome por CDN. Dois problemas: com a rede fora, os 59 cards viravam retângulos vazios, porque o ícone era o único elemento visual do card; e 56 ícones distintos em 59 projetos não classificam nada — o aluno nunca aprende que "carteira = finanças" se a carteira aparece uma vez. Agora o ícone repete por tecnologia, então ele ensina a taxonomia junto com a cor, e o catálogo não depende mais de rede externa.
+
+### Adicionando um projeto
+
+```json
+{
+  "id": 60,
+  "slug": "nome-da-pasta",
+  "title": "Nome de Exibição",
+  "description": "Uma frase sobre o que o projeto pratica.",
+  "category": "JavaScript & DOM",
+  "path": "./projects/nome-da-pasta/index.html",
+  "featured": false,
+  "image": "./assets/thumbnails/nome.jpg"
+}
+```
+
+| Campo | Regra |
+| --- | --- |
+| `slug` | minúsculas e hífen, batendo com o nome real da pasta em `projetos/projects/` |
+| `category` | uma das 8 acima, escrita exatamente igual — o filtro e o ícone dependem disso |
+| `path` | sempre `./projects/<slug>/index.html` |
+| `featured` | `true` dá borda destacada e card maior; exige `image` |
+| `image` | opcional; sem ela o card mostra só o ícone da tecnologia |
+
+O catálogo e a página de entrada de cada projeto seguem a WCAG em contraste, idioma, texto de imagem, nome de campo e de quadro, e rolagem pelo teclado (`tests/catalogo-projetos.spec.mjs`); as páginas de dentro dos projetos ficam como registro de estudo: não são ajustadas uma a uma, e só mudam de cor as que usam a mesma folha de estilo da entrada (classic-sites e developer).
+
+---
+
+### Aulas publicadas por módulo
+
+| Módulo | Aulas |
+| --- | --- |
+| 1 · Fundamentos | 1 a 10 |
+| 2 · Frontend Moderno | 11 a 20 |
+| 3 · Backend e Banco de Dados | 21 a 30 |
+| 4 · Fullstack, DevOps e Projeto Final | 31 a 40 |
+| 5 · Produto, UX e Agilidade | 41 a 50 |
+| 6 · Soft Skills, Carreira e IE | 51 a 60 |
+| 7 · Avançado | 61 a 70 |
+
+### Anatomia de um tema
+
+Cada aula tem três temas (cards). Todo card segue a mesma ordem — **desafio → conteúdo → processo**:
+
+1. **🎯 Desafio** — logo abaixo do título: uma situação concreta (empresa ou produto fictício) que termina numa pergunta. O aluno lê o problema antes da teoria.
+2. **Conteúdo** — introdução curta e quatro links de documentação oficial ou fonte primária (MDN, nodejs.org, docs.docker.com, postgresql.org, OWASP, Scrum Guide, NN/g, CNVC, gov.br etc.).
+3. **🎥 Vídeos de apoio** — um ou dois vídeos do YouTube por tema, com canal e duração. Cada ID foi conferido (oEmbed) antes de entrar; vídeos em inglês vêm marcados.
+4. **Prática guiada** — acordeão com 10 passos enumerados; o último é sempre *Validação e Testes*.
+
+### Atividades
+
+Cada aula tem `atividades/atividade-1..3.html`, uma por tema:
+
+| Módulos | Formato da atividade |
+| --- | --- |
+| 1 e 2 (frontend) | aplicação funcionando numa **demonstração ao vivo** (iframe) + o código-fonte + "o que observar" |
+| 3, 4 e 7 (backend, devops, arquitetura) | código de referência completo + como rodar + o que observar |
+| 5 e 6 (produto, UX, soft skills) | modelo preenchido (canvas, roteiro, quadro, plano) |
+
+## 🗂️ Como a grade funciona
+
+`cursos.js` é a fonte única. Cada aula é um objeto:
+
+```js
+{
+  numero: 2,
+  titulo: "Card de Perfil, HTML Semântico e Box Model",
+  pasta: "modulo-1-fundamentos/aula-2-card-perfil-html",
+  status: "disponivel"   // "disponivel" | "construcao"
+}
+```
+
+### A regra do `status`
+
+| Valor | O que significa | O que o painel faz |
+| --- | --- | --- |
+| `disponivel` | a pasta tem `index.html` preenchido | carrega a aula no iframe |
+| `construcao` | os arquivos existem, mas estão vazios | exibe a tela "Aula em Construção" |
+
+**O `status` precisa refletir o disco.** Uma aula marcada `disponivel` com `index.html` vazio entrega tela em branco ao aluno. Hoje as 70 aulas estão `disponivel` e todas têm conteúdo.
+
+### Publicar uma aula
+
+1. Escrever o `index.html`, o `readme.md` e as 3 atividades na pasta que já existe
+2. Trocar o `status` para `"disponivel"` em `cursos.js`
+3. O painel e o contador da home se atualizam sozinhos
+
+---
+
+## 📁 Estrutura do repositório
+
+```text
+aula-de-programacao/
+├── index.html                    o painel (HTML + CSS + JS)
+├── cursos.js                     a grade curricular
+├── assets/                       banners, thumbnails, favicons, aula.css
+├── aula-experimental/            a trilha de vídeos
+├── docs/
+│   ├── plano-de-conteudos.md
+│   └── roteiro-de-aula.md
+├── modulo-1-fundamentos/ … modulo-7-avancado/
+└── projetos/                     o catálogo
+    ├── index.html
+    ├── catalog.js                filtros, busca, grade e os 8 ícones
+    ├── style.css
+    ├── projects.json             fonte única dos 59 projetos
+    ├── assets/thumbnails/        as 6 imagens de card
+    ├── public/                   favicons
+    └── projects/                 os 59 projetos, um por pasta
+```
+
+
+## 🧠 Estratégia pedagógica
+
+1. **Desafio primeiro** — cada tema abre com um problema real a resolver; o conteúdo e a prática vêm depois, como caminho até a resposta.
+2. **Granularidade por blocos** — cada aula é dividida em blocos temáticos, com vídeo de apoio focado no assunto.
+3. **Prática ativa em 10 passos** — cada bloco teórico vem com roteiro passo a passo, da configuração do ambiente ao build.
+4. **Exemplo à mão** — o catálogo de projetos fica a um clique da aula, filtrável pela tecnologia do módulo.
+5. **Validação humana** — o aluno conclui as etapas e busca validação técnica com o instrutor.
+6. **Tratamento de expectativa** — se uma aula nova entrar na grade antes de estar escrita, ela aparece com tela de aviso (`status: "construcao"`), não escondida.
+
+A metodologia e o template de roteiro estão em [`docs/roteiro-de-aula.md`](./roteiro-de-aula.md). O plano de conteúdos por nível está em [`docs/plano-de-conteudos.md`](./plano-de-conteudos.md).
+
