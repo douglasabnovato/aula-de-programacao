@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
-import { existsSync } from 'node:fs';
+import { servirDoGit } from './do-git.mjs';
 
 // O menu das aulas no celular: a instrução vale em qualquer tela, o botão tem nome e o menu fechado sai do Tab.
-// A CI não baixa aula-experimental/: lá só a página inicial é testada.
+// A CI não baixa aula-experimental/: lá a página vem do próprio Git.
 const PAGINAS = ['/', '/aula-experimental/playlist-1/index.html'];
 
 for (const caminho of PAGINAS) {
   test.describe(caminho, () => {
     test.beforeEach(async ({ context, page }) => {
-      test.skip(caminho !== '/' && !existsSync(`.${caminho}`), 'a pasta não veio neste checkout');
+      await servirDoGit(context);
       await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(caminho);

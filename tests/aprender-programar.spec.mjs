@@ -1,11 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { existsSync } from 'node:fs';
+import { servirDoGit } from './do-git.mjs';
 
 // Aprender Programar no celular e pelo teclado: filtros inteiros, foco à vista e cartões que abrem por um botão.
-// A CI não baixa projetos/: lá estes testes são pulados.
+// A CI não baixa projetos/: lá a página vem do próprio Git.
 test.beforeEach(async ({ context, page }) => {
-  test.skip(!existsSync('projetos/projects.json'), 'a pasta projetos/ não veio neste checkout');
+  await servirDoGit(context);
   await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
