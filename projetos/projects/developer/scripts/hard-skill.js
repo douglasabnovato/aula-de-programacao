@@ -203,7 +203,7 @@ const fullstacks = [
     title: "Storybook",
     duration: "14 dias",
     thumb: "../files/thumb_hard-skills/storybook.jpg",
-    site_url: "storybook",
+    site_url: "https://storybook.js.org/",
     category: "Web Developer"
   },
   {

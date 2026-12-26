@@ -92,8 +92,8 @@
 
         function tentarHackear() {
             try {
-                // Isso vai gerar um erro de sintaxe/execução pois # é privado
-                const dado = meuPaciente.#diagnostico; 
+                // Fora da classe, # é erro de sintaxe e a página inteira não rodaria; por isso o acesso vai como texto
+                new Function("paciente", "return paciente.#diagnostico")(meuPaciente);
             } catch (err) {
                 const term = document.getElementById('log-terminal');
                 term.innerHTML += `<br><span style="color:var(--danger)">> BLOQUEADO: Atributo #diagnostico é privado!</span>`;
