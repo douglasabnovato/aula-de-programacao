@@ -144,6 +144,11 @@ header p {
 }
 
 .card-title {
+  /* O nível quebra para baixo do título sem recuo */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
   margin-top: 0;
   color: var(--text-color);
   font-size: 1.5rem;
@@ -204,7 +209,6 @@ header p {
   padding: 4px 12px; /* Múltiplos de 8px */
   border-radius: 16px; 
   font-weight: 500;
-  margin-left: 16px;
 }
 
 /* Fechado, o texto sai também do teclado e do leitor de tela. Aberto, não tem altura máxima: com 2500px, os textos longos eram cortados no celular */
