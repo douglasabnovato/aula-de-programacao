@@ -115,6 +115,8 @@
             color: var(--primary-color);
             font-size: 1.2rem;
             padding: 6px 12px;
+            min-width: 44px;
+            min-height: 44px;
             border-radius: 6px;
             cursor: pointer;
         }
@@ -852,10 +854,15 @@
                 width: 280px;
                 height: 100%;
                 transform: translateX(-100%);
+                /* Fechado, o menu sai também do Tab e do leitor de tela */
+                visibility: hidden;
+                transition: transform var(--transition-speed) ease, visibility 0s linear var(--transition-speed);
             }
 
             aside.ativo {
                 transform: translateX(0);
+                visibility: visible;
+                transition: transform var(--transition-speed) ease, visibility 0s;
             }
 
             .sidebar-overlay.ativo {
@@ -885,7 +892,8 @@
 <body>
 
     <div class="mobile-header">
-        <button class="menu-toggle-btn" onclick="toggleSidebar()">☰</button>
+        <button type="button" class="menu-toggle-btn" id="menuBotao" aria-label="Menu das aulas" aria-expanded="false"
+            aria-controls="appSidebar" onclick="toggleSidebar()">☰</button>
         <span class="mobile-brand"><img src="assets/byteclass-dev-2.jpg" alt="Logo"></span>
     </div>
 
@@ -919,7 +927,7 @@
                     organizado e ordenado, construído para te levar ao próximo nível na sua jornada de tecnologia e
                     desenvolvimento de software.</p>
                 <a class="comecar" id="comecar" href="#aula-1">Começar pela primeira aula</a>
-                <p>Utilize o menu lateral esquerdo para navegar entre os módulos, acessar os blocos de estudo orientados
+                <p>Use o menu das aulas para navegar entre os módulos, acessar os blocos de estudo orientados
                     por vídeo e executar as práticas guiadas passo a passo.</p>
 
                 <div class="welcome-highlights">
@@ -1511,12 +1519,20 @@
         function toggleSidebar() {
             document.getElementById('appSidebar').classList.toggle('ativo');
             document.getElementById('sidebarOverlay').classList.toggle('ativo');
+            avisarMenu();
+        }
+
+        /* O botão ☰ diz ao leitor de tela se o menu está aberto */
+        function avisarMenu() {
+            const aberto = document.getElementById('appSidebar').classList.contains('ativo');
+            document.getElementById('menuBotao').setAttribute('aria-expanded', String(aberto));
         }
 
         function fecharSidebarMobile() {
             if (window.innerWidth <= 768) {
                 document.getElementById('appSidebar').classList.remove('ativo');
                 document.getElementById('sidebarOverlay').classList.remove('ativo');
+                avisarMenu();
             }
         }
     </script>
