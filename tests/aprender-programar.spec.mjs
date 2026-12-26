@@ -102,3 +102,17 @@ for (const width of [320, 1280]) {
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
   });
 }
+
+test('nenhum texto mostra asterisco duplo nem crase soltos', async ({ page }) => {
+  await abrir(page);
+  const soltos = await page.evaluate(() => {
+    const achados = [];
+    const andar = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (andar.nextNode()) {
+      const no = andar.currentNode;
+      if (!no.parentElement.closest('pre, script, style') && /\*\*|`/.test(no.data)) achados.push(no.data.trim().replace(/\s+/g, ' '));
+    }
+    return achados;
+  });
+  expect(soltos).toEqual([]);
+});
