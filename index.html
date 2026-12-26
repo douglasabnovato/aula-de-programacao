@@ -26,7 +26,6 @@
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
     <link rel="manifest" href="assets/site.webmanifest">
 
-    <link rel="preload" as="image" href="assets/byteclass-dev-3-fundo.webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- A fonte não bloqueia a primeira pintura -->
@@ -58,23 +57,7 @@
             border-top: 1px solid var(--border-color);
         }
 
-        .grade-progresso__barra {
-            height: 6px;
-            border-radius: 999px;
-            background: var(--border-color);
-            overflow: hidden;
-        }
-
-        .grade-progresso__barra span {
-            display: block;
-            height: 100%;
-            border-radius: 999px;
-            background: var(--primary-color);
-            transition: width .6s ease;
-        }
-
         .grade-progresso__texto {
-            margin-top: 10px;
             color: var(--text-muted);
             font-size: .88rem;
         }
@@ -237,29 +220,11 @@
             text-overflow: ellipsis;
         }
 
+        /* Só texto: a barra cheia parecia o progresso do aluno (#63) */
         .modulo-medidor {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.72rem;
-            font-weight: 600;
+            font-size: 0.78rem;
+            font-weight: 500;
             color: var(--text-muted);
-        }
-
-        .modulo-medidor__barra {
-            flex: 1;
-            height: 3px;
-            border-radius: 999px;
-            background-color: var(--border-color);
-            overflow: hidden;
-        }
-
-        .modulo-medidor__barra span {
-            display: block;
-            height: 100%;
-            border-radius: 999px;
-            background-color: var(--primary-color);
-            transition: width var(--transition-speed) ease;
         }
 
         .modulo-item.vazio .modulo-medidor {
@@ -508,12 +473,94 @@
             text-align: center;
         }
 
-        /* HOME COM BANNER .JPG VALIDADO */
+        /* HOME: apresentação, botão da primeira aula e a grade de módulos à vista (#63) */
         #welcomeView.center-screen {
-            background-image: linear-gradient(rgba(13, 17, 23, 0.85), rgba(13, 17, 23, 0.92)), url('assets/byteclass-dev-3-fundo.webp');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            justify-content: flex-start;
+            gap: 32px;
+        }
+
+        #welcomeView .content-card,
+        .home-modulos {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        #welcomeView .content-card {
+            flex: none;
+        }
+
+        #welcomeView .content-card p {
+            max-width: 68ch;
+        }
+
+        .comecar {
+            display: inline-flex;
+            align-items: center;
+            min-height: 48px;
+            margin-bottom: 24px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            background-color: var(--primary-color);
+            color: #0D1117;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color var(--transition-speed);
+        }
+
+        .comecar:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .comecar:focus-visible,
+        .home-modulo a:focus-visible {
+            outline: 3px solid var(--text-main);
+            outline-offset: 3px;
+        }
+
+        .home-modulos {
+            text-align: left;
+        }
+
+        .home-modulos h2 {
+            margin-bottom: 16px;
+            font-size: 1.4rem;
+        }
+
+        .home-modulos__grade {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+            gap: 16px;
+            list-style: none;
+        }
+
+        .home-modulo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 20px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .home-modulo h3 {
+            font-size: 1.02rem;
+            line-height: 1.4;
+        }
+
+        .home-modulo p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .home-modulo a {
+            margin-top: auto;
+            padding: 10px 0;
+            color: var(--primary-color);
+            font-size: 0.92rem;
+            font-weight: 600;
+            line-height: 1.5;
+            text-underline-offset: 3px;
         }
 
         .content-card {
@@ -832,20 +879,6 @@
                 grid-template-columns: 1fr;
             }
         }
-
-        /* Texto só para leitor de tela */
-        .so-leitor {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            margin: -1px;
-            padding: 0;
-            border: 0;
-            overflow: hidden;
-            clip: rect(0 0 0 0);
-            clip-path: inset(50%);
-            white-space: nowrap;
-        }
     </style>
 </head>
 
@@ -885,6 +918,7 @@
                 <p>Este projeto de aulas de programação foi desenvolvido para te apresentar um conteúdo altamente
                     organizado e ordenado, construído para te levar ao próximo nível na sua jornada de tecnologia e
                     desenvolvimento de software.</p>
+                <a class="comecar" id="comecar" href="#aula-1">Começar pela primeira aula</a>
                 <p>Utilize o menu lateral esquerdo para navegar entre os módulos, acessar os blocos de estudo orientados
                     por vídeo e executar as práticas guiadas passo a passo.</p>
 
@@ -896,10 +930,14 @@
                 </div>
 
                 <div class="grade-progresso" id="gradeProgresso" hidden>
-                    <div class="grade-progresso__barra"><span id="gradeProgressoBarra"></span></div>
                     <p class="grade-progresso__texto" id="gradeProgressoTexto"></p>
                 </div>
             </div>
+
+            <section class="home-modulos" id="homeModulos" aria-labelledby="homeModulosTitulo" hidden>
+                <h2 id="homeModulosTitulo">Escolha um módulo</h2>
+                <ul class="home-modulos__grade" id="homeModulosGrade"></ul>
+            </section>
         </div>
 
         <!-- 1. HUB DE PLAYLISTS -->
@@ -999,6 +1037,7 @@
             renderizarDataAtual();
             renderizarHubPlaylists();
             renderizarProgressoDaGrade();
+            renderizarModulosDaHome();
             ligarAtalhosDeSaida();
             ligarPonteComOCatalogo();
             abrirAulaDoEndereco();
@@ -1026,11 +1065,43 @@
             const publicadas = todas.filter(a => a.status === "disponivel").length;
             if (todas.length === 0) return;
 
-            const pct = Math.round((publicadas / todas.length) * 100);
-            document.getElementById("gradeProgressoBarra").style.width = pct + "%";
             document.getElementById("gradeProgressoTexto").innerHTML =
                 `<strong>${publicadas} de ${todas.length} aulas publicadas</strong>${publicadas < todas.length ? ' — as demais estão em preparação pela coordenação e já aparecem na grade para você ver a jornada inteira.' : ': a grade está completa.'}`;
             document.getElementById("gradeProgresso").hidden = false;
+        }
+
+        // "10 aulas publicadas" ou, com o módulo incompleto, "6 de 10 aulas publicadas".
+        function textoPublicadas(aulas) {
+            const publicadas = aulas.filter(a => a.status === "disponivel").length;
+            return publicadas === aulas.length ? `${publicadas} aulas publicadas` : `${publicadas} de ${aulas.length} aulas publicadas`;
+        }
+
+        // Cartões da home (#63): cada módulo leva à sua primeira aula publicada.
+        function renderizarModulosDaHome() {
+            if (typeof gradeCurricular === "undefined") return;
+            const grade = document.getElementById("homeModulosGrade");
+            gradeCurricular.forEach(modulo => {
+                const primeira = modulo.aulas.find(a => a.status === "disponivel");
+                const cartao = document.createElement("li");
+                cartao.className = "home-modulo";
+                const titulo = document.createElement("h3");
+                titulo.textContent = modulo.titulo;
+                const quantas = document.createElement("p");
+                quantas.textContent = textoPublicadas(modulo.aulas);
+                cartao.append(titulo, quantas);
+                if (primeira) {
+                    const link = document.createElement("a");
+                    link.href = `#aula-${primeira.numero}`;
+                    link.textContent = `Aula ${primeira.numero}: ${primeira.titulo}`;
+                    cartao.appendChild(link);
+                }
+                grade.appendChild(cartao);
+            });
+            document.getElementById("homeModulos").hidden = false;
+            // O link some junto com a home: o foco vai para a área principal, onde o Esc ainda volta ao painel.
+            document.getElementById("welcomeView").addEventListener("click", (evento) => {
+                if (evento.target.closest('a[href^="#aula-"]')) document.querySelector("main").focus();
+            });
         }
 
         // Esc e o botão Voltar do navegador devolvem o aluno para a home do painel.
@@ -1124,22 +1195,15 @@
                     liModulo.id = modulo.id;
 
                     const publicadas = modulo.aulas.filter(a => a.status === "disponivel").length;
-                    const totalAulas = modulo.aulas.length;
-                    const proporcao = totalAulas ? Math.round((publicadas / totalAulas) * 100) : 0;
                     if (publicadas === 0) liModulo.classList.add("vazio");
 
                     const btnToggle = document.createElement("button");
                     btnToggle.className = "modulo-toggle";
-                    // Sem aria-label: o nome vem do texto visível, e o "10/10" tem
-                    // uma versão por extenso só para o leitor de tela (WCAG 2.5.3).
+                    // Sem aria-label: o nome vem do texto visível (WCAG 2.5.3).
                     btnToggle.innerHTML = `
                         <span class="modulo-toggle__rotulo">
                             <span class="modulo-toggle__nome">${modulo.titulo}</span>
-                            <span class="modulo-medidor" aria-hidden="true">
-                                <span class="modulo-medidor__barra"><span style="width:${proporcao}%"></span></span>
-                                ${publicadas}/${totalAulas}
-                            </span>
-                            <span class="so-leitor">— ${publicadas} de ${totalAulas} aulas publicadas</span>
+                            <span class="modulo-medidor">${textoPublicadas(modulo.aulas)}</span>
                         </span>
                         <span class="seta-modulo" aria-hidden="true">▼</span>`;
                     btnToggle.setAttribute("aria-expanded", "false");
