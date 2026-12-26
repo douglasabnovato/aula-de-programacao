@@ -2,22 +2,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const cards = document.querySelectorAll(".card");
   const filterBtns = document.querySelectorAll(".filter-btn");
 
-  // Adiciona evento de clique e teclado para os cards
+  // O clique vale no cartão inteiro. Pelo teclado, o botão do título responde a Enter e Espaço
   cards.forEach((card) => {
-    card.addEventListener("click", (event) => toggleCard(card));
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        toggleCard(card);
-      }
-    });
+    card.addEventListener("click", () => toggleCard(card));
   });
+
+  // Marca o cartão como aberto ou fechado, na tela e para o leitor de tela
+  const marcarCartao = (card, aberto) => {
+    card.classList.toggle("open", aberto);
+    card.querySelector(".card-botao").setAttribute("aria-expanded", String(aberto));
+  };
 
   // Adiciona evento de clique para os botões de filtro
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       // Remove a classe 'active' de todos os botões e adiciona ao clicado
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      filterBtns.forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
 
       // Chama a função de filtragem com o valor do data-filter
       const filterValue = btn.getAttribute("data-filter");
@@ -32,14 +35,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // Fecha outros cards abertos
     cards.forEach((otherCard) => {
       if (otherCard !== clickedCard && otherCard.classList.contains("open")) {
-        otherCard.classList.remove("open");
-        otherCard.setAttribute("aria-expanded", "false");
+        marcarCartao(otherCard, false);
       }
     });
 
     // Alterna o card clicado
-    clickedCard.classList.toggle("open");
-    clickedCard.setAttribute("aria-expanded", !isOpen);
+    marcarCartao(clickedCard, !isOpen);
   };
 
   // Função de filtragem principal

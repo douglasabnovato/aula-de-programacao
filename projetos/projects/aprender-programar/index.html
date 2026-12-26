@@ -29,18 +29,18 @@
       <h1>Aprender Programar</h1>
       <p>Em <span class="pills-font">pílulas</span> é direto ao ponto</p>
     </header>
-<section class="filters">
-  <button class="filter-btn active" data-filter="all">Todos</button>
-  <button class="filter-btn" data-filter="HTML">HTML</button>
-  <button class="filter-btn" data-filter="CSS">CSS</button>
-  <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
-  <button class="filter-btn" data-filter="Iniciante">Iniciante</button>
-  <button class="filter-btn" data-filter="Intermediário">Intermediário</button>
-  <button class="filter-btn" data-filter="Avançado">Avançado</button>
+<section class="filters" role="group" aria-label="Filtrar os textos por assunto ou nível">
+  <button type="button" class="filter-btn active" aria-pressed="true" data-filter="all">Todos</button>
+  <button type="button" class="filter-btn" aria-pressed="false" data-filter="HTML">HTML</button>
+  <button type="button" class="filter-btn" aria-pressed="false" data-filter="CSS">CSS</button>
+  <button type="button" class="filter-btn" aria-pressed="false" data-filter="JavaScript">JavaScript</button>
+  <button type="button" class="filter-btn" aria-pressed="false" data-filter="Iniciante">Iniciante</button>
+  <button type="button" class="filter-btn" aria-pressed="false" data-filter="Intermediário">Intermediário</button>
+  <button type="button" class="filter-btn" aria-pressed="false" data-filter="Avançado">Avançado</button>
 </section>
     <main class="container">
        <!-- Básico html -->
-        <article class="card" tabindex="0" aria-expanded="false">
+        <article class="card">
         <div class="card-preview">
         <img
             src="./assets/imgs/arte-html.svg"
@@ -49,7 +49,7 @@
         />
 
         <div class="card-info">
-            <h2 class="card-title">HTML: O Básico para Começar<span class="tag-nivel">#Iniciante</span></h2>
+            <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-1">HTML: O Básico para Começar</button><span class="tag-nivel">#Iniciante</span></h2>
             <p class="card-description">
             Dê seus primeiros passos no desenvolvimento web aprendendo o que são
             tags, atributos e a estrutura básica de uma página HTML.
@@ -69,7 +69,7 @@
         </div>
         </div>
 
-        <div class="card-content">
+        <div class="card-content" id="texto-1">
         <p>
             O **HTML (HyperText Markup Language)** é a linguagem de marcação que
             define a estrutura e o conteúdo de uma página web. Pense nele como o
@@ -125,7 +125,7 @@
         </div>
         </article>
 <!-- Básico css -->
-    <article class="card" tabindex="0" aria-expanded="false">
+    <article class="card">
     <div class="card-preview">
     <img
     src="./assets/imgs/arte-css.svg"
@@ -134,7 +134,7 @@
     />
 
     <div class="card-info">
-    <h2 class="card-title">CSS: Estilizando seu Primeiro Site<span class="tag-nivel">#Iniciante</span></h2>
+    <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-2">CSS: Estilizando seu Primeiro Site</button><span class="tag-nivel">#Iniciante</span></h2>
     <p class="card-description">
     Dê cor e vida à sua página web! Aprenda a sintaxe básica do CSS e como
     conectar o estilo ao seu HTML.
@@ -154,7 +154,7 @@
     </div>
     </div>
 
-    <div class="card-content">
+    <div class="card-content" id="texto-2">
     <p>
     Se o HTML é o esqueleto da sua página web, o **CSS (Cascading Style
     Sheets)** é a pele e a roupa. Ele é responsável por toda a parte visual:
@@ -221,7 +221,7 @@
     </div>
     </article>
 <!-- Básico js -->
-    <article class="card" tabindex="0" aria-expanded="false">
+    <article class="card">
   <div class="card-preview">
     <img
       src="./assets/imgs/arte-js.svg"
@@ -230,7 +230,7 @@
     />
 
     <div class="card-info">
-      <h2 class="card-title">JavaScript: Primeiros Passos na Lógica<span class="tag-nivel">#Iniciante</span></h2>
+      <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-3">JavaScript: Primeiros Passos na Lógica</button><span class="tag-nivel">#Iniciante</span></h2>
       <p class="card-description">
         Descubra os fundamentos do JavaScript: variáveis, tipos de dados e
         funções. Comece a adicionar lógica e interatividade ao seu site.
@@ -250,7 +250,7 @@
     </div>
   </div>
 
-  <div class="card-content">
+  <div class="card-content" id="texto-3">
     <p>
       Se o HTML é a estrutura e o CSS é a aparência, o **JavaScript** é o
       comportamento. É a linguagem que dá vida à sua página, permitindo
@@ -324,7 +324,7 @@ console.log(saudacao("João"));
   </div>
 </article>
  <!-- Intermediário html -->
-        <article class="card" tabindex="0" aria-expanded="false">
+        <article class="card">
         <div class="card-preview">
         <img
             src="./assets/imgs/arte-html.svg"
@@ -333,7 +333,7 @@ console.log(saudacao("João"));
         />
 
         <div class="card-info">
-            <h2 class="card-title">HTML: O Poder da Semântica<span class="tag-nivel">#Intermediário</span></h2>
+            <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-4">HTML: O Poder da Semântica</button><span class="tag-nivel">#Intermediário</span></h2>
             <p class="card-description">
             Vá além do básico. Aprenda a organizar seu conteúdo de forma
             significativa usando tags semânticas para SEO e acessibilidade.
@@ -353,7 +353,7 @@ console.log(saudacao("João"));
         </div>
         </div>
 
-        <div class="card-content">
+        <div class="card-content" id="texto-4">
         <p>
             Depois de entender as tags básicas, é hora de dar um passo importante:
             usar o **HTML Semântico**. Semântica significa dar um significado ao
@@ -430,7 +430,7 @@ console.log(saudacao("João"));
         </div>
         </article>
  <!-- Intermediário css -->
-    <article class="card" tabindex="0" aria-expanded="false">
+    <article class="card">
     <div class="card-preview">
     <img
     src="./assets/imgs/arte-css.svg"
@@ -439,7 +439,7 @@ console.log(saudacao("João"));
     />
 
     <div class="card-info">
-    <h2 class="card-title">CSS: Dominando o Flexbox para Layouts<span class="tag-nivel">#Intermediário</span></h2>
+    <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-5">CSS: Dominando o Flexbox para Layouts</button><span class="tag-nivel">#Intermediário</span></h2>
     <p class="card-description">
     Diga adeus a layouts complicados. Aprenda a usar o Flexbox para
     organizar elementos de forma simples e responsiva.
@@ -459,7 +459,7 @@ console.log(saudacao("João"));
     </div>
     </div>
 
-    <div class="card-content">
+    <div class="card-content" id="texto-5">
     <p>
     O **Flexbox** é um módulo de layout unidimensional do CSS que permite
     organizar elementos em uma linha ou coluna. É a ferramenta mais
@@ -528,7 +528,7 @@ console.log(saudacao("João"));
     </div>
     </article>
  <!-- Intermediário js -->
-    <article class="card" tabindex="0" aria-expanded="false">
+    <article class="card">
   <div class="card-preview">
     <img
       src="./assets/imgs/arte-js.svg"
@@ -537,7 +537,7 @@ console.log(saudacao("João"));
     />
 
     <div class="card-info">
-      <h2 class="card-title">JavaScript: Manipulando o DOM<span class="tag-nivel">#Intermediário</span></h2>
+      <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-6">JavaScript: Manipulando o DOM</button><span class="tag-nivel">#Intermediário</span></h2>
       <p class="card-description">
         Aprenda a selecionar elementos e modificar o conteúdo e estilo da sua
         página. Dê vida ao seu site com interatividade.
@@ -557,7 +557,7 @@ console.log(saudacao("João"));
     </div>
   </div>
 
-  <div class="card-content">
+  <div class="card-content" id="texto-6">
     <p>
       O **DOM (Document Object Model)** é a representação em árvore da sua
       página HTML. O JavaScript se comunica com o DOM para acessar e modificar
@@ -624,7 +624,7 @@ botao.addEventListener("click", () => {
   </div>
 </article>
  <!-- Avançado html -->
-        <article class="card" tabindex="0" aria-expanded="false">
+        <article class="card">
         <div class="card-preview">
         <img
             src="./assets/imgs/arte-html.svg"
@@ -633,7 +633,7 @@ botao.addEventListener("click", () => {
         />
 
         <div class="card-info">
-            <h2 class="card-title">HTML: Formulários e APIs Nativas<span class="tag-nivel">#Avançado</span></h2>
+            <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-7">HTML: Formulários e APIs Nativas</button><span class="tag-nivel">#Avançado</span></h2>
             <p class="card-description">
             Crie formulários inteligentes e utilize o poder do HTML5 para
             interagir com o dispositivo do usuário.
@@ -653,7 +653,7 @@ botao.addEventListener("click", () => {
         </div>
         </div>
 
-        <div class="card-content">
+        <div class="card-content" id="texto-7">
         <p>
             O HTML não serve apenas para exibir conteúdo estático. Com **formulários**
             e **APIs (Application Programming Interfaces)**, ele se torna uma
@@ -713,7 +713,7 @@ botao.addEventListener("click", () => {
         </div>
         </article>
 <!-- Avançado css -->
-    <article class="card" tabindex="0" aria-expanded="false">
+    <article class="card">
     <div class="card-preview">
     <img
     src="./assets/imgs/arte-css.svg"
@@ -722,7 +722,7 @@ botao.addEventListener("click", () => {
     />
 
     <div class="card-info">
-    <h2 class="card-title">CSS: Animações e Transições para Dar Vida<span class="tag-nivel">#Avançado</span></h2>
+    <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-8">CSS: Animações e Transições para Dar Vida</button><span class="tag-nivel">#Avançado</span></h2>
     <p class="card-description">
     Deixe seu site mais dinâmico. Aprenda a usar transições e keyframes
     para criar efeitos visuais incríveis.
@@ -742,7 +742,7 @@ botao.addEventListener("click", () => {
     </div>
     </div>
 
-    <div class="card-content">
+    <div class="card-content" id="texto-8">
     <p>
     Adicionar movimento a uma página pode melhorar a experiência do usuário.
     O CSS oferece duas ferramentas principais para isso: **transições**
@@ -807,7 +807,7 @@ botao.addEventListener("click", () => {
     </div>
     </article>
 <!-- Avançando js -->
-    <article class="card" tabindex="0" aria-expanded="false">
+    <article class="card">
   <div class="card-preview">
     <img
       src="./assets/imgs/arte-js.svg"
@@ -816,7 +816,7 @@ botao.addEventListener("click", () => {
     />
 
     <div class="card-info">
-      <h2 class="card-title">JS: Eventos e Requisições Assíncronas<span class="tag-nivel">#Avançado</span></h2>
+      <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-9">JS: Eventos e Requisições Assíncronas</button><span class="tag-nivel">#Avançado</span></h2>
       <p class="card-description">
         Construa aplicações web dinâmicas que respondem a eventos e buscam
         dados da internet usando a API Fetch.
@@ -836,7 +836,7 @@ botao.addEventListener("click", () => {
     </div>
   </div>
 
-  <div class="card-content">
+  <div class="card-content" id="texto-9">
     <p>
       Uma aplicação web moderna não é apenas reativa, ela é interativa. O
       JavaScript permite que o seu site **responda a eventos** do usuário
@@ -891,7 +891,7 @@ fetch(url)
   </div>
 </article>
 <!-- Pílula -->
-        <article class="card" tabindex="0" aria-expanded="false">
+        <article class="card">
             <div class="card-preview">
                 <img
                 src="./assets/imgs/aprender_programar-logo.png"
@@ -900,7 +900,7 @@ fetch(url)
                 />
 
                 <div class="card-info">
-                <h2 class="card-title">Bem-vindo ao Aprender Programar!<span class="tag-nivel">#Iniciante</span></h2>
+                <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-10">Bem-vindo ao Aprender Programar!</button><span class="tag-nivel">#Iniciante</span></h2>
                 <p class="card-description">
                     Descubra um jeito rápido e prático de aprender programação com nossos
                     conteúdos em pílulas, direto ao ponto.
@@ -920,7 +920,7 @@ fetch(url)
                 </div>
             </div>
 
-            <div class="card-content">
+            <div class="card-content" id="texto-10">
                 <p>
                 Bem-vindo(a) ao <strong>Aprender Programar: Em pílulas, direto ao
                 ponto</strong>! Se você está buscando uma maneira eficiente e
@@ -994,7 +994,7 @@ fetch(url)
             </div>
         </article>
 <!-- Básico HTML 5 -->
-        <article class="card" tabindex="0" aria-expanded="false">
+        <article class="card">
             <div class="card-preview">
             <img
                 src="./assets/imgs/arte-html.svg"
@@ -1003,7 +1003,7 @@ fetch(url)
             />
 
             <div class="card-info">
-                <h2 class="card-title">Introdução ao HTML5<span class="tag-nivel">#Iniciante</span></h2>
+                <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-11">Introdução ao HTML5</button><span class="tag-nivel">#Iniciante</span></h2>
                 <p class="card-description">
                 O HTML5 é a linguagem de marcação fundamental para a web. Veja um
                 pouco sobre suas novidades!
@@ -1023,7 +1023,7 @@ fetch(url)
             </div>
             </div>
 
-            <div class="card-content">
+            <div class="card-content" id="texto-11">
             <p>
                 O <strong>HTML5</strong> é a última versão do HTML, a linguagem de
                 marcação fundamental para a web. Ele introduziu novas tags
@@ -1079,7 +1079,7 @@ fetch(url)
             </div>
         </article>
 <!-- Linkedin -->
-        <article class="card" tabindex="0" aria-expanded="false">
+        <article class="card">
             <div class="card-preview">
             <img
                 src="./assets/imgs/arte-perfil.svg"
@@ -1088,7 +1088,7 @@ fetch(url)
             />
 
             <div class="card-info">
-                <h2 class="card-title">O Perfil do Desenvolvedor<span class="tag-nivel">#Iniciante</span></h2>
+                <h2 class="card-title"><button type="button" class="card-botao" aria-expanded="false" aria-controls="texto-12">O Perfil do Desenvolvedor</button><span class="tag-nivel">#Iniciante</span></h2>
                 <p class="card-description">
                 Descubra como otimizar seu perfil no LinkedIn para atrair oportunidades e se conectar com outros profissionais de tecnologia.
                 </p>
@@ -1107,7 +1107,7 @@ fetch(url)
             </div>
             </div>
 
-            <div class="card-content">
+            <div class="card-content" id="texto-12">
             <p>
                 <strong>Criando sua Marca Profissional</strong> Para desenvolvedores, o LinkedIn vai além de um simples currículo online. Ele é uma vitrine de sua carreira, um espaço para mostrar suas habilidades, projetos e sua paixão por tecnologia. Um perfil otimizado funciona como uma marca pessoal, tornando você mais visível e atrativo para recrutadores e empresas.
             </p>
