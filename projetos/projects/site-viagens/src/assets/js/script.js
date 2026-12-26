@@ -10,7 +10,7 @@ const BANCO_DE_DADOS = {
       {
         cidade: "Rio de Janeiro",
         destaque: "Cristo Redentor",
-        img: "https://source.unsplash.com/featured/?rio-de-janeiro,statue",
+        img: "./src/assets/imgs/Christ3.jpg",
       },
       {
         cidade: "Búzios",
@@ -27,7 +27,7 @@ const BANCO_DE_DADOS = {
       {
         cidade: "Fortaleza",
         destaque: "Praia do Futuro",
-        img: "https://source.unsplash.com/featured/?fortaleza,beach",
+        img: "./src/assets/imgs/fortaleza.jpg",
       },
       {
         cidade: "Jericoacoara",
@@ -61,7 +61,7 @@ const BANCO_DE_DADOS = {
       {
         cidade: "Florianópolis",
         destaque: "Praia da Joaquina",
-        img: "https://source.unsplash.com/featured/?florianopolis,island",
+        img: "./src/assets/imgs/Florianopolis.jpg",
       },
       {
         cidade: "Balneário Camboriú",
@@ -97,12 +97,12 @@ const BANCO_DE_DADOS = {
       {
         cidade: "Buenos Aires",
         destaque: "Casa Rosada",
-        img: "https://source.unsplash.com/featured/?buenosaires,city",
+        img: "./src/assets/imgs/BuenosAires.jpg",
       },
       {
         cidade: "Bariloche",
         destaque: "Centro Cívico",
-        img: "https://source.unsplash.com/featured/?bariloche,snow",
+        img: "./src/assets/imgs/bariloche.jpg",
       },
       {
         cidade: "Ushuaia",
