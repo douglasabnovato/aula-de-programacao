@@ -28,9 +28,21 @@ test('o catálogo tem os 59 projetos', () => {
   expect(lista).toHaveLength(59);
 });
 
+// Foto e vídeo de outro site não mudam o que estas regras medem, e um site lento travava o teste.
+// Eles respondem vazio na hora; o estilo e os scripts de fora continuam vindo da internet.
+async function semMidiaDeFora(page) {
+  await page.route((url) => /^https?:$/.test(url.protocol) && url.hostname !== '127.0.0.1', (rota) => {
+    const tipo = rota.request().resourceType();
+    if (tipo === 'image') return rota.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>' });
+    if (tipo === 'document') return rota.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="pt-BR"><title>Vídeo</title></html>' });
+    return tipo === 'media' ? rota.abort() : rota.continue();
+  });
+}
+
 for (const pagina of paginas) {
   test(`acessibilidade da entrada: ${pagina}`, async ({ page }) => {
     test.skip(!temProjetos, 'a pasta projetos/ não veio neste checkout');
+    await semMidiaDeFora(page);
     for (const width of [375, 1280]) {
       await page.setViewportSize({ width, height: 812 });
       const resposta = await page.goto(pagina, { waitUntil: 'load' });
@@ -103,4 +115,15 @@ test('em ligadajustica, o Home já abre anunciado como o item atual', async ({ p
   await expect(page.locator('.menu-item[aria-current="true"]')).toHaveAccessibleName('Home');
   await page.locator('[data-hero="Batman"]').click();
   await expect(page.locator('.menu-item[aria-current="true"]')).toHaveAccessibleName('Batman');
+});
+
+test('em aprender-programar, a página abre sem pedir imagem a outro site', async ({ page }) => {
+  test.skip(!temProjetos, 'a pasta projetos/ não veio neste checkout');
+  const deFora = [];
+  page.on('request', (r) => { if (r.frame() === page.mainFrame() && r.resourceType() === 'image' && !r.url().startsWith('http://127.0.0.1')) deFora.push(r.url()); });
+  await page.goto('/projetos/projects/aprender-programar/index.html');
+  const capas = page.locator('.card-thumbnail');
+  await expect(capas).toHaveCount(12);
+  expect(await capas.evaluateAll((imgs) => imgs.every((i) => i.complete && i.naturalWidth > 0))).toBe(true);
+  expect(deFora).toEqual([]);
 });
