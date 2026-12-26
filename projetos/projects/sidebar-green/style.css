@@ -64,8 +64,8 @@
     top: 50%;
     right: 0;
     transform: translateY(-50%);
-    font-size: 22px;
-    transition: all 0.4s ease;
+    border: 0;
+    background: none;
     font-size: 23px;
     text-align: center;
     cursor: pointer;
@@ -83,6 +83,11 @@
     font-size: 28px;
     text-align: center;
     line-height: 60px;
+}
+
+.sidebar #btn i {
+    font-size: inherit;
+    text-align: inherit;
 }
 
 .sidebar .nav-list {
@@ -113,7 +118,8 @@
     transition: 0s;
 }
 
-.sidebar li:hover .tooltip {
+.sidebar li:hover .tooltip,
+.sidebar li:has(a:focus-visible) .tooltip {
     opacity: 1;
     pointer-events: auto;
     transition: all 0.4s ease;
@@ -162,6 +168,13 @@
 .sidebar .bx-search:hover {
     background: var(--light-green);
     color: var(--text-color);
+}
+
+.sidebar #btn:focus-visible,
+.sidebar input:focus-visible,
+.sidebar li a:focus-visible {
+    outline: 3px solid var(--text-color);
+    outline-offset: 2px;
 }
 
 .sidebar li a {

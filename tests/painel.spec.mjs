@@ -69,7 +69,7 @@ test('módulo fechado não deixa o Tab cair em aula invisível', async ({ page }
   await page.keyboard.press('Enter');
   await expect(modulo).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: /^Aula 1: / })).toBeFocused();
+  await expect(page.locator('#modulo-1').getByRole('link', { name: /^Aula 1: / })).toBeFocused();
 });
 
 // Fluxo principal de ponta a ponta, sem simular o conteúdo: a tarefa da #17 ("abra a aula de Promises")
@@ -163,4 +163,36 @@ test('colar #aula-N na barra com o site aberto abre a aula', async ({ page }) =>
   await expect(page.locator('#aulaFrame')).toBeVisible();
   await expect(page.locator('#aulaFrame')).toHaveAttribute('src', /modulo-2-frontend-moderno\/aula-12-props-comunicacao\/index\.html$/);
   await expect(page).toHaveURL(/#aula-12$/);
+});
+
+// #63: da home direto à primeira aula
+for (const [largura, altura] of [[1280, 720], [375, 667]]) {
+  test(`${largura} px: o botão da primeira aula aparece sem rolar e abre a aula pelo teclado`, async ({ page }) => {
+    await page.route('**/modulo-*/**', (r) => r.fulfill({ contentType: 'text/html', body: '<h1>Aula</h1>' }));
+    await page.setViewportSize({ width: largura, height: altura });
+    await page.goto('/');
+    const comecar = page.getByRole('link', { name: 'Começar pela primeira aula' });
+    await expect(comecar).toBeInViewport({ ratio: 1 });
+    await comecar.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#aula-1$/);
+    await expect(page.locator('#aulaFrame')).toBeVisible();
+    await expect(page.locator('main')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(comecar).toBeVisible();
+  });
+}
+
+test('a home mostra os 7 módulos fora do painel, e cada um leva à sua primeira aula', async ({ page }) => {
+  await page.route('**/modulo-*/**', (r) => r.fulfill({ contentType: 'text/html', body: '<h1>Aula</h1>' }));
+  await page.goto('/');
+  const cartoes = page.locator('#homeModulosGrade > li');
+  await expect(cartoes).toHaveCount(7);
+  const painel = await page.locator('#welcomeView .content-card').boundingBox();
+  const grade = await page.locator('#homeModulosGrade').boundingBox();
+  expect(grade.y).toBeGreaterThanOrEqual(painel.y + painel.height);
+  await expect(cartoes.nth(1)).toContainText('10 aulas publicadas');
+  await cartoes.nth(1).getByRole('link').click();
+  await expect(page).toHaveURL(/#aula-11$/);
+  await expect(page.locator('#aulaFrame')).toBeVisible();
 });

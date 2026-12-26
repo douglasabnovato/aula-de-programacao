@@ -4,7 +4,7 @@
         --white: #f5f2ed;
         --accent: #e8ff47;
         --gray: #1c1c1c;
-        --mid: #555;
+        --mid: #858585;
         --light: #aaa;
       }
 
@@ -27,6 +27,11 @@
         font-weight: 300;
         overflow-x: hidden;
         cursor: none;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
       }
 
       /* CURSOR CUSTOMIZADO */
@@ -832,6 +837,7 @@
         overflow: hidden;
         cursor: none;
         user-select: none;
+        touch-action: pan-y; /* arrastar de lado gira; para cima e para baixo, a página rola */
       }
       .gallery-shoe-frame {
         width: 100%;
@@ -1033,7 +1039,9 @@
       .faq-answer {
         max-height: 0;
         overflow: hidden;
+        visibility: hidden; /* fechada, o leitor de tela não lê */
         transition:
+          visibility 0.4s,
           max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
           padding 0.3s;
         color: var(--light);
@@ -1042,6 +1050,7 @@
       }
       .faq-answer.open {
         max-height: 300px;
+        visibility: visible;
         padding-bottom: 1.5rem;
       }
 
@@ -1087,6 +1096,10 @@
       }
       .newsletter-input::placeholder {
         color: var(--mid);
+      }
+      .newsletter-input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
       }
       .newsletter-input:focus {
         border-color: rgba(232, 255, 71, 0.4);
@@ -1175,4 +1188,96 @@
         font-size: 0.9rem;
         font-weight: 500;
         color: var(--white);
-      } 
+      }
+
+      /* No celular, uma coluna: nada sai da tela */
+      @media (max-width: 768px) {
+        nav {
+          position: absolute; /* fica no topo: fixo, cobriria o texto ao rolar */
+          flex-wrap: wrap;
+          gap: 0.25rem 1rem;
+          padding: 1rem;
+        }
+        .nav-links {
+          width: 100%;
+          justify-content: space-between;
+          gap: 0.5rem;
+        }
+        .nav-links a {
+          display: block;
+          padding: 0.4rem 0;
+          font-size: 0.7rem;
+          letter-spacing: 0.02em;
+        }
+        .hero,
+        .features-grid,
+        .specs-inner,
+        .testimonials-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-left {
+          padding: 8rem 1.25rem 1rem;
+        }
+        .hero-right {
+          min-height: 430px;
+        }
+        .price-badge {
+          top: auto;
+          bottom: 1.25rem;
+          right: 1.25rem;
+        }
+        .features,
+        .specs,
+        .colors-section,
+        .testimonials,
+        .gallery-section,
+        .compare-section,
+        .faq-section,
+        .newsletter-section,
+        .cta-section {
+          padding: 5rem 1.25rem;
+        }
+        .stock-bar,
+        footer {
+          flex-wrap: wrap;
+          padding: 1.1rem 1.25rem;
+        }
+        .feature-card {
+          border-right: 0;
+          border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+        }
+        .specs-inner {
+          gap: 2rem;
+        }
+        .specs-item {
+          gap: 1rem;
+        }
+        .proof-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          padding: 2rem 1.25rem;
+        }
+        .compare-table th,
+        .compare-table td {
+          padding: 0.9rem 0.3rem;
+          font-size: clamp(0.62rem, 3vw, 0.7rem);
+          letter-spacing: 0;
+          text-transform: none;
+        }
+        .col-badge {
+          margin-left: 0;
+        }
+        .hero-actions,
+        .cta-actions {
+          flex-wrap: wrap;
+        }
+        .newsletter-inner {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2rem;
+        }
+        .newsletter-form {
+          flex-direction: column;
+        }
+        .newsletter-input {
+          border-right: 0.5px solid rgba(255, 255, 255, 0.12);
+        }
+      }

@@ -123,6 +123,23 @@ body {
   color: #222;
 }
 
+.enterprise.table-item-inner:hover, .enterprise.highlight {
+  color: #fff;
+}
+
+/* A cor da categoria puxada para a cor do texto do tema, para dar leitura no claro e no escuro */
+.table-item-inner > * {
+  color: color-mix(in srgb, currentColor var(--tom-categoria, 60%), var(--theme-titulo));
+}
+
+html[data-theme="light"] {
+  --tom-categoria: 30%;
+}
+
+.table-item-inner:hover > *, .highlight > * {
+  color: inherit;
+}
+
 .short-title {
   font-size: 35px;
   font-weight: 700;
@@ -142,6 +159,7 @@ body {
 .legend-item {
   display: flex;
   width: fit-content;
+  position: relative;
   margin: 5px;
   padding: 5px;
   border: 1px dashed transparent;
@@ -164,8 +182,22 @@ body {
   margin-right: 5px;
 }
 
+/* Invisível, mas presente: é ela que recebe o Tab e o espaço */
 input[type="checkbox"] {
-  display: none;
+  position: absolute;
+  opacity: 0;
+}
+
+.legend-item:has(input:focus-visible),
+.table-item:focus-visible,
+.toggler-container:focus-visible,
+footer a:focus-visible {
+  outline: 3px solid var(--toggle-border);
+  outline-offset: 2px;
+}
+
+.modal-close:focus-visible {
+  outline: 3px solid #202e38;
 }
 
 .modal {
@@ -251,6 +283,9 @@ footer a .icons {
   border-color: var(--toggle-border);
   border-radius: 10px;
   border-style: solid;
+  border-width: medium;
+  box-sizing: content-box;
+  padding: 0;
   display: flex;
   justify-content: center;
   align-items: center;

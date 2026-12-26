@@ -161,6 +161,7 @@ body {
 
 /* 6. Footer */
 .app-footer {
+  color: #ffffff; /* preto sobre o rosa do fundo dava 4,27 */
   padding: var(--spacing-lg);
   text-align: center;
   font-weight: var(--font-weight-med);

@@ -61,11 +61,32 @@
       .nav-item {
         padding: 12px 25px;
         display: block;
+        width: 100%;
+        border: 0;
+        background: none;
+        font: inherit;
+        text-align: left;
         color: #a9adc1;
         text-decoration: none;
         cursor: pointer;
         transition: 0.2s;
         font-size: 0.9rem;
+      }
+
+      /* Só para o leitor de tela */
+      .so-leitor {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .nav-item:focus-visible,
+      .data-card button:focus-visible {
+        outline: 3px solid white;
+        outline-offset: -3px;
       }
 
       .nav-item:hover {
@@ -84,6 +105,11 @@
         padding: 40px;
         overflow-y: auto;
         background: radial-gradient(circle at top right, #1a051d, #0f111a);
+      }
+
+      .main:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: -3px;
       }
 
       .content-header {
@@ -125,21 +151,22 @@
       <!-- Menu Empresas -->
       <div class="nav-group">
         <div class="nav-label">Empresas Tech Brasil</div>
-        <a class="nav-item" onclick="showContent('nubank')">Nubank (Fintech)</a>
-        <a class="nav-item" onclick="showContent('totvs')">TOTVS (Software)</a>
-        <a class="nav-item" onclick="showContent('ifood')">iFood (Logística)</a>
+        <button type="button" class="nav-item" onclick="showContent('nubank')">Nubank (Fintech)</button>
+        <button type="button" class="nav-item" onclick="showContent('totvs')">TOTVS (Software)</button>
+        <button type="button" class="nav-item" onclick="showContent('ifood')">iFood (Logística)</button>
       </div>
 
       <!-- Menu Instituições -->
       <div class="nav-group">
         <div class="nav-label">Instituições de Ensino</div>
-        <a class="nav-item" onclick="showContent('usp')">USP - ICMC</a>
-        <a class="nav-item" onclick="showContent('unicamp')">UNICAMP - IC</a>
-        <a class="nav-item" onclick="showContent('itau')">ITA (Engenharia)</a>
+        <button type="button" class="nav-item" onclick="showContent('usp')">USP - ICMC</button>
+        <button type="button" class="nav-item" onclick="showContent('unicamp')">UNICAMP - IC</button>
+        <button type="button" class="nav-item" onclick="showContent('itau')">ITA (Engenharia)</button>
       </div>
     </aside>
 
-    <main class="main">
+    <main class="main" tabindex="0">
+      <p id="aviso" class="so-leitor" role="status"></p>
       <div id="display-area">
         <div class="content-header">
           <h1>Selecione um Módulo</h1>
@@ -206,11 +233,18 @@
                 </div>
             `;
 
+        // O leitor de tela anuncia só o título; o texto fica para quem quiser ler
+        document.getElementById("aviso").textContent = data.title;
+
         // Gerencia classe Active
         document
           .querySelectorAll(".nav-item")
-          .forEach((el) => el.classList.remove("active"));
+          .forEach((el) => {
+            el.classList.remove("active");
+            el.removeAttribute("aria-current");
+          });
         event.target.classList.add("active");
+        event.target.setAttribute("aria-current", "true");
       }
     </script>
   </body>

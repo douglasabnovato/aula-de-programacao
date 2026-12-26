@@ -2,7 +2,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --red:     #F40009;
+      --red:     #e20008;
       --red-dk:  #c40007;
       --cream:   #FDF6EC;
       --dark:    #111;

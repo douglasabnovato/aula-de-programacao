@@ -2,7 +2,7 @@
    0. CONFIGURAÇÕES GERAIS E VARIÁVEIS
    ============================================================= */
 :root {
-  --primary: #2ecc71;
+  --primary: #1e864a;
   --primary-dark: #27ae60;
   --dark: #0f172a;
   --light: #f8fafc;
@@ -598,3 +598,9 @@ nav a:hover {
   }
 }
 /* FIM FOOTER */
+
+/* No rodapé escuro, os textos usam tons claros */
+.main-footer {
+  --text-gray: #94a3b8;
+  --primary: #2ecc71;
+}

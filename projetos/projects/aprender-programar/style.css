@@ -1,6 +1,6 @@
 /* Variáveis e estilos globais */
 :root {
-  --primary-color: #1a73e8; /* Azul primário do Google */
+  --primary-color: #1568d4; /* Azul primário do Google */
   --secondary-color: #e8f0fe; /* Azul claro para elementos secundários */
   --background-color: #f8f9fa; /* Fundo cinza claro */
   --card-bg-color: #ffffff; /* Fundo branco para os cards */
@@ -40,7 +40,7 @@ header h1 {
 
 header p {
   font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.95);
   margin-top: 8px;
   margin-bottom: 0px; /* Remove o espaçamento de baixo para juntar ao filtro */
   font-weight: 300;
@@ -174,7 +174,7 @@ header p {
 .tag-nivel {
   display: inline-block;
   background-color: rgb(165, 224, 139);
-  color: rgb(255, 255, 255);
+  color: #1e3a12;
   font-size: 0.75rem;
   padding: 4px 12px; /* Múltiplos de 8px */
   border-radius: 16px; 
@@ -246,6 +246,11 @@ pre {
   border-radius: var(--border-radius);
   overflow-x: auto;
   font-family: "Courier New", Courier, monospace;
+}
+
+/* O contorno verde do rolagem-teclado.js não aparece sobre o cartão branco */
+pre[data-rola-teclado]:focus-visible {
+  outline-color: var(--primary-color);
 }
 
 /* Media Query para telas pequenas */

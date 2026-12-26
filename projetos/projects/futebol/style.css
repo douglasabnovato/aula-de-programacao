@@ -222,6 +222,10 @@ body {
   background: rgba(0, 0, 0, 0.3);
 }
 
+.main-footer a {
+  color: #8ab4f8;
+}
+
 /* --- ANIMAÇÕES --- */
 @keyframes flutuar {
   0%,

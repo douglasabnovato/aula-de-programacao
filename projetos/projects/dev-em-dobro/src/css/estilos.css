@@ -40,6 +40,15 @@ main .personagem .imagem {
   z-index: 1;
 }
 
+/* Véu escuro atrás do texto: a foto tem partes claras */
+.conteudo::before {
+  content: "";
+  position: absolute;
+  inset: 0 -120px 0 -120px;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 80%, transparent);
+}
+
 .conteudo .nome-personagem {
   color: #ffffff;
   font-size: 48px;

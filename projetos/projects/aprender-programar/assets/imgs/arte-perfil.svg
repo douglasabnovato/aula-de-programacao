@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 450"><!-- Desenho próprio deste projeto -->
+<rect width="750" height="450" fill="#0f766e"/><rect x="95" y="60" width="560" height="330" rx="20" fill="#fff"/><path d="M95 80a20 20 0 0 1 20-20h520a20 20 0 0 1 20 20v30H95z" fill="#202b3c"/><circle cx="125" cy="85" r="8" fill="#ff6b6b"/><circle cx="152" cy="85" r="8" fill="#ffd166"/><circle cx="179" cy="85" r="8" fill="#5fd39a"/>
+<circle cx="235" cy="205" r="42" fill="#0f766e"/><path d="M160 335c0-50 32-75 75-75s75 25 75 75z" fill="#0f766e"/><path d="M370 185h220M370 235h220M370 285h150" fill="none" stroke="#94a3b8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M370 335h60" fill="none" stroke="#0f766e" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

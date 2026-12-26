@@ -102,6 +102,11 @@ body {
 }
 
 /* 4. Grid de Colunas - Responsividade de Excelência */
+.kanban-board:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+
 .kanban-board {
   display: flex;
   padding: 2.5rem;
@@ -198,17 +203,58 @@ body {
   background: var(--primary-alpha);
 }
 
-.task-card .remove-btn {
-  color: #ff5252;
-  opacity: 0.3;
+.task-card p {
+  overflow-wrap: anywhere;
+}
+
+/* Botões do card: mover sem arrastar, e arquivar */
+.task-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 0.6rem;
+}
+.task-actions button {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  background: none;
+  color: var(--text-dim);
+  font-size: 1rem;
+  cursor: pointer;
   transition: var(--transition-fast);
 }
-.task-card:hover .remove-btn {
-  opacity: 1;
+.task-actions button:hover {
+  border-color: var(--primary);
+  color: var(--text-main);
+}
+.task-actions .remove-btn {
+  margin-left: auto;
+  color: #ff5252;
+}
+.task-actions button:focus-visible,
+.add-action:focus-visible,
+.task-input:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Só para o leitor de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* 6. Ações & Inputs (Design Eficiente) */
 .add-action {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
   padding: 0.8rem;
   color: var(--text-dim);
   cursor: pointer;

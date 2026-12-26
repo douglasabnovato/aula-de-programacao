@@ -80,7 +80,7 @@ function renderHero(heroKey) {
   const dotsHTML = data.images
     .map(
       (_, i) =>
-        `<div class="dot ${i === 0 ? "active" : ""}" onclick="setSlide(${i})"></div>`,
+        `<button type="button" class="dot ${i === 0 ? "active" : ""}" aria-label="Foto ${i + 1} de ${data.images.length}"${i === 0 ? ' aria-current="true"' : ""} onclick="setSlide(${i})"></button>`,
     )
     .join("");
 
@@ -109,6 +109,7 @@ function startCarousel() {
   const dots = document.querySelectorAll(".dot");
 
   if (imgs.length <= 1) return;
+  if (document.querySelector(".dot:focus-visible")) return; // não troca sob o foco do teclado
 
   slideInterval = setInterval(() => {
     changeSlide(imgs, dots, (slideIndex + 1) % imgs.length);
@@ -121,11 +122,13 @@ function startCarousel() {
 function changeSlide(imgs, dots, nextIndex) {
   imgs[slideIndex].classList.remove("active");
   dots[slideIndex].classList.remove("active");
+  dots[slideIndex].removeAttribute("aria-current");
 
   slideIndex = nextIndex;
 
   imgs[slideIndex].classList.add("active");
   dots[slideIndex].classList.add("active");
+  dots[slideIndex].setAttribute("aria-current", "true");
 }
 
 /**
@@ -154,6 +157,7 @@ function init() {
       const label = document.createElement("span");
       label.className = "hero-label";
       label.textContent = heroName;
+      label.ariaHidden = "true"; // o nome já vem do texto da imagem
       item.appendChild(label);
     }
 
@@ -164,8 +168,12 @@ function init() {
       }
 
       // Atualiza classe 'active' no menu
-      menuItems.forEach((i) => i.classList.remove("active"));
+      menuItems.forEach((i) => {
+        i.classList.remove("active");
+        i.removeAttribute("aria-current");
+      });
       item.classList.add("active");
+      item.setAttribute("aria-current", "true");
 
       // Renderiza o novo herói
       renderHero(heroName);
@@ -177,9 +185,20 @@ function init() {
     });
   });
 
+  // A troca automática espera enquanto o foco do teclado está nos indicadores
+  const content = document.getElementById("content");
+  content.addEventListener("focusin", startCarousel);
+  content.addEventListener("focusout", () => setTimeout(startCarousel));
+
   // Inicia na Home
   renderHero("Home");
 }
 
 // Executa ao carregar a página
 document.addEventListener("DOMContentLoaded", init);
+
+// No celular, o menu rola para o lado: o item com o foco do teclado aparece inteiro
+document.getElementById("menuList").addEventListener("focusin", (evento) => {
+  if (!evento.target.matches(":focus-visible")) return; // com o mouse ou o toque, o menu fica parado
+  evento.target.scrollIntoView({ inline: "center", block: "nearest" });
+});

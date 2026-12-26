@@ -12,6 +12,7 @@ body {
 .header {
     position: absolute;
     width: 100vw;
+    min-width: 1100px;
     height: 450px;
     left: 0px;
     top: 0px;
@@ -116,7 +117,7 @@ body {
     font-weight: 400;
     font-size: 18px;
     line-height: 25px;
-    color: #828799;
+    color: #6f7488;
 }
 
 .pricefree-conteiner .intro {
@@ -130,7 +131,7 @@ body {
     font-weight: 400;
     font-size: 14px;
     line-height: 19px;
-    color: #828799;
+    color: #6f7488;
 }
 
 .pricefree-conteiner ul {
@@ -226,6 +227,7 @@ body {
 .pricebasic-conteiner header .pricebasictitle div span {
     padding: 8px 24px;
     height: 32px;
+    color: #ffffff;
     background: #1D539E;
     border-radius: 40px;
     left: 222px;
@@ -270,7 +272,7 @@ body {
     font-weight: 400;
     font-size: 18px;
     line-height: 25px;
-    color: #828799;
+    color: #6f7488;
 }
 
 .pricebasic .intro {
@@ -284,7 +286,7 @@ body {
     font-weight: 400;
     font-size: 14px;
     line-height: 19px;
-    color: #828799;
+    color: #6f7488;
 }
 
 .pricebasic ul {
@@ -409,7 +411,7 @@ body {
     font-weight: 400;
     font-size: 18px;
     line-height: 25px;
-    color: #828799;
+    color: #6f7488;
 }
 
 .priceprofissional .intro {
@@ -423,7 +425,7 @@ body {
     font-weight: 400;
     font-size: 14px;
     line-height: 19px;
-    color: #828799;
+    color: #6f7488;
 }
 
 

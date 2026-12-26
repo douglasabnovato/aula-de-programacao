@@ -1,6 +1,6 @@
 # ADR-0001: Aceitar os alertas de desenvolvimento do Dependabot
 
-- **Status:** Aceita
+- **Status:** Substituída em 25/12/2026: a atividade passou a pedir `vite ^6.4.6`, que corrige os 9 alertas, inclusive o nº 9 (crítico, de 16/12/2026). Os alertas fecham no GitHub quando a mudança chegar à `main`.
 - **Data:** 16/11/2026
 - **Origem:** ordem do responsável repassada pelo DG líder em 16/11/2026:
 

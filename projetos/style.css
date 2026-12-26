@@ -170,7 +170,7 @@ body {
 .filtro__n {
   font-size: 0.75rem;
   font-weight: 800;
-  opacity: 0.65;
+  opacity: 0.85;
 }
 
 /* --- Grade e cards --- */
@@ -262,19 +262,25 @@ body {
   overflow: hidden;
 }
 
-/* Projeto em destaque: a imagem entra como fundo, sem quebrar a leitura. */
+/* Projeto em destaque: a foto fica numa faixa no alto do cartão, sem texto por cima. */
 .project-card.featured {
   min-height: 186px;
-  background-size: cover;
-  background-position: center;
+  padding-top: calc(100% * 56 / 300 + 16px); /* a altura da faixa e um respiro */
+  background-size: 0 0; /* a foto vem no style do cartão; quem a mostra é a faixa */
+  background-repeat: no-repeat;
   border-color: var(--border-forte);
 }
 
 .project-card.featured::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(13, 17, 23, 0.72) 0%, rgba(13, 17, 23, 0.94) 72%);
+  inset: 0 0 auto;
+  aspect-ratio: 300 / 56; /* cresce com o cartão: o corte é o mesmo em toda largura */
+  background-image: inherit;
+  background-repeat: no-repeat;
+  /* Padrão: a parte de cima da tela do projeto. faixaPosicao e faixaTamanho, no projects.json, ajustam por projeto. */
+  background-size: var(--faixa-tamanho, cover);
+  background-position: var(--faixa-posicao, center 14%);
 }
 
 .project-card.featured > * {

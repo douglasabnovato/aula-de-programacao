@@ -56,6 +56,21 @@ nav.open {
   width: 100%;
 }
 
+/* O item é um botão, para o teclado abrir; estas linhas tiram a aparência padrão */
+.menu-item {
+  width: calc(100% - 20px); /* a margem lateral é de 10px */
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+.menu-item:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+
 .menu-item {
   display: flex;
   align-items: center;
@@ -189,7 +204,7 @@ h1 {
 p {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: var(--text-dim);
+  color: var(--text-main); /* claro: atrás há a foto do personagem */
   margin-bottom: 30px;
 }
 
@@ -200,17 +215,26 @@ p {
   z-index: 10;
 }
 
+/* O botão tem 24px de altura para o toque; o traço desenhado continua com 4px */
 .dot {
   width: 40px;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.2);
+  height: 24px;
+  margin: -10px 0;
+  padding: 10px 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.2) content-box;
   cursor: pointer;
   transition: all 0.4s var(--easing);
 }
 
 .dot.active {
-  background: var(--primary-gold);
+  background-color: var(--primary-gold);
   width: 80px;
+}
+
+.dot:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 
 /* --- RESPONSIVIDADE (MOBILE UX) --- */
@@ -241,6 +265,7 @@ p {
     margin: 0 5px;
     padding: 8px;
     min-width: 60px;
+    min-height: 44px;
     justify-content: center;
     border-left: none;
   }
