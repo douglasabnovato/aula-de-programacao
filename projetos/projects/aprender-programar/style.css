@@ -55,6 +55,8 @@ header p {
 /* Estilos para o container dos botões de filtro */
 .filters {
   display: flex;
+  /* No celular os 7 filtros não cabem em uma linha: quebram, em vez de sair da tela */
+  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
   padding: 24px 12px 24px 12px; /* Adiciona um padding consistente */
@@ -68,10 +70,16 @@ header p {
   border: 1px solid var(--secondary-color);
   border-radius: 20px;
   padding: 8px 16px;
+  min-height: 44px;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.3s ease;
-  outline: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Contorno branco, afastado do botão: aparece sobre o azul do topo */
+.filter-btn:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
 }
 
 /* Estilo para o botão de filtro ativo e hover */
@@ -100,11 +108,10 @@ header p {
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   margin-bottom: 32px; /* Múltiplo de 8px */
-  outline: none; /* Remove o contorno padrão do foco */
 }
 
 .card:hover,
-.card:focus {
+.card:focus-within {
   /* Sombra mais pronunciada ao passar o mouse ou receber foco */
   transform: translateY(-4px);
   box-shadow: 0 8px 16px var(--shadow-color-2);
@@ -137,10 +144,33 @@ header p {
 }
 
 .card-title {
+  /* O nível quebra para baixo do título sem recuo */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
   margin-top: 0;
   color: var(--text-color);
   font-size: 1.5rem;
   font-weight: 500;  
+}
+
+/* O título é o botão que abre o cartão */
+.card-botao {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card-botao:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 .card-description {
@@ -179,19 +209,31 @@ header p {
   padding: 4px 12px; /* Múltiplos de 8px */
   border-radius: 16px; 
   font-weight: 500;
-  margin-left: 16px;
 }
 
+/* Fechado, o texto sai também do teclado e do leitor de tela. Aberto, não tem altura máxima: com 2500px, os textos longos eram cortados no celular */
 .card-content {
-  max-height: 0;
+  height: 0;
   overflow: hidden;
-  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-    margin-top 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  visibility: hidden;
 }
 
 .card.open .card-content {
-  max-height: 2500px;
+  height: auto;
+  visibility: visible;
   margin-top: 32px; /* Múltiplo de 8px */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card.open .card-content {
+    animation: aparecer 0.3s ease-out;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
 }
 
 .card-content h3 {

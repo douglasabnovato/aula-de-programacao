@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
+    <!-- A página fica duas pastas abaixo: imagens, ícones, cursos.js e aulas vêm da raiz do site -->
+    <base href="../../">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aula de Programação | da ByteClass para o Aluno</title>
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -77,6 +79,8 @@
             color: var(--primary-color);
             font-size: 1.2rem;
             padding: 6px 12px;
+            min-width: 44px;
+            min-height: 44px;
             border-radius: 6px;
             cursor: pointer;
         }
@@ -590,10 +594,15 @@
                 width: 280px;
                 height: 100%;
                 transform: translateX(-100%);
+                /* Fechado, o menu sai também do Tab e do leitor de tela */
+                visibility: hidden;
+                transition: transform var(--transition-speed) ease, visibility 0s linear var(--transition-speed);
             }
 
             aside.ativo {
                 transform: translateX(0);
+                visibility: visible;
+                transition: transform var(--transition-speed) ease, visibility 0s;
             }
 
             .sidebar-overlay.ativo {
@@ -611,7 +620,8 @@
 <body>
 
     <div class="mobile-header">
-        <button class="menu-toggle-btn" onclick="toggleSidebar()">☰</button>
+        <button type="button" class="menu-toggle-btn" id="menuBotao" aria-label="Menu das aulas" aria-expanded="false"
+            aria-controls="appSidebar" onclick="toggleSidebar()">☰</button>
         <span class="mobile-brand">
             <img src="assets/byteclass-dev-2.jpg" alt="ByteClass Logo">
         </span>
@@ -645,7 +655,7 @@
                 <p>Este projeto de aulas de programação foi desenvolvido para te apresentar um conteúdo altamente
                     organizado e ordenado, construído para te levar ao próximo nível na sua jornada de tecnologia e
                     desenvolvimento de software.</p>
-                <p>Utilize o menu lateral esquerdo para navegar entre os módulos ou acesse as Aulas Experimentais para
+                <p>Use o menu das aulas para navegar entre os módulos ou acesse as Aulas Experimentais para
                     iniciar sua jornada.</p>
 
                 <div class="welcome-highlights">
@@ -953,6 +963,13 @@
             const overlay = document.getElementById('sidebarOverlay');
             sidebar.classList.toggle('ativo');
             overlay.classList.toggle('ativo');
+            avisarMenu();
+        }
+
+        /* O botão ☰ diz ao leitor de tela se o menu está aberto */
+        function avisarMenu() {
+            const aberto = document.getElementById('appSidebar').classList.contains('ativo');
+            document.getElementById('menuBotao').setAttribute('aria-expanded', String(aberto));
         }
 
         function fecharSidebarMobile() {
@@ -961,6 +978,7 @@
                 const overlay = document.getElementById('sidebarOverlay');
                 sidebar.classList.remove('ativo');
                 overlay.classList.remove('ativo');
+                avisarMenu();
             }
         }
     </script>
