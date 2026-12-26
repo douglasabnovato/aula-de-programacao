@@ -11,12 +11,12 @@ O painel de ensino da ByteClass: 7 módulos e 70 aulas, com teoria, desafio e pr
 
 ## Telas
 
-| | Celular (360 px) | Computador (1440 px) |
+| | Celular (375 px) | Computador (1366 px) |
 |---|---|---|
-| **Painel** | <img src="docs/telas/painel-celular.jpg" width="180" alt="Painel no celular: o menu e o cartão de boas-vindas da ByteClass"> | <img src="docs/telas/painel-computador.jpg" width="480" alt="Painel no computador: a barra lateral com a busca e os módulos, e o cartão de boas-vindas"> |
-| **Aula** | <img src="docs/telas/aula-celular.jpg" width="180" alt="Aula 5 no celular: o título e o desafio da central de entregas"> | <img src="docs/telas/aula-computador.jpg" width="480" alt="Aula 5 no computador: a lista de aulas do Módulo 1 ao lado do desafio, da explicação e dos links de leitura"> |
+| **Painel** | <img src="docs/telas/painel-celular-2026-12-26.jpg" width="180" alt="Painel no celular: o menu e o cartão de boas-vindas da ByteClass"> | <img src="docs/telas/painel-computador-2026-12-26.jpg" width="480" alt="Painel no computador: a barra lateral com a busca e os módulos, e o cartão de boas-vindas"> |
+| **Aula** | <img src="docs/telas/aula-celular-2026-12-26.jpg" width="180" alt="Aula 5 no celular: o título e o desafio da central de entregas"> | <img src="docs/telas/aula-computador-2026-12-26.jpg" width="480" alt="Aula 5 no computador: a lista de aulas do Módulo 1 ao lado do desafio, da explicação e dos links de leitura"> |
 
-As telas são de 24/11/2026, do build da `developer/sprint-2026-11-26`.
+As telas são do site no ar em 26/12/2026.
 
 ## O que tem dentro
 
