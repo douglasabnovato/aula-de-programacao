@@ -73,6 +73,8 @@
         }
 
         .voltar:hover { text-decoration: underline; }
+        /* Texto só para leitor de tela */
+        .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     </style>
 </head>
 
@@ -86,9 +88,9 @@
         Dizer "não dá" encerra a conversa. Mostrar o triângulo devolve a escolha para quem tem
         autoridade de fazê-la.</p></div>
 
-        <pre><span role="img" aria-label="Errado:">✘</span> "Não dá para entregar na sexta."
+        <pre><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Não dá para entregar na sexta."
 
-<span role="img" aria-label="Certo:">✔</span> "Na sexta eu consigo entregar de três formas:
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Na sexta eu consigo entregar de três formas:
 
    a) O fluxo de cadastro completo, com teste — sem o relatório.
    b) Tudo funcionando, sem teste automatizado — com risco de
@@ -98,9 +100,9 @@
    Qual resolve melhor o seu problema de segunda?"</pre>
 
         <h2>2. Dívida técnica: traduza tempo em risco</h2>
-        <pre><span role="img" aria-label="Errado:">✘</span> "Precisamos refatorar o módulo de pagamento, está uma bagunça."
+        <pre><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Precisamos refatorar o módulo de pagamento, está uma bagunça."
 
-<span role="img" aria-label="Certo:">✔</span> "Toda alteração no módulo de pagamento leva 3 dias, sendo que 2
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Toda alteração no módulo de pagamento leva 3 dias, sendo que 2
    são para entender o código. Nas últimas 4 alterações, 2 geraram
    incidente em produção.
 
@@ -122,11 +124,11 @@
   Meu limite de recusa: ___  (abaixo disso eu digo não)</pre>
 
         <h2>Respondendo "qual sua pretensão?"</h2>
-        <pre><span role="img" aria-label="Certo:">✔</span> "Antes de falar número, queria entender melhor o escopo da vaga
+        <pre><span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Antes de falar número, queria entender melhor o escopo da vaga
    e o nível de senioridade que vocês têm em mente. Vocês já têm
    uma faixa definida para a posição?"
 
-<span role="img" aria-label="Certo:">✔</span> Se insistirem: "Pelo que pesquisei para essa senioridade, a faixa
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> Se insistirem: "Pelo que pesquisei para essa senioridade, a faixa
    fica entre X e Y. Estou confortável nessa faixa, e o número
    exato depende do pacote completo."</pre>
         <p>Quem fala o primeiro número ancora a conversa — e costuma ancorar contra si mesmo.

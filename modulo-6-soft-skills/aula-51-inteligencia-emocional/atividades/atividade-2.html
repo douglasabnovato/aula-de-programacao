@@ -73,6 +73,8 @@
         }
 
         .voltar:hover { text-decoration: underline; }
+        /* Texto só para leitor de tela */
+        .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     </style>
 </head>
 
@@ -97,25 +99,25 @@
         <h2>Três respostas prontas</h2>
 
         <h2 style="font-size:.78rem">Concordando — curta, sem se penitenciar</h2>
-        <pre><span role="img" aria-label="Certo:">✔</span> "Boa, não tinha pensado no caso da lista vazia. Corrigido em abc123."
+        <pre><span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Boa, não tinha pensado no caso da lista vazia. Corrigido em abc123."
 
-<span role="img" aria-label="Errado:">✘</span> "Nossa, desculpa, que erro bobo, eu deveria ter visto isso,
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Nossa, desculpa, que erro bobo, eu deveria ter visto isso,
    vou revisar tudo de novo, foi mal mesmo."</pre>
         <p>A segunda gasta o tempo de quem lê e transforma um ajuste técnico em evento emocional.</p>
 
         <h2 style="font-size:.78rem">Discordando — com motivo técnico</h2>
-        <pre><span role="img" aria-label="Certo:">✔</span> "Considerei mover para o serviço, mas essa validação depende do
+        <pre><span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Considerei mover para o serviço, mas essa validação depende do
    formato do corpo HTTP, que o serviço não deveria conhecer.
    Faz sentido ou você vê de outro jeito?"
 
-<span role="img" aria-label="Errado:">✘</span> "Prefiro assim."</pre>
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Prefiro assim."</pre>
         <p>Discordar é legítimo. Discordar sem argumento transfere a decisão para quem insiste mais.</p>
 
         <h2 style="font-size:.78rem">Pedindo esclarecimento — sem defensiva</h2>
-        <pre><span role="img" aria-label="Certo:">✔</span> "Não entendi bem o ponto — você está falando da performance
+        <pre><span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Não entendi bem o ponto — você está falando da performance
    ou da legibilidade? Se for performance, posso medir antes."
 
-<span role="img" aria-label="Errado:">✘</span> "Mas por quê? Tá funcionando."</pre>
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Mas por quê? Tá funcionando."</pre>
 
         <h2>Quando o tom foi realmente ruim</h2>
         <p>Acontece. A sequência que funciona:</p>

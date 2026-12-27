@@ -73,6 +73,8 @@
         }
 
         .voltar:hover { text-decoration: underline; }
+        /* Texto só para leitor de tela */
+        .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     </style>
 </head>
 
@@ -101,18 +103,18 @@
 
         <h2>Como escrever a tarefa</h2>
         <ul>
-            <li><span role="img" aria-label="Certo:">✔</span> "Descubra quanto custa o plano anual e adicione ao carrinho."</li>
-            <li><span role="img" aria-label="Errado:">✘</span> "Clique em Planos e escolha o anual." — você entregou a resposta.</li>
-            <li><span role="img" aria-label="Errado:">✘</span> "O que você acha desta tela?" — não é tarefa, é pesquisa de opinião.</li>
+            <li><span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Descubra quanto custa o plano anual e adicione ao carrinho."</li>
+            <li><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Clique em Planos e escolha o anual." — você entregou a resposta.</li>
+            <li><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "O que você acha desta tela?" — não é tarefa, é pesquisa de opinião.</li>
         </ul>
 
         <h2>Perguntas que não geram informação</h2>
         <table style="width:100%;border-collapse:collapse">
-            <tr><td style="padding:6px 0"><span role="img" aria-label="Errado:">✘</span> "Ficou fácil?"</td><td>A pessoa vai dizer que sim, por educação.</td></tr>
-            <tr><td style="padding:6px 0"><span role="img" aria-label="Errado:">✘</span> "Você gostou do design?"</td><td>Gosto não prevê comportamento.</td></tr>
-            <tr><td style="padding:6px 0"><span role="img" aria-label="Errado:">✘</span> "Você usaria isso?"</td><td>Intenção declarada e uso real não se correlacionam.</td></tr>
-            <tr><td style="padding:6px 0"><span role="img" aria-label="Certo:">✔</span> "O que você está procurando agora?"</td><td>Revela o modelo mental.</td></tr>
-            <tr><td style="padding:6px 0"><span role="img" aria-label="Certo:">✔</span> "O que você esperava que acontecesse?"</td><td>Revela a expectativa quebrada.</td></tr>
+            <tr><td style="padding:6px 0"><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Ficou fácil?"</td><td>A pessoa vai dizer que sim, por educação.</td></tr>
+            <tr><td style="padding:6px 0"><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Você gostou do design?"</td><td>Gosto não prevê comportamento.</td></tr>
+            <tr><td style="padding:6px 0"><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Você usaria isso?"</td><td>Intenção declarada e uso real não se correlacionam.</td></tr>
+            <tr><td style="padding:6px 0"><span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "O que você está procurando agora?"</td><td>Revela o modelo mental.</td></tr>
+            <tr><td style="padding:6px 0"><span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "O que você esperava que acontecesse?"</td><td>Revela a expectativa quebrada.</td></tr>
         </table>
 
         <h2>Ficha de registro por pessoa</h2>

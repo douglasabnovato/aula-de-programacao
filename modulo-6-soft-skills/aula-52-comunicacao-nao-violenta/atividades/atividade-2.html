@@ -73,6 +73,8 @@
         }
 
         .voltar:hover { text-decoration: underline; }
+        /* Texto só para leitor de tela */
+        .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     </style>
 </head>
 
@@ -86,15 +88,15 @@
         generalização; sem comportamento vira julgamento; sem impacto vira opinião sem peso.</p></div>
 
         <h2>Feedback positivo — específico, não genérico</h2>
-        <pre><span role="img" aria-label="Errado:">✘</span> "Você foi muito bem nessa sprint, parabéns!"
+        <pre><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Você foi muito bem nessa sprint, parabéns!"
 
-<span role="img" aria-label="Certo:">✔</span> "Na review de quinta (situação), você explicou a decisão do cache
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Na review de quinta (situação), você explicou a decisão do cache
    mostrando o número antes e depois (comportamento). Isso encerrou
    uma discussão que já ia para a terceira reunião (impacto)."</pre>
         <p>O primeiro agrada por dez segundos. O segundo ensina o que repetir.</p>
 
         <h2>Feedback de ajuste — mesma estrutura, mesmo tom</h2>
-        <pre><span role="img" aria-label="Certo:">✔</span> "Nos dois últimos PRs (situação), os commits vieram com mensagem
+        <pre><span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Nos dois últimos PRs (situação), os commits vieram com mensagem
    'ajustes' (comportamento). Quando preciso achar onde algo mudou,
    levo uns 20 minutos rolando o diff (impacto).
 
@@ -102,21 +104,21 @@
                                                       (pedido)</pre>
 
         <h2>Por que não usar o sanduíche</h2>
-        <pre><span role="img" aria-label="Errado:">✘</span> "Seu código está ótimo! Só que a estrutura precisa mudar inteira.
+        <pre><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Seu código está ótimo! Só que a estrutura precisa mudar inteira.
    Mas o commit ficou bem organizado!"</pre>
         <p>Três problemas: a pessoa não sabe se foi elogiada ou criticada, aprende a desconfiar de
         todo elogio seu, e a mensagem do meio — a que importava — some. Feedback de ajuste
         se entrega direto, com respeito e sem embrulho.</p>
 
         <h2>Pedindo feedback de um jeito que funcione</h2>
-        <pre><span role="img" aria-label="Errado:">✘</span> "Como estou indo?"                → resposta: "tá indo bem"
-<span role="img" aria-label="Errado:">✘</span> "Tem algum feedback para mim?"    → resposta: "não, tá tranquilo"
+        <pre><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Como estou indo?"                → resposta: "tá indo bem"
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Tem algum feedback para mim?"    → resposta: "não, tá tranquilo"
 
-<span role="img" aria-label="Certo:">✔</span> "Na apresentação de ontem, o que você cortaria se eu tivesse
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Na apresentação de ontem, o que você cortaria se eu tivesse
    metade do tempo?"
-<span role="img" aria-label="Certo:">✔</span> "No meu último PR, teve algum ponto em que você hesitou em
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "No meu último PR, teve algum ponto em que você hesitou em
    comentar?"
-<span role="img" aria-label="Certo:">✔</span> "Se você fosse melhorar uma coisa na minha forma de documentar,
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Se você fosse melhorar uma coisa na minha forma de documentar,
    qual seria?"</pre>
         <p>A pergunta específica dá licença para a resposta específica. A genérica convida à gentileza vazia.</p>
 
