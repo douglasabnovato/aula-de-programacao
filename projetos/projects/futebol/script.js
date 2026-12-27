@@ -96,7 +96,7 @@ function convocar(ano) {
             <div class="info-atleta">
                 <h3>${atleta.nome}</h3>
                 <p>${atleta.posicao}</p>
-                <p style="font-size: 0.75rem; color: #777;">${atleta.clube}</p>
+                <p style="font-size: 0.75rem; color: #666;">${atleta.clube}</p>
             </div>
         `;
     grid.appendChild(figurinha);

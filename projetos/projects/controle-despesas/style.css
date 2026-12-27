@@ -55,7 +55,7 @@ form button {
   border: none;
 }
 form button:hover {
-  background-color: #219150;
+  background-color: #1a7541;
 }
 
 .lista {
@@ -73,16 +73,16 @@ form button:hover {
 }
 
 .lista li span.entrada {
-  color: #2ecc71;
+  color: #1e7e45;
   font-weight: bold;
 }
 .lista li span.saida {
-  color: #e74c3c;
+  color: #c0392b;
   font-weight: bold;
 }
 
 .remove-btn {
-  background: #e74c3c;
+  background: #c0392b;
   color: white;
   border: none;
   padding: 2px 8px;

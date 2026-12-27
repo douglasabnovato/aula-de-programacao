@@ -126,11 +126,11 @@ let openedBy = null; // quem abriu a janela recebe o foco de volta
 
 function onTableItemClicked(company) {
   title = document.querySelector(".modal-title");
-  title.style.color = company.Cor;
+  // A cor da empresa fica na linha: como letra, as claras somem no fundo branco
+  title.style.borderBottom = `4px solid ${company.Cor}`;
   title.innerHTML = company.Nome;
 
   let group = document.querySelector(".modal-group");
-  group.style.color = company.Cor;
   group.innerHTML = company.Grupo;
 
   document.querySelector(".modal-description").innerHTML = company.Descricao;
