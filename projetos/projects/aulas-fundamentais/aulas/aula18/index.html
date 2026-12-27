@@ -196,6 +196,7 @@
         loader.style.display = "block";
         status.innerText = "BUSCANDO...";
         status.style.background = "var(--primary)";
+        status.style.color = "var(--bg)";
 
         buscarProdutoNoBD("Maça")
           .then((res) => {
@@ -208,6 +209,7 @@
             loader.style.display = "none";
             status.innerText = "CONCLUÍDO";
             status.style.background = "var(--success)";
+            status.style.color = "var(--bg)";
           });
       }
 
@@ -226,6 +228,7 @@
           loader.style.display = "none";
           status.innerText = "FINALIZADO";
           status.style.background = "var(--error)";
+          status.style.color = "var(--bg)";
         }
       }
     </script>
