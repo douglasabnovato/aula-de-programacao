@@ -113,7 +113,7 @@
         <h2>Checklist de configuração</h2>
         <ul>
             <li>[ ] Porta lida de <code>process.env.PORT</code>.</li>
-            <li>[ ] Banco lido só de <code>DATABASE_URL</code>, com SSL em produção.</li>
+            <li>[ ] Banco lido só de <code>DATABASE_URL</code>, com SSL e certificado conferido em produção.</li>
             <li>[ ] <code>JWT_SECRET</code> com pelo menos 32 caracteres aleatórios, diferente do de desenvolvimento.</li>
             <li>[ ] CORS com origem de <code>ORIGEM_FRONT</code>, sem <code>*</code>.</li>
             <li>[ ] <code>.env.example</code> da API e do frontend listando todas as variáveis.</li>
@@ -150,7 +150,7 @@ const config = {
   producao,
   porta: Number(process.env.PORT || 3000),
   bancoUrl: obrigatoria('DATABASE_URL'),
-  bancoSsl: producao ? { rejectUnauthorized: false } : false,
+  bancoSsl: producao ? { rejectUnauthorized: true } : false,
   jwtSecret: obrigatoria('JWT_SECRET'),
   origemFront: producao ? obrigatoria('ORIGEM_FRONT') : process.env.ORIGEM_FRONT || 'http://localhost:5173'
 };
@@ -160,7 +160,7 @@ module.exports = config;
         <h2>O que observar</h2>
         <ul>
             <li>A API encerra na subida se faltar variável: o erro aparece no log do deploy, não na primeira requisição do usuário.</li>
-            <li><code>rejectUnauthorized: false</code> aceita o certificado do provedor sem validar a cadeia; se o provedor fornecer o certificado raiz, prefira configurá-lo.</li>
+            <li><code>rejectUnauthorized: true</code> confere o certificado do banco. Com <code>false</code>, a API entregaria a senha a qualquer servidor que se passasse por ele. Se o provedor usar uma autoridade própria, como o Supabase, baixe o certificado raiz no painel dele e passe em <code>ca</code>; não desligue a conferência.</li>
             <li>Em desenvolvimento a origem tem valor padrão; em produção ela é obrigatória.</li>
         </ul>
     </div>

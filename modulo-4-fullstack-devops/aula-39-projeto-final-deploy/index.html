@@ -85,7 +85,7 @@
                         <ol class="passos-lista">
                             <li><strong>Configuração do Ambiente:</strong> crie a branch <code>preparo-producao</code> e abra o checklist da atividade 1 ao lado do código.</li>
                             <li><strong>Porta do Ambiente:</strong> troque a porta fixa por <code>process.env.PORT</code> com valor padrão só para desenvolvimento.</li>
-                            <li><strong>Banco por URL:</strong> leia a conexão só de <code>DATABASE_URL</code> e ative SSL quando <code>NODE_ENV</code> for <code>production</code>.</li>
+                            <li><strong>Banco por URL:</strong> leia a conexão só de <code>DATABASE_URL</code> e ative SSL, com o certificado conferido, quando <code>NODE_ENV</code> for <code>production</code>.</li>
                             <li><strong>Origem Restrita:</strong> configure o CORS com a origem de <code>process.env.ORIGEM_FRONT</code>, sem <code>*</code>.</li>
                             <li><strong>Cabeçalhos de Segurança:</strong> rode <code>npm install helmet</code> e registre <code>app.use(helmet())</code> antes das rotas.</li>
                             <li><strong>Erro Provocado:</strong> com <code>NODE_ENV=production</code>, force um erro numa rota e observe se a resposta ainda traz a pilha e o caminho dos arquivos.</li>
