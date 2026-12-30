@@ -1,8 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { servirDoGit } from './do-git.mjs';
 
 // O axe da página parada não vê o que só aparece depois de um clique ou com o ponteiro em cima.
 // Cada linha leva o projeto a um desses estados; "alvo" é o que tem de estar na tela na hora de medir.
+// A CI não baixa projetos/: as páginas vêm do próprio Git.
 const CASOS = [
   ['alurinha', 'menu com ponteiro', (p) => p.locator('.cabecalhoPrincipal-nav-link').nth(1).hover()],
   ['controle-despesas', 'botão com ponteiro', (p) => p.locator('form button').first().hover()],
@@ -16,7 +18,8 @@ const CASOS = [
 ];
 
 for (const [slug, estado, agir, alvo] of CASOS) {
-  test(`${slug}: contraste com ${estado}`, async ({ page }) => {
+  test(`${slug}: contraste com ${estado}`, async ({ context, page }) => {
+    await servirDoGit(context);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`/projetos/projects/${slug}/index.html`);

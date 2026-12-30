@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { servirDoGit } from './do-git.mjs';
 
 // O leitor de tela pode pular "✘" e "✗": sem nome, o exemplo errado soa como conselho.
 test('todo "✘" e "✗" das páginas tem nome falado', () => {
@@ -29,8 +30,9 @@ test('na aula 52, o exemplo errado e o certo são lidos com o nome', async ({ pa
   expect(violations.map((v) => v.id)).toEqual([]);
 });
 
-test('na tabela do e-commerce de calçados, cada marca é lida como "Sim" ou "Não"', async ({ page }) => {
-  await page.goto('/projetos/projects/calcados-ecommerce/');
+test('na tabela do e-commerce de calçados, cada marca é lida como "Sim" ou "Não"', async ({ context, page }) => {
+  await servirDoGit(context); // a CI não baixa projetos/
+  await page.goto('/projetos/projects/calcados-ecommerce/index.html');
   const linha = page.locator('tr', { hasText: 'Malha termoregulada' });
   await expect(linha.locator('.so-leitor')).toHaveText(['Sim', 'Não', 'Não']);
   await expect(linha.getByRole('cell', { name: 'Não', exact: true })).toHaveCount(2);
