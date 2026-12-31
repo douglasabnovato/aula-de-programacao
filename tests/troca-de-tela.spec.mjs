@@ -1,5 +1,6 @@
 /* Troca de tela do painel: aula que responde atrasada (#67), endereço #projetos (#68) e Aula Experimental pelo teclado (#69) */
 import { expect, test } from '@playwright/test';
+import { servirDoGit } from './do-git.mjs';
 
 const quadro = (page) => page.frameLocator('#aulaFrame').locator('h1');
 
@@ -72,7 +73,8 @@ async function noCatalogo(page) {
   await expect.poll(() => page.locator('#aulaFrame').evaluate((q) => q.contentWindow.location.pathname)).toBe('/projetos/index.html');
 }
 
-test('o endereço #projetos abre o catálogo, e recarregar continua nele (#68)', async ({ page }) => {
+test('o endereço #projetos abre o catálogo, e recarregar continua nele (#68)', async ({ page, context }) => {
+  await servirDoGit(context); // a CI não baixa projetos/
   await page.goto('/#projetos');
   await noCatalogo(page);
   await page.reload();
@@ -81,7 +83,8 @@ test('o endereço #projetos abre o catálogo, e recarregar continua nele (#68)',
   await expect(page.locator('#welcomeView')).toBeVisible();
 });
 
-test('Voltar e Avançar passam por #projetos e pela aula, uma tela por vez (#68)', async ({ page }) => {
+test('Voltar e Avançar passam por #projetos e pela aula, uma tela por vez (#68)', async ({ page, context }) => {
+  await servirDoGit(context); // a CI não baixa projetos/
   await page.route('**/modulo-*/**', (r) => r.fulfill({ contentType: 'text/html', body: `<h1>Aula ${/aula-(\d+)-/.exec(r.request().url())[1]}</h1>` }));
   await page.goto('/');
   await page.locator('#menu-projetos').locator('a, button').first().click();

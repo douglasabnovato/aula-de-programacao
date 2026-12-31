@@ -1024,7 +1024,7 @@
         <!-- Tela de erro: a aula não respondeu (pasta sem página ou sem rede) -->
         <div id="erroAulaView" class="center-screen" style="display: none;">
             <div class="content-card aviso" role="alert">
-                <span class="badge aviso">Aula indisponível</span>
+                <span class="badge aviso" id="erroAulaSelo">Aula indisponível</span>
                 <h1 id="erroAulaTitulo">Não foi possível abrir a aula</h1>
                 <p id="erroAulaMotivo">Confira a conexão e tente de novo.</p>
                 <div class="erro-aula__acoes">
@@ -1406,13 +1406,19 @@
         // Abre o catálogo de projetos no frame do painel. O rastro fica fora do
         // iframe de propósito: é ele que garante a volta, sem depender do
         // histórico do navegador, que a navegação interna do frame polui.
-        function abrirProjetos() {
+        async function abrirProjetos() {
             esconderTodasAsTelas();
-            mostrarNoQuadro("projetos/index.html");
             document.getElementById("menu-projetos")?.classList.add("ativo");
             document.querySelectorAll(".aulas-sublist a").forEach((i) => i.classList.remove("ativo"));
             marcarNoHistorico("projetos");
             mostrarNoRastro("");
+            const minhaTroca = trocaDeTela;
+            aulaCarregando = true;
+            const motivo = await conferirPagina("projetos/index.html", "A página dos Projetos");
+            if (minhaTroca !== trocaDeTela) return;
+            aulaCarregando = false;
+            if (motivo) exibirErroDosProjetos("Não foi possível abrir os Projetos", motivo, "Os Projetos não abriram", abrirProjetos);
+            else mostrarNoQuadro("projetos/index.html");
         }
 
         // Sem título, o rastro e a aba mostram só "Projetos".
@@ -1440,10 +1446,19 @@
 
         // O catálogo roda dentro do frame e pede ao painel para abrir o projeto.
         // Quem troca de página é o painel, então a pilha de iframes não cresce.
-        function abrirProjetoDoCatalogo(url, titulo) {
+        async function abrirProjetoDoCatalogo(url, titulo) {
+            const caminho = `projetos/${url.replace(/^\.\//, "")}`;
+            const minhaTroca = (trocaDeTela += 1);
+            const motivo = await conferirPagina(caminho, "A página do projeto");
+            if (minhaTroca !== trocaDeTela) return;
+            if (motivo) {
+                exibirErroDosProjetos("Não foi possível abrir o projeto", motivo, `${titulo || "O projeto"} não abriu`, () => abrirProjetoDoCatalogo(url, titulo));
+                return;
+            }
+            esconderTodasAsTelas();
             const frame = document.getElementById("aulaFrame");
             frame.style.display = "block";
-            frame.src = `projetos/${url.replace(/^\.\//, "")}`;
+            frame.src = caminho;
             projetosAbertos.set(new URL(frame.src).pathname, titulo);
             mostrarNoRastro(titulo);
             document.getElementById("menu-projetos")?.classList.add("ativo");
@@ -1552,7 +1567,17 @@
         }
 
         // O iframe não avisa quando a página dá 404 ou a rede cai: o load
-        // dispara do mesmo jeito. Por isso o painel confere a aula antes.
+        // dispara do mesmo jeito. Por isso o painel confere a página antes.
+        // Devolve o motivo da falha, ou "" se a página responde.
+        async function conferirPagina(caminho, nome) {
+            try {
+                const resposta = await fetch(caminho, { method: "HEAD", cache: "no-store" });
+                return resposta.ok ? "" : `${nome} não foi encontrada (erro ${resposta.status}).`;
+            } catch {
+                return "Sem conexão com o site. Confira a internet e tente de novo.";
+            }
+        }
+
         async function carregarAula(caminhoArquivo, elementoMenu, numero) {
             esconderTodasAsTelas();
             atualizarMenuAtivo(elementoMenu);
@@ -1560,13 +1585,7 @@
             nomearAba(nomeDaAula(numero));
             const minhaTroca = trocaDeTela;
             aulaCarregando = true;
-            let motivo = "";
-            try {
-                const resposta = await fetch(caminhoArquivo, { method: "HEAD", cache: "no-store" });
-                if (!resposta.ok) motivo = `A página da aula não foi encontrada (erro ${resposta.status}).`;
-            } catch {
-                motivo = "Sem conexão com o site. Confira a internet e tente de novo.";
-            }
+            const motivo = await conferirPagina(caminhoArquivo, "A página da aula");
             if (minhaTroca !== trocaDeTela) return;
             aulaCarregando = false;
             if (motivo) {
@@ -1579,14 +1598,28 @@
         // Sem caminho (aula que não existe na grade), não há o que tentar de novo:
         // o foco vai para "Voltar ao painel".
         function exibirErroDaAula(motivo, caminhoArquivo, elementoMenu, numero) {
-            esconderTodasAsTelas();
-            document.getElementById("erroAulaMotivo").textContent = motivo;
-            const tentar = document.getElementById("erroAulaTentar");
-            tentar.hidden = !caminhoArquivo;
-            tentar.onclick = caminhoArquivo ? () => carregarAula(caminhoArquivo, elementoMenu, numero) : null;
-            document.getElementById("erroAulaView").style.display = "flex";
+            const tentar = caminhoArquivo ? () => carregarAula(caminhoArquivo, elementoMenu, numero) : null;
+            exibirErro("Aula indisponível", "Não foi possível abrir a aula", motivo, tentar);
             nomearAba(numero ? `Aula ${numero} não abriu` : "Aula não encontrada");
-            (caminhoArquivo ? tentar : document.getElementById("erroAulaVoltar")).focus();
+        }
+
+        // O catálogo e cada projeto usam a mesma tela de erro das aulas.
+        function exibirErroDosProjetos(titulo, motivo, nomeDaAba, tentar) {
+            exibirErro("Projetos indisponíveis", titulo, motivo, tentar);
+            document.getElementById("menu-projetos")?.classList.add("ativo");
+            nomearAba(nomeDaAba);
+        }
+
+        function exibirErro(selo, titulo, motivo, tentar) {
+            esconderTodasAsTelas();
+            document.getElementById("erroAulaSelo").textContent = selo;
+            document.getElementById("erroAulaTitulo").textContent = titulo;
+            document.getElementById("erroAulaMotivo").textContent = motivo;
+            const botao = document.getElementById("erroAulaTentar");
+            botao.hidden = !tentar;
+            botao.onclick = tentar;
+            document.getElementById("erroAulaView").style.display = "flex";
+            (tentar ? botao : document.getElementById("erroAulaVoltar")).focus();
         }
 
         function exibirTelaEmConstrucao(numero, titulo, elementoMenu) {
