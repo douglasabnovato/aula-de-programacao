@@ -58,7 +58,7 @@ Projeto prático para experimentos o conteúdo dos fundamentos do css.
 </h3> 
 
 <h1 align="center">
-    <img alt="Um site para uma agência de turismo" title="#FlexTurismos" src="./.github/flexturismos-mode-desktop-1.jpg" />
+    <img alt="FlexTurismos no computador: o menu Quem Somos, Serviços e Planos, o título com o botão Saiba Mais! e a ilustração de viagem" title="#FlexTurismos" src="./.github/flexturismos-mode-desktop-1.jpg" />
 </h1>
 
 #### 💻 Sobre o projeto
@@ -81,11 +81,11 @@ Projeto prático para experimentos o conteúdo dos fundamentos do css.
 - ajustado alguns detalhes na media query na dimensão 992px
 - Construindo a aplicação em versões.
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">  
-  <img alt="Um site para uma agência de turismo" title="#FlexTurismos" src="./.github/flexturismos-mode-mobile-1.PNG" height="400px"> 
-  <img alt="Um site para uma agência de turismo" title="#FlexTurismos" src="./.github/flexturismos-mode-mobile-2.PNG" height="400px"> 
-  <img alt="Um site para uma agência de turismo" title="#FlexTurismos" src="./.github/flexturismos-mode-mobile-4.PNG" height="400px">
-  <img alt="Um site para uma agência de turismo" title="#FlexTurismos" src="./.github/flexturismos-mode-mobile-5.PNG" height="400px">
-  <img alt="Um site para uma agência de turismo" title="#FlexTurismos" src="./.github/flexturismos-mode-mobile-3.PNG" height="400px">
+  <img alt="FlexTurismos no celular: o menu no topo, a ilustração de viagem e o começo do título" title="#FlexTurismos" src="./.github/flexturismos-mode-mobile-1.PNG" height="400px"> 
+  <img alt="FlexTurismos no celular: o título, o botão Saiba Mais! e a seção Quem somos" title="#FlexTurismos" src="./.github/flexturismos-mode-mobile-2.PNG" height="400px"> 
+  <img alt="FlexTurismos no celular: a seção Planos, com os cartões um embaixo do outro" title="#FlexTurismos" src="./.github/flexturismos-mode-mobile-4.PNG" height="400px">
+  <img alt="FlexTurismos no celular: os dois últimos planos e o rodapé" title="#FlexTurismos" src="./.github/flexturismos-mode-mobile-5.PNG" height="400px">
+  <img alt="FlexTurismos no celular: a seção Serviços, com hospedagens, pacotes de viagens e roteiros personalizados" title="#FlexTurismos" src="./.github/flexturismos-mode-mobile-3.PNG" height="400px">
 </p>
 
 #### Versão 1 - Flex Turismos
@@ -102,9 +102,9 @@ h1{ font-size: 1.2rem; }
 ````
 - Construindo a aplicação em versões.
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">  
-  <img alt="Um site para uma agência de turismo" title="#FlexTurismos" src="./.github/flexturismos-mode-desktop-1.jpg" width="400px"> 
-  <img alt="Um site para uma agência de turismo" title="#FlexTurismos" src="./.github/flexturismos-mode-desktop-2.jpg" width="400px"> 
-  <img alt="Um site para uma agência de turismo" title="#FlexTurismos" src="./.github/flexturismos-mode-desktop-3.jpg" width="400px">
+  <img alt="FlexTurismos no computador: o menu Quem Somos, Serviços e Planos, o título com o botão Saiba Mais! e a ilustração de viagem" title="#FlexTurismos" src="./.github/flexturismos-mode-desktop-1.jpg" width="400px"> 
+  <img alt="FlexTurismos no computador: a seção Quem somos e os três serviços em fundo azul" title="#FlexTurismos" src="./.github/flexturismos-mode-desktop-2.jpg" width="400px"> 
+  <img alt="FlexTurismos no computador: os três cartões de planos lado a lado e o rodapé" title="#FlexTurismos" src="./.github/flexturismos-mode-desktop-3.jpg" width="400px">
 </p>
 
 #### 😯 Finalizado 
@@ -113,7 +113,7 @@ h1{ font-size: 1.2rem; }
 
 - Construindo a aplicação em versões.
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">  
-  <img alt="Um site para uma agência de turismo" title="#FlexTurismos" src="./.github/flexturismos-mode-desktop-1.jpg" width="400px">
+  <img alt="FlexTurismos no computador: o menu Quem Somos, Serviços e Planos, o título com o botão Saiba Mais! e a ilustração de viagem" title="#FlexTurismos" src="./.github/flexturismos-mode-desktop-1.jpg" width="400px">
 </p>
 
 #### 🧭 Adicionado
@@ -138,12 +138,12 @@ h1{ font-size: 1.2rem; }
 - Parte 4: estilização do css
 - Design modelo
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">  
-  <img alt="a página inicial do Instagram" title="#instagramLogin" src="./.github/home-instagram-modo-1.jpg" width="400px">
+  <img alt="Página de entrada original do Instagram: a imagem de dois celulares e o formulário de acesso" title="#instagramLogin" src="./.github/home-instagram-modo-1.jpg" width="400px">
 </p>
 - Resultado do projeto
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">  
-  <img alt="a página inicial do Instagram" title="#instagramLogin" src="./.github/home-instagram-modo-2.jpg" width="400px">
-  <img alt="a página inicial do Instagram" title="#instagramLogin" src="./.github/home-instagram-modo-3.jpg" height="400px">
+  <img alt="Página refeita no computador: a imagem de um celular e o quadro para continuar com a conta, com os botões das lojas de aplicativos" title="#instagramLogin" src="./.github/home-instagram-modo-2.jpg" width="400px">
+  <img alt="Página refeita no celular: o logotipo, o botão para continuar com a conta e os botões das lojas de aplicativos" title="#instagramLogin" src="./.github/home-instagram-modo-3.jpg" height="400px">
 </p>
 - Para isso, é recomendado o uso de CSS com Flexbox, uma das abordagens de posicionamento de elementos mais utilizadas quando se trata de responsividade.
 

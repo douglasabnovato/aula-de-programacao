@@ -3,7 +3,7 @@
 </h4>
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1 do projeto" title="#rocketseat-discover" src="./.github/tela-1.jpg" height="400px">
+  <img alt="Página do projeto com o menu de trilhas aberto na primeira trilha, mostrando seis assuntos" title="#rocketseat-discover" src="./.github/tela-1.jpg" height="400px">
 </p> 
 
 ## Projeto Fundamentos

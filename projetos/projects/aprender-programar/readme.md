@@ -2,7 +2,7 @@
 
 Este projeto é um blog minimalista e moderno, focado em oferecer conteúdo de programação de forma concisa e direta, ideal para desenvolvedores que buscam aprendizado rápido e eficiente.
 
-![Aprender Programar](./assets/imgs/tela.png)
+![Página do Aprender Programar no computador: os filtros por assunto e os cartões de artigos sobre HTML e CSS](./assets/imgs/tela.png)
 
 ---
 

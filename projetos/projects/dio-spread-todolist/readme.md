@@ -9,10 +9,10 @@ Projeto da prática de resolver problema com js.
 3. Quando o usuário selecionar o checkbox, o item correspondente deve ficar com o texto riscado. _(ex.: ~~tarefa completa~~. dica: você pode resolver isso facilmente com CSS)_
 4. Template Inspiração
 
-![Template de to-do list](./assets/template.png)
+![Modelo da lista de tarefas: o campo, o botão Adicionar e três tarefas, a primeira marcada e riscada](./assets/template.png)
 
 #### Solução da prática
 
 - Solução
 
-![Solução do to-do list](./.github/versao-todolist.jpg)
+![Lista de tarefas pronta: o campo, o botão Adicionar e duas tarefas, a primeira marcada e riscada](./.github/versao-todolist.jpg)

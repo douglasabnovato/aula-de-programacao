@@ -23,6 +23,16 @@ const EXCECOES = {
   '/projetos/projects/mini-kanban/index.html': ['.brand h1 > span'],
 };
 
+// Os tipos com cor própria na pokedex, e dois sem
+const TIPOS = ['steel', 'fire', 'grass', 'electric', 'ice', 'ground', 'rock', 'fairy', 'poison', 'bug', 'dragon', 'psychic', 'flying', 'fighting', 'normal', 'water', 'ghost', 'dark'];
+
+// Páginas que montam a lista depois do carregamento. Sem esperar por ela, o axe media a página
+// vazia ou, com o computador ocupado, a lista no meio da entrada animada, e o teste oscilava.
+const CHEGA_DEPOIS = {
+  '/projetos/projects/meu-predio/index.html': '#directory .card', // 1 s depois, por setTimeout
+  '/projetos/projects/pokedex/index.html': '[data-js="pokedex"] .card', // quando a PokéAPI responde
+};
+
 test('o catálogo tem os 59 projetos', () => {
   test.skip(!temProjetos, 'a pasta projetos/ não veio neste checkout');
   expect(lista).toHaveLength(59);
@@ -43,6 +53,11 @@ for (const pagina of paginas) {
   test(`acessibilidade da entrada: ${pagina}`, async ({ page }) => {
     test.skip(!temProjetos, 'a pasta projetos/ não veio neste checkout');
     await semMidiaDeFora(page);
+    // A PokéAPI responde aqui mesmo: o teste não depende dos 150 pedidos à internet
+    await page.route('https://pokeapi.co/**', (rota) => {
+      const id = Number(rota.request().url().split('/').pop());
+      return rota.fulfill({ json: { id, name: `pokemon-${id}`, types: [{ type: { name: TIPOS[id % TIPOS.length] } }] }, headers: { 'access-control-allow-origin': '*' } });
+    });
     for (const width of [375, 1280]) {
       await page.setViewportSize({ width, height: 812 });
       const resposta = await page.goto(pagina, { waitUntil: 'load' });
@@ -51,6 +66,7 @@ for (const pagina of paginas) {
       // Sem o charset na página, quem abre o arquivo do disco vê "programaÃ§Ã£o" (o GitHub Pages esconde o defeito)
       expect(await page.evaluate(() => document.querySelector('meta[charset], meta[http-equiv="Content-Type" i]')?.outerHTML ?? 'sem charset')).toMatch(/utf-8/i);
       expect(await page.locator('body').innerText()).not.toMatch(/[ÃÂ][\u0080-\u00BF]/);
+      if (CHEGA_DEPOIS[pagina]) await expect(page.locator(CHEGA_DEPOIS[pagina]).first()).toBeVisible();
       // Leva ao fim as entradas animadas: no meio delas, o axe mede um tom que ninguém lê
       await page.waitForTimeout(300);
       await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });

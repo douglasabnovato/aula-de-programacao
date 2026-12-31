@@ -9,4 +9,4 @@ Desafio de Projeto para desenvolver um estacionamento com typescript.
 - [x] design do input info 
 - [x] design da tabela
 
-![tela](./assets/tela.jpg)
+![Estacionamento: os campos nome e placa do veículo, o botão Cadastrar e a tabela com nome, placa, entrada e ação de excluir](./assets/tela.jpg)

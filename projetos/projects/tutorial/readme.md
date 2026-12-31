@@ -3,7 +3,7 @@
 </h4>
 
 <h1 align="center">
-    <img alt="Blog" title="#Blog" src="./.github/desktop-2.jpg" />
+    <img alt="Blog no computador, versão final: o menu Tutorial, a inscrição na newsletter e os cartões de artigos com fotos" title="#Blog" src="./.github/desktop-2.jpg" />
 </h1>
 
 ## 💻 Sobre o projeto
@@ -24,13 +24,13 @@ Site institucional para reunir conteúdos próprios — projeto em construção,
 
 **Desktop:**
 <p align="center">
-    <img alt="Blog — Desktop 1" title="#Blog" src="./.github/desktop-2.jpg" width="400px"/>
-    <img alt="Blog — Desktop 2" title="#Blog" src="./.github/desktop-1.jpg" width="400px"/>
+    <img alt="Blog no computador, versão final: o menu Tutorial, a inscrição na newsletter e os cartões de artigos com fotos" title="#Blog" src="./.github/desktop-2.jpg" width="400px"/>
+    <img alt="Blog no computador, versão anterior: o menu StartSe, a inscrição na newsletter com ilustração e os cartões de artigos" title="#Blog" src="./.github/desktop-1.jpg" width="400px"/>
 </p>
 
 **Mobile:**
 <p align="center">
-    <img alt="Blog — Mobile" title="#Blog" src="./.github/mobile-1.jpg" height="400px"/>
+    <img alt="Blog no celular: o fim dos artigos e o formulário Contact Us, com nome, sobrenome, assunto e o botão de envio" title="#Blog" src="./.github/mobile-1.jpg" height="400px"/>
 </p>
 
 ## 💡 Inspirações para aperfeiçoamento

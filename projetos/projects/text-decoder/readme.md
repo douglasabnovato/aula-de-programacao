@@ -3,7 +3,7 @@
 </h4>
 
 <p align="center">
-  <img alt="Decodificador de texto — tela desktop" title="#text-decoder" src="./.github/decodificador-1-desktop.jpg" width="600px"> 
+  <img alt="Decodificador no computador, sem texto: o campo Digite seu texto, os botões Criptografar e Descriptografar e o quadro Nenhuma mensagem encontrada" title="#text-decoder" src="./.github/decodificador-1-desktop.jpg" width="600px"> 
 </p> 
 
 ## 💻 Sobre o projeto
@@ -28,24 +28,24 @@ Cada vogal é substituída por uma "chave" específica:
 
 **Tela 1 — Desktop:**
 <p align="center">
-  <img alt="Tela 1 desktop" title="#text-decoder" src="./.github/decodificador-1-desktop.jpg" width="600px"> 
+  <img alt="Decodificador no computador, sem texto: o campo Digite seu texto, os botões Criptografar e Descriptografar e o quadro Nenhuma mensagem encontrada" title="#text-decoder" src="./.github/decodificador-1-desktop.jpg" width="600px"> 
 </p> 
 
 **Tela 1 — Tablet e Mobile:**
 <p align="center">  
-  <img alt="Tela 1 tablet" title="#text-decoder" src="./.github/decodificador-1-tablet.jpg" width="400px"> 
-  <img alt="Tela 1 celular" title="#text-decoder" src="./.github/decodificador-1-celular.jpg" width="200px"> 
+  <img alt="Decodificador no tablet, sem texto: o campo, os botões lado a lado e o quadro Nenhuma mensagem encontrada embaixo" title="#text-decoder" src="./.github/decodificador-1-tablet.jpg" width="400px"> 
+  <img alt="Decodificador no celular, sem texto: o campo, os botões um embaixo do outro e o quadro Nenhuma mensagem encontrada" title="#text-decoder" src="./.github/decodificador-1-celular.jpg" width="200px"> 
 </p> 
 
 **Tela 2 — Desktop:**
 <p align="center">
-  <img alt="Tela 2 desktop" title="#text-decoder" src="./.github/decodificador-2-desktop.jpg" width="600px">  
+  <img alt="Decodificador no computador, com texto: a mensagem à esquerda e o resultado à direita, com o botão Copiar" title="#text-decoder" src="./.github/decodificador-2-desktop.jpg" width="600px">  
 </p> 
 
 **Tela 2 — Tablet e Mobile:**
 <p align="center">  
-  <img alt="Tela 2 tablet" title="#text-decoder" src="./.github/decodificador-2-tablet.jpg" width="400px"> 
-  <img alt="Tela 2 celular" title="#text-decoder" src="./.github/decodificador-2-celular.jpg" width="200px"> 
+  <img alt="Decodificador no tablet, com texto: a mensagem, os botões e o resultado embaixo, com o botão Copiar" title="#text-decoder" src="./.github/decodificador-2-tablet.jpg" width="400px"> 
+  <img alt="Decodificador no celular, com texto: a mensagem, os botões e o resultado em uma coluna, com o botão Copiar" title="#text-decoder" src="./.github/decodificador-2-celular.jpg" width="200px"> 
 </p> 
 
 ## 🌳 Gestão do projeto

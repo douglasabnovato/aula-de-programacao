@@ -3,7 +3,7 @@
 </h4>
 
 <p align="center">
-  <img alt="Tela do projeto" title="#pricing-table" src="./.github/tela-2.jpg">
+  <img alt="Versão 2 da tabela de preços: os planos Free, Básico e Profissional alinhados, com o Básico em destaque amarelo" title="#pricing-table" src="./.github/tela-2.jpg">
 </p>  
 
 ## 💻 Sobre o desafio
@@ -39,7 +39,7 @@ Página com uma tabela de preços/planos para apresentação de produto ou servi
 
 **Referência visual:**
 <p align="center">
-  <img alt="Template de referência" title="#pricing-table" src="./.github/Desktop.png" width="500px">
+  <img alt="Modelo de referência da tabela de preços: Conheça nossos planos, com Free a R$ 0, Básico a R$ 29 e Profissional a R$ 59" title="#pricing-table" src="./.github/Desktop.png" width="500px">
 </p>
 
 ## ✅ Requisitos do desafio
@@ -62,8 +62,8 @@ Página com uma tabela de preços/planos para apresentação de produto ou servi
 ## 🖥️ Telas
 
 <p align="center">
-  <img alt="Versão 1" title="#pricing-table" src="./.github/tela-1.jpg" width="400px">
-  <img alt="Versão 2" title="#pricing-table" src="./.github/tela-2.jpg" width="400px">
+  <img alt="Versão 1 da tabela de preços: os três planos lado a lado, ainda com o título do Básico e o do Profissional fora do lugar" title="#pricing-table" src="./.github/tela-1.jpg" width="400px">
+  <img alt="Versão 2 da tabela de preços: os planos Free, Básico e Profissional alinhados, com o Básico em destaque amarelo" title="#pricing-table" src="./.github/tela-2.jpg" width="400px">
 </p>  
 
 ## 📚 Fonte

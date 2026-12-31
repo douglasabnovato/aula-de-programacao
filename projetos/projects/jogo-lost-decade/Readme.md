@@ -8,7 +8,7 @@
 
 - Tela de login em reactjs
 - com validação de campos usando métodos do javascript
-- ![Resultado da Aplicação](./images/aplicacao-terminada.jpg)
+- ![Jogo em andamento: o herói e outro personagem em um campo verde cercado de arbustos e o placar Pessoas salvas: 2](./images/aplicacao-terminada.jpg)
 
 #### Código + Dependências
 

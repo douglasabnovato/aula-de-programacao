@@ -3,7 +3,7 @@
 </h4>
 
 <p align="center">
-  <img alt="Tela do projeto" title="#CadastrarCEP" src="./.github/tela-4.1.jpg">
+  <img alt="Cadastro com CEP preenchido: rua, bairro, cidade e estado em verde e os campos vazios em vermelho com o aviso de obrigatório" title="#CadastrarCEP" src="./.github/tela-4.1.jpg">
 </p> 
 
 ## 💻 Sobre o projeto
@@ -47,19 +47,19 @@ Aplicação em JavaScript, CSS e HTML que simula a etapa de cadastro de endereç
 
 **Etapa 3:**
 <p align="center">
-  <img alt="Etapa 3 — tela 1" title="#CadastrarCEP" src="./.github/tela-5.jpg" height="450px">
-  <img alt="Etapa 3 — tela 2" title="#CadastrarCEP" src="./.github/tela-4.1.jpg">
-  <img alt="Etapa 3 — tela 3" title="#CadastrarCEP" src="./.github/tela-3.jpg">
+  <img alt="Cadastro com CEP no celular: os campos em duas colunas e os botões Cadastrar e Limpar Formulário" title="#CadastrarCEP" src="./.github/tela-5.jpg" height="450px">
+  <img alt="Cadastro com CEP preenchido: rua, bairro, cidade e estado em verde e os campos vazios em vermelho com o aviso de obrigatório" title="#CadastrarCEP" src="./.github/tela-4.1.jpg">
+  <img alt="Cadastro enviado vazio: todos os campos em vermelho, com o aviso de campo obrigatório" title="#CadastrarCEP" src="./.github/tela-3.jpg">
 </p> 
 
 **Etapa 2:**
 <p align="center">
-  <img alt="Etapa 2" title="#CadastrarCEP" src="./.github/tela-2.jpg">
+  <img alt="Etapa 2: o cadastro na largura toda da página, com os campos vazios e os botões Cadastrar e Limpar Formulário" title="#CadastrarCEP" src="./.github/tela-2.jpg">
 </p> 
 
 **Etapa 1:**
 <p align="center">
-  <img alt="Etapa 1" title="#CadastrarCEP" src="./.github/tela-1.jpg">
+  <img alt="Etapa 1: o cadastro em um cartão sobre fundo verde, com o botão Cadastrar em verde e outro em vermelho" title="#CadastrarCEP" src="./.github/tela-1.jpg">
 </p> 
 
 ## 📋 Próximo passo

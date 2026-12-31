@@ -3,7 +3,7 @@
 </h4>
 
 <h1 align="center">
-    <img alt="game-mario" title="#game-mario" src="./.github/desktop-3.jpg" />
+    <img alt="Jogo em andamento no computador: o placar no topo, estrelas e moedas no ar, o cano verde e o personagem à esquerda" title="#game-mario" src="./.github/desktop-3.jpg" />
 </h1>
 
 - Projeto de um Game do Mário.
@@ -50,14 +50,14 @@
 - Desktop
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-    <img alt="game-mario" title="#game-mario" src="./.github/desktop-3.jpg" width="400px"/>
-    <img alt="game-mario" title="#game-mario" src="./.github/desktop-2.jpg" width="400px"/>
+    <img alt="Jogo em andamento no computador: o placar no topo, estrelas e moedas no ar, o cano verde e o personagem à esquerda" title="#game-mario" src="./.github/desktop-3.jpg" width="400px"/>
+    <img alt="Janela de início do jogo no computador: Pronto para um novo desafio?, o campo Jogador, o botão Iniciar jogo e a instrução das teclas" title="#game-mario" src="./.github/desktop-2.jpg" width="400px"/>
 </p>
 
 - Mobile
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-    <img alt="game-mario" title="#game-mario" src="./.github/mobile-1.jpg" height="400px"/>
+    <img alt="Jogo no celular: o personagem ao lado do cano verde, com o céu azul ao fundo" title="#game-mario" src="./.github/mobile-1.jpg" height="400px"/>
 </p>
 
 #### Inspirações para aperfeiçoamentos  
