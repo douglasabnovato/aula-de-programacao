@@ -65,6 +65,14 @@ body {
 }
 
 /* 4. Barra de Pesquisa */
+/* Aviso de dados inventados */
+.aviso-exemplo {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  text-align: center;
+  color: var(--text-main);
+}
+
 /* 1. Container */
 .search-container {
   position: relative;
@@ -148,7 +156,7 @@ body {
 /* 6. Grid de Diretório */
 .directory {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 30px;
   padding-bottom: 80px;
 }
