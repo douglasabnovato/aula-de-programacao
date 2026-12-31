@@ -19,7 +19,9 @@ async function aulaUmAtrasada(page, resposta) {
   await page.getByRole('button', { name: /aulas publicadas/ }).first().click();
   await page.getByRole('link', { name: /^Aula 1: / }).first().click();
   return async () => {
-    const chegou = page.waitForEvent(resposta === falha ? 'requestfailed' : 'requestfinished', (r) => r.method() === 'HEAD' && /aula-1-/.test(r.url()));
+    // O Chromium pode encerrar o HEAD simulado, sem corpo, com requestfailed mesmo depois da resposta: vale o que vier primeiro
+    const doHead = (r) => r.method() === 'HEAD' && /aula-1-/.test(r.url());
+    const chegou = Promise.race([page.waitForEvent('requestfinished', doHead), page.waitForEvent('requestfailed', doHead)]);
     soltar();
     await chegou;
     await page.waitForTimeout(200);
