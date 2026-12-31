@@ -3,8 +3,8 @@
 </h4> 
 
 <h1 align="center">
-    <img alt="Tabela Periódica da Internet" title="#InternetPeriodicTable" src="./.github/tela-10.jpg" />
-    <img alt="Tabela Periódica da Internet" title="#InternetPeriodicTable" src="./.github/tela-14.jpg" />
+    <img alt="Tabela no tema escuro, com os sites em contorno colorido por categoria e a legenda embaixo" title="#InternetPeriodicTable" src="./.github/tela-10.jpg" />
+    <img alt="Tabela no tema claro, com as categorias Serious Work e Fun Stuff destacadas" title="#InternetPeriodicTable" src="./.github/tela-14.jpg" />
 </h1>
 
 ## 🚀 Descrição do Desafio
@@ -88,7 +88,7 @@ Esse roteiro é apenas um norte de opções para realizar o desafio, mas você e
 2. o clique para abertura do modal
 3. o efeito de seleção conforme o marcar/desmarcar na legenda
 4. o posicionamento da tabela ao clicar na legenda 
-<img alt="dificuldade" title="#dificuldade" src="./.github/dificuldade.jpeg" width="400px">
+<img alt="Modelo da tabela com marcações em vermelho sobre as medidas e a legenda, os pontos difíceis do projeto" title="#dificuldade" src="./.github/dificuldade.jpeg" width="400px">
 
 #### Aprendizado
 
@@ -99,13 +99,13 @@ Esse roteiro é apenas um norte de opções para realizar o desafio, mas você e
 ## 🛠 Versão Final
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Tabela Periódica da Internet" title="#InternetPeriodicTable" src="./.github/tela-10.jpg" width="400px"> 
-  <img alt="Tabela Periódica da Internet" title="#InternetPeriodicTable" src="./.github/tela-11.jpg" width="400px">
-  <img alt="Tabela Periódica da Internet" title="#InternetPeriodicTable" src="./.github/tela-12.jpg" width="400px">
-  <img alt="Tabela Periódica da Internet" title="#InternetPeriodicTable" src="./.github/tela-13.jpg" width="400px"> 
-  <img alt="Tabela Periódica da Internet" title="#InternetPeriodicTable" src="./.github/tela-14.jpg" width="400px">
-  <img alt="Tabela Periódica da Internet" title="#InternetPeriodicTable" src="./.github/tela-15.jpg" height="400px">
-  <img alt="Tabela Periódica da Internet" title="#InternetPeriodicTable" src="./.github/tela-16.jpg" height="400px">
+  <img alt="Tabela no tema escuro, com os sites em contorno colorido por categoria e a legenda embaixo" title="#InternetPeriodicTable" src="./.github/tela-10.jpg" width="400px"> 
+  <img alt="Tabela no tema escuro com o quadro Dog Gifs destacado" title="#InternetPeriodicTable" src="./.github/tela-11.jpg" width="400px">
+  <img alt="Janela aberta sobre a tabela, com a descrição do site Notion" title="#InternetPeriodicTable" src="./.github/tela-12.jpg" width="400px">
+  <img alt="Tabela no tema escuro, com as categorias Social Media e Personal Development destacadas" title="#InternetPeriodicTable" src="./.github/tela-13.jpg" width="400px"> 
+  <img alt="Tabela no tema claro, com as categorias Serious Work e Fun Stuff destacadas" title="#InternetPeriodicTable" src="./.github/tela-14.jpg" width="400px">
+  <img alt="Tabela no celular, tema escuro: os quadros que rolam para o lado e a legenda em uma coluna, com Social Media destacada" title="#InternetPeriodicTable" src="./.github/tela-15.jpg" height="400px">
+  <img alt="Tabela no celular, tema claro: os últimos quadros e a legenda, com Social Media e Personal Development destacadas" title="#InternetPeriodicTable" src="./.github/tela-16.jpg" height="400px">
 </p>
 
 [git]: https://git-scm.com/doc

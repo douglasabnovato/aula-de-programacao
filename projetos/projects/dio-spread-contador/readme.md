@@ -12,4 +12,4 @@ Projeto da prática de resolver problema com js.
 
 - Solução
 
-![Solução do contador](./.github/versao-contador.jpg)
+![Contador: o texto Status do Nosso contador e o número 0 entre os botões de menos e mais](./.github/versao-contador.jpg)

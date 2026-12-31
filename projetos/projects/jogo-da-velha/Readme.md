@@ -7,7 +7,7 @@
 ### O que é a aplicação
 
 - Aplicação do jogo da velha construido com código puro.
-- ![Resultado da Aplicação](./images/aplicacao-terminada.jpg)
+- ![Jogo da Velha terminado: o X venceu na primeira linha do tabuleiro](./images/aplicacao-terminada.jpg)
 
 #### Tecnologias/ Ferramentas/ Bibliotecas
 

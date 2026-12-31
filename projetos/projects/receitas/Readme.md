@@ -3,7 +3,7 @@
 </h4>
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1 do projeto" title="#receita" src="./.github/tela-1.jpg">
+  <img alt="Página da receita pronta no navegador: o título, a foto dos waffles e a lista de ingredientes" title="#receita" src="./.github/tela-1.jpg">
 </p>  
 
 ### 💻 Sobre o desafio
@@ -66,7 +66,7 @@ Ao finalizar o desafio você vai ter um resultado parecido com o da imagem abaix
 Lembrando que as imagens e textos abaixo são ilustrativos e você pode adicionar seu próprio conteúdo conforme as instruções acima.
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1 do projeto" title="#receita" src="./.github/receita-html.png" width="400px">
+  <img alt="Receita Waffle Clássico só com HTML: a foto, os ingredientes, o modo de preparo e as informações adicionais" title="#receita" src="./.github/receita-html.png" width="400px">
 </p>  
 
 Bora lá?
@@ -131,7 +131,7 @@ Ao finalizar o desafio você vai ter um resultado parecido com o da imagem abaix
 Os estilos usados nesse desafio são bem simples, e lembrando que as imagens e textos abaixo são ilustrativos e você pode adicionar seu próprio CSS como preferir.
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1 do projeto" title="#receita" src="./.github/receita-html-2.png" width="400px">
+  <img alt="Receita Waffle Clássico com CSS: o cartão branco centralizado, com a foto larga e as seções da receita" title="#receita" src="./.github/receita-html-2.png" width="400px">
 </p>  
 
 ##### 🎨 Importando styles.css
@@ -303,7 +303,7 @@ Após concluí-los, adicionar esses códigos ao seu Github é uma boa forma de d
 - Desktop
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1 do projeto" title="#receita" src="./.github/tela-1.jpg" width="400px">
+  <img alt="Página da receita pronta no navegador: o título, a foto dos waffles e a lista de ingredientes" title="#receita" src="./.github/tela-1.jpg" width="400px">
 </p>
 
 Feito com ❤️ por Douglas A B Novato. 👋🏽 [Entre em contato!](https://www.linkedin.com/in/douglasabnovato/)

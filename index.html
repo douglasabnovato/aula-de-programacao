@@ -1071,6 +1071,7 @@
             renderizarModulosDaHome();
             ligarAtalhosDeSaida();
             ligarPonteComOCatalogo();
+            ligarRastroAoQuadro();
             abrirDoEndereco();
         });
 
@@ -1164,6 +1165,20 @@
         function marcarNoHistorico(rotulo) {
             if (location.hash === "#" + rotulo) return;
             history.pushState({ tela: rotulo }, "", "#" + rotulo);
+        }
+
+        // A aba, o histórico e o leitor de tela dizem qual tela está aberta (#70). Sem
+        // nome, volta o título do Início. Chamar depois de marcarNoHistorico: antes, o
+        // nome novo iria para a entrada da tela anterior.
+        const tituloDoInicio = document.title;
+
+        function nomearAba(nome) {
+            document.title = nome ? `${nome} | Aula de Programação` : tituloDoInicio;
+        }
+
+        function nomeDaAula(numero) {
+            const aula = gradeCurricular.flatMap(m => m.aulas).find(a => a.numero === numero);
+            return aula ? `Aula ${numero}: ${aula.titulo}` : "Aula";
         }
 
         function renderizarSidebar() {
@@ -1310,6 +1325,7 @@
             if (e) e.preventDefault();
             esconderTodasAsTelas();
             document.getElementById("hubExperimentalView").style.display = "flex";
+            nomearAba("Aula Experimental");
             if (e) document.querySelector("main").focus();
         }
 
@@ -1340,6 +1356,7 @@
             });
 
             document.getElementById("playlistDetailView").style.display = "flex";
+            nomearAba(playlistAtualAtiva.titulo);
             // O botão usado some com a tela anterior: o foco vai para a área principal.
             document.querySelector("main").focus();
         }
@@ -1354,6 +1371,7 @@
             document.getElementById("playerAulaTitle").textContent = aula.titulo;
             document.getElementById("youtubeIframe").src = `https://www.youtube-nocookie.com/embed/${aula.youtubeId}?autoplay=1`;
             document.getElementById("playerView").style.display = "flex";
+            nomearAba(`Aula ${aula.numero}: ${aula.titulo} | ${playlistHackDev.titulo}`);
             document.querySelector("main").focus();
         }
 
@@ -1388,12 +1406,33 @@
         function abrirProjetos() {
             esconderTodasAsTelas();
             mostrarNoQuadro("projetos/index.html");
-            document.getElementById("rastroProjetos").classList.add("ativo");
-            document.getElementById("rastroSep").hidden = true;
-            document.getElementById("rastroAtual").textContent = "";
             document.getElementById("menu-projetos")?.classList.add("ativo");
             document.querySelectorAll(".aulas-sublist a").forEach((i) => i.classList.remove("ativo"));
             marcarNoHistorico("projetos");
+            mostrarNoRastro("");
+        }
+
+        // Sem título, o rastro e a aba mostram só "Projetos".
+        function mostrarNoRastro(titulo) {
+            document.getElementById("rastroProjetos").classList.add("ativo");
+            document.getElementById("rastroSep").hidden = !titulo;
+            document.getElementById("rastroAtual").textContent = titulo;
+            nomearAba(titulo ? `${titulo} | Projetos` : "Projetos");
+        }
+
+        // O Voltar e o Avançar entre o catálogo e um projeto só trocam a página do
+        // quadro: o rastro e a aba seguem a página que abriu.
+        const projetosAbertos = new Map();
+
+        function ligarRastroAoQuadro() {
+            const frame = document.getElementById("aulaFrame");
+            frame.addEventListener("load", () => {
+                if (!document.getElementById("rastroProjetos").classList.contains("ativo")) return;
+                let caminho;
+                try { caminho = frame.contentWindow.location.pathname; } catch { return; }
+                if (caminho === new URL("projetos/index.html", document.baseURI).pathname) mostrarNoRastro("");
+                else if (projetosAbertos.has(caminho)) mostrarNoRastro(projetosAbertos.get(caminho));
+            });
         }
 
         // O catálogo roda dentro do frame e pede ao painel para abrir o projeto.
@@ -1402,9 +1441,8 @@
             const frame = document.getElementById("aulaFrame");
             frame.style.display = "block";
             frame.src = `projetos/${url.replace(/^\.\//, "")}`;
-            document.getElementById("rastroProjetos").classList.add("ativo");
-            document.getElementById("rastroSep").hidden = false;
-            document.getElementById("rastroAtual").textContent = titulo;
+            projetosAbertos.set(new URL(frame.src).pathname, titulo);
+            mostrarNoRastro(titulo);
             document.getElementById("menu-projetos")?.classList.add("ativo");
         }
 
@@ -1425,6 +1463,7 @@
             document.querySelectorAll('.aulas-sublist a').forEach(item => item.classList.remove('ativo'));
             fecharSidebarMobile();
             if (location.hash) history.replaceState(null, "", location.pathname);
+            nomearAba();
         }
 
         // Filtra os links de aula do menu enquanto o aluno digita. Módulo com
@@ -1515,6 +1554,7 @@
             esconderTodasAsTelas();
             atualizarMenuAtivo(elementoMenu);
             marcarNoHistorico(numero ? `aula-${numero}` : "aula");
+            nomearAba(nomeDaAula(numero));
             const minhaTroca = trocaDeTela;
             let motivo = "";
             try {
@@ -1540,6 +1580,7 @@
             tentar.hidden = !caminhoArquivo;
             tentar.onclick = caminhoArquivo ? () => carregarAula(caminhoArquivo, elementoMenu, numero) : null;
             document.getElementById("erroAulaView").style.display = "flex";
+            nomearAba(numero ? `Aula ${numero} não abriu` : "Aula não encontrada");
             (caminhoArquivo ? tentar : document.getElementById("erroAulaVoltar")).focus();
         }
 
@@ -1549,6 +1590,7 @@
             document.getElementById('construcaoView').style.display = 'flex';
             atualizarMenuAtivo(elementoMenu);
             marcarNoHistorico(`aula-${numero}`);
+            nomearAba(`${nomeDaAula(numero)} (em construção)`);
         }
 
         function atualizarMenuAtivo(elementoMenu) {

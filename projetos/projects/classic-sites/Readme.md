@@ -3,7 +3,7 @@
 </h4> 
 
 <h1 align="center">
-    <img alt="Preview do projeto" title="#google-glass" src="./.github/google-glass-tela.jpg">
+    <img alt="Início do site Google Glass: o menu, o texto Saiba tudo sobre o Google Glass e a coluna Outras Notícias com um vídeo" title="#google-glass" src="./.github/google-glass-tela.jpg">
 </h1> 
 
 ## 💻🔖 Sobre o projeto
@@ -34,10 +34,10 @@ Branches usadas para guardar as versões do projeto:
 ## 🎨 Layout de referência
 
 <p align="center">
-  <img alt="Tela inicial" title="#google-glass" src="./_interface/01-index.jpg" width="400px">
-  <img alt="Especificações" title="#google-glass" src="./_interface/03-fotos.jpg" width="400px">
-  <img alt="Multimídia" title="#google-glass" src="./_interface/04-multimidia.jpg" width="400px">
-  <img alt="Fale conosco" title="#google-glass" src="./_interface/05-fale-conosco.jpg" width="400px">
+  <img alt="Página inicial completa do site Google Glass: o texto, a tabela de especificações, os vídeos e a coluna Outras Notícias" title="#google-glass" src="./_interface/01-index.jpg" width="400px">
+  <img alt="Página Fotos: a Galeria de Imagens do Google Glass com seis fotos, uma delas ampliada com legenda" title="#google-glass" src="./_interface/03-fotos.jpg" width="400px">
+  <img alt="Página Multimídia: Sons e Vídeos, com o vídeo dentro de uma TV antiga e o áudio em um rádio" title="#google-glass" src="./_interface/04-multimidia.jpg" width="400px">
+  <img alt="Página Fale Conosco: o Formulário de Contato com identificação, endereço, mensagem e pedido de compra" title="#google-glass" src="./_interface/05-fale-conosco.jpg" width="400px">
 </p>
 
 ## 🛠️ Ferramentas / Tecnologias
@@ -53,4 +53,4 @@ Exercício do curso [Curso em Vídeo — Gustavo Guanabara](https://www.youtube.
 
 ---
 
-Feito com ❤️ por <a href="https://www.linkedin.com/in/douglasabnovato/"><img src="https://img.shields.io/static/v1?label=Dev&message=douglasabnovato&color=7159c1&style=for-the-badge&logo=ghost"/></a>👋🏽
+Feito com ❤️ por <a href="https://www.linkedin.com/in/douglasabnovato/"><img alt="Dev: douglasabnovato" src="https://img.shields.io/static/v1?label=Dev&message=douglasabnovato&color=7159c1&style=for-the-badge&logo=ghost"/></a>👋🏽

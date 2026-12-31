@@ -41,13 +41,13 @@ Sidebar responsiva que alterna entre dois estados ao clique do usuário: **abert
 <p align="center">
   <img alt="Sidebar fechada" title="#sidebar" src="./.github/tela-desktop-3-close.jpg" width="400px">
   <img alt="Sidebar aberta" title="#sidebar" src="./.github/tela-desktop-3-open.jpg" width="400px">
-  <img alt="Versão anterior 2" title="#sidebar" src="./.github/tela-desktop-2.jpg" width="400px">
-  <img alt="Versão anterior 1" title="#sidebar" src="./.github/tela-desktop-1.jpg" width="400px">
+  <img alt="Versão 2: o menu lateral escuro aberto, com ícones, busca e o perfil no fim, e o título Home Content" title="#sidebar" src="./.github/tela-desktop-2.jpg" width="400px">
+  <img alt="Versão 1: o menu lateral escuro ainda sem estilo nos links" title="#sidebar" src="./.github/tela-desktop-1.jpg" width="400px">
 </p>
 
 <p align="center">
-  <img alt="Template de referência" title="#sidebar" src="./.github/sidebar-template.jpg" width="400px">
-  <img alt="Animação do toggle" title="#sidebar" src="./.github/animacao.gif" width="400px">
+  <img alt="Modelo de referência em um notebook: o menu lateral verde aberto e o título Dashboard" title="#sidebar" src="./.github/sidebar-template.jpg" width="400px">
+  <img alt="Animação do menu lateral verde, que abre e fecha ao lado do título Dashboard" title="#sidebar" src="./.github/animacao.gif" width="400px">
 </p>
 
 ## ✅ Tarefas concluídas

@@ -3,7 +3,7 @@
 </h4>
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1 do projeto" title="#html-challenge" src="./.github/tela-desktop-1.jpg">
+  <img alt="Blog Post no computador: o menu, o texto da Home, o glossário e o começo da lista de tarefas" title="#html-challenge" src="./.github/tela-desktop-1.jpg">
 </p>  
 
 ### 💻 Sobre o desafio
@@ -87,7 +87,7 @@ Lembre-se de dar um título para o documento usando a tag <title>: `<title>Gloss
 
 Ao finalizar o desafio você vai ter um resultado parecido com o da imagem abaixo. 
 
-![html glossário](./.github/html-glossario.png)
+![Desafio do glossário: Estrutura HTML, com a definição de DOCTYPE, html, head e body](./.github/html-glossario.png)
 
 Lembrando que as imagens e textos abaixo são ilustrativos e você pode adicionar seu próprio conteúdo conforme as instruções acima.
 
@@ -138,7 +138,7 @@ Lembre-se de dar um título para o documento usando a tag <title>: `<title>Conta
 
 Ao finalizar o desafio você vai ter um resultado parecido com o da imagem abaixo. 
 
-![html formulário contato](./.github/html-formulario-contato.png)
+![Desafio do formulário: Entre em contato, com assunto, nome, e-mail, mensagem e o botão Enviar](./.github/html-formulario-contato.png)
 
 Lembrando que as imagens e textos abaixo são ilustrativos e você pode adicionar seu próprio conteúdo conforme as instruções acima.
 
@@ -184,7 +184,7 @@ Lembre-se de dar um título para o documento usando a tag <title>: `<title>Conta
 
 Ao finalizar o desafio você vai ter um resultado parecido com o da imagem abaixo. 
 
-![html formulário contato](./.github/html-lista.png)
+![Desafio da lista: Minha lista de compras, com quatro itens e o primeiro marcado](./.github/html-lista.png)
 
 Lembrando que as imagens e textos abaixo são ilustrativos e você pode adicionar seu próprio conteúdo conforme as instruções acima.
  
@@ -266,7 +266,7 @@ Lembre-se de dar um título para o documento usando a tag <title>: `<title>Conta
 
 Ao finalizar o desafio você vai ter um resultado parecido com o da imagem abaixo. 
 
-![html formulário contato](./.github/html-quiz.png)
+![Desafio do quiz: Quiz sobre HTML, com quatro perguntas de quatro opções e o botão Enviar](./.github/html-quiz.png)
 
 Lembrando que as imagens e textos abaixo são ilustrativos e você pode adicionar seu próprio conteúdo conforme as instruções acima.
 
@@ -337,7 +337,7 @@ Então, bora codar! 👨‍💻👩‍💻
 
 Ao finalizar o desafio você vai ter um resultado parecido com o da imagem abaixo. 
 
-![html glossário](./.github/html-blog-post.png)
+![Desafio do post: My Blog, com o menu, uma foto de mesa de trabalho, o texto e os dados de autoria](./.github/html-blog-post.png)
 
 Lembrando que as imagens e textos abaixo são ilustrativos e você pode adicionar seu próprio conteúdo conforme as instruções acima.
 
@@ -354,9 +354,9 @@ Lembrando que as imagens e textos abaixo são ilustrativos e você pode adiciona
 - Desktop
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1 do projeto" title="#html-challenges" src="./.github/tela-desktop-1.jpg" width="400px">
-  <img alt="versão 1 do projeto" title="#html-challenges" src="./.github/tela-desktop-2.jpg" width="400px">
-  <img alt="versão 1 do projeto" title="#html-challenges" src="./.github/tela-desktop-3.jpg" width="400px">
+  <img alt="Blog Post no computador: o menu, o texto da Home, o glossário e o começo da lista de tarefas" title="#html-challenges" src="./.github/tela-desktop-1.jpg" width="400px">
+  <img alt="Post Setup 1 no computador: a foto de uma mesa de trabalho com legenda e o começo do texto" title="#html-challenges" src="./.github/tela-desktop-2.jpg" width="400px">
+  <img alt="Fim do post no computador: a foto de um teclado, o texto e o cartão de autoria" title="#html-challenges" src="./.github/tela-desktop-3.jpg" width="400px">
 </p> 
 
 Feito com ❤️ por Douglas A B Novato. 👋🏽 [Entre em contato!](https://www.linkedin.com/in/douglasabnovato/)

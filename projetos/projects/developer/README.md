@@ -3,7 +3,7 @@
 </h4>
 
 <p align="center">
-  <img alt="Tela do projeto" title="#developer" src="./.github/tela-5.jpg">
+  <img alt="Versão final no computador: o menu Developer, a chamada com a ilustração e os cartões de vídeo com fotos" title="#developer" src="./.github/tela-5.jpg">
 </p> 
 
 ## 💻 Sobre o projeto
@@ -47,8 +47,8 @@ Uma Masterclass da Rocketseat tratou desse tema com estratégias de **CSS Units*
 Design inicial, sem aplicação das técnicas de responsividade.
 
 <p align="center">
-  <img alt="Versão inicial 1" title="#developer" src="./.github/tela-3.jpg" width="400px">
-  <img alt="Versão inicial 2" title="#developer" src="./.github/tela-4.jpg" height="400px">
+  <img alt="Versão inicial no computador: o menu Rocketseat, a chamada com a ilustração e os cartões de vídeo em roxo" title="#developer" src="./.github/tela-3.jpg" width="400px">
+  <img alt="Versão inicial no celular: a página inteira reduzida, com os cartões de vídeo e o formulário de inscrição" title="#developer" src="./.github/tela-4.jpg" height="400px">
 </p> 
 
 ### 📏 CSS Units — unidades de medida
@@ -112,15 +112,15 @@ A tag `<picture>` permite que a imagem carregada varie conforme o tamanho da tel
 Design com as técnicas de responsividade aplicadas.
 
 <p align="center">
-  <img alt="Versão final 1" title="#developer" src="./.github/tela-5.jpg" width="400px">
-  <img alt="Versão final 2" title="#developer" src="./.github/tela-6.jpg" height="400px">
+  <img alt="Versão final no computador: o menu Developer, a chamada com a ilustração e os cartões de vídeo com fotos" title="#developer" src="./.github/tela-5.jpg" width="400px">
+  <img alt="Versão final no celular: o menu recolhido, a ilustração e a chamada em uma coluna" title="#developer" src="./.github/tela-6.jpg" height="400px">
 </p> 
 
 ## 🐛 Warning corrigido — GET 404
 
 <p align="center">
-  <img alt="Warning no console" title="#warning" src="./.github/warning-get-404.jpg" width="400px"> 
-  <img alt="Página de erro 404" title="#warning" src="./files/images/oops-404-error.jpg" width="400px"> 
+  <img alt="Página ao lado do console do navegador, com vários erros 404 em vermelho" title="#warning" src="./.github/warning-get-404.jpg" width="400px"> 
+  <img alt="Ilustração da página de erro: Oops! 404 e um robô amarelo quebrado" title="#warning" src="./files/images/oops-404-error.jpg" width="400px"> 
 </p> 
 
 ## 📚 Fonte

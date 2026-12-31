@@ -3,7 +3,7 @@
 </h4>
 
 <p align="center">
-  <img alt="Tela do projeto" title="#countdown" src="./.github/tela-desktop-1.jpg">
+  <img alt="Contagem regressiva em português: Pronto para lançar em, com dias, horas, minutos e segundos, o botão de inscrição e a ilustração de um foguete" title="#countdown" src="./.github/tela-desktop-1.jpg">
 </p>  
 
 ## 💻 Sobre o desafio
@@ -45,13 +45,13 @@ Página de **coming soon** para o lançamento de um site, produto ou serviço, c
 ## 🖥️ Telas — evolução do layout (Desktop)
 
 <p align="center">
-  <img alt="Versão 1" title="#countdown" src="./.github/tela-desktop-1.jpg" width="400px">
-  <img alt="Versão 2" title="#countdown" src="./.github/tela-desktop-2.jpg" width="400px">
-  <img alt="Versão 3" title="#countdown" src="./.github/tela-desktop-3.jpg" width="400px">
+  <img alt="Contagem regressiva em português: Pronto para lançar em, com dias, horas, minutos e segundos, o botão de inscrição e a ilustração de um foguete" title="#countdown" src="./.github/tela-desktop-1.jpg" width="400px">
+  <img alt="Janela Venha comigo aberta sobre a contagem, com os campos nome e e-mail e o botão Enviar" title="#countdown" src="./.github/tela-desktop-2.jpg" width="400px">
+  <img alt="Página roxa com o aviso no topo, depois do envio do formulário" title="#countdown" src="./.github/tela-desktop-3.jpg" width="400px">
 </p>
 
 <p align="center">
-  <img alt="Template de referência" title="#countdown" src="./.github/template-1.png" width="400px">
+  <img alt="Modelo de referência em um notebook: Ready to launch in, com a contagem 08:12:44:28 e o foguete" title="#countdown" src="./.github/template-1.png" width="400px">
 </p>
 
 ## 📋 Status do projeto

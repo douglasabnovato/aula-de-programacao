@@ -3,7 +3,7 @@
 </h4>
 
 <p align="center">
-  <img alt="Tela do projeto" title="#switcher" src="./.github/tela-1.jpg">
+  <img alt="Chave no tema escuro: o sol visível, o cabeçalho com letras brancas e o fundo escuro" title="#switcher" src="./.github/tela-1.jpg">
 </p>  
 
 ## 💻 Sobre o desafio
@@ -46,7 +46,7 @@ Página com um **theme switcher**: toggle que alterna entre tema dark e light, c
 ## 🖥️ Preview
 
 <p align="center">
-  <img alt="Animação do toggle" title="#switcher" src="./.github/preview.gif" width="500px">
+  <img alt="Animação da chave que alterna entre sol e lua" title="#switcher" src="./.github/preview.gif" width="500px">
 </p>
 
 ## 📋 Status do projeto
@@ -57,8 +57,8 @@ Página com um **theme switcher**: toggle que alterna entre tema dark e light, c
 ## 🖥️ Telas — evolução do layout
 
 <p align="center">
-  <img alt="Versão 1" title="#switcher" src="./.github/tela-1.jpg" width="400px">
-  <img alt="Versão 2" title="#switcher" src="./.github/tela-2.jpg" width="400px">
+  <img alt="Chave no tema escuro: o sol visível, o cabeçalho com letras brancas e o fundo escuro" title="#switcher" src="./.github/tela-1.jpg" width="400px">
+  <img alt="Chave no tema claro: a lua visível, o cabeçalho com letras laranja e o fundo claro" title="#switcher" src="./.github/tela-2.jpg" width="400px">
 </p>
 
 ## 📚 Fonte

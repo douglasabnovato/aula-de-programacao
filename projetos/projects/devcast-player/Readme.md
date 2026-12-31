@@ -3,7 +3,7 @@
 </h4> 
 
 <h1 align="center">
-    <img alt="Dev Cast" title="#DevCast" src="./.github/desktop-1.jpg" />
+    <img alt="Player DevCast no computador: um cartão com a capa, o título Ser dev em 2023, a barra de tempo e o volume" title="#DevCast" src="./.github/desktop-1.jpg" />
 </h1>
 
 ## 💻 Sobre o projeto
@@ -42,12 +42,12 @@
 
 **Web — v1.0:**
 <p align="center">
-  <img alt="Dev Cast desktop" title="#DevCast" src="./.github/desktop-1.jpg" width="400px">
+  <img alt="Player DevCast no computador: um cartão com a capa, o título Ser dev em 2023, a barra de tempo e o volume" title="#DevCast" src="./.github/desktop-1.jpg" width="400px">
 </p>  
 
 **Mobile — v1.0:**
 <p align="center">
-  <img alt="Dev Cast mobile" title="#DevCast" src="./.github/mobile-1.jpg" height="400px">
+  <img alt="Player DevCast no celular: o mesmo cartão com a capa, o botão de tocar, a barra de tempo e o volume" title="#DevCast" src="./.github/mobile-1.jpg" height="400px">
 </p>  
 
 ## 📋 Próximo passo

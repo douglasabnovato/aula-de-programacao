@@ -5,7 +5,7 @@
 ---
 <br>
 
-![Jogo da Memória](img/jogo-da-memoria.jpg)
+![Jogo da Memória com as doze cartas viradas: seis pares de logotipos de ferramentas de JavaScript](img/jogo-da-memoria.jpg)
 
 ### O que é a aplicação
 

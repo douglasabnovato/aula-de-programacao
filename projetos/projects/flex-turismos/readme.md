@@ -3,7 +3,7 @@
 </h3> 
 
 <h1 align="center">
-    <img alt="Site para uma agência de turismo" title="#FlexTurismos" src="./.github/mode-desktop-1.jpg" />
+    <img alt="FlexTurismos no computador: o menu Quem Somos, Serviços e Planos, o título com o botão Saiba Mais! e a ilustração de viagem" title="#FlexTurismos" src="./.github/mode-desktop-1.jpg" />
 </h1>
 
 ## 💻 Sobre o projeto
@@ -41,9 +41,9 @@ Com a base em 62.5%, cada `1rem` equivale a 10px — o que simplifica a convers�
 - `rem` — sempre relativo ao font-size base do documento (`html`)
 
 <p align="center">  
-  <img alt="Versão desktop 1" title="#FlexTurismos" src="./.github/mode-desktop-1.jpg" width="400px"> 
-  <img alt="Versão desktop 2" title="#FlexTurismos" src="./.github/mode-desktop-2.jpg" width="400px"> 
-  <img alt="Versão desktop 3" title="#FlexTurismos" src="./.github/mode-desktop-3.jpg" width="400px">
+  <img alt="FlexTurismos no computador: o menu Quem Somos, Serviços e Planos, o título com o botão Saiba Mais! e a ilustração de viagem" title="#FlexTurismos" src="./.github/mode-desktop-1.jpg" width="400px"> 
+  <img alt="FlexTurismos no computador: a seção Quem somos e os três serviços em fundo azul" title="#FlexTurismos" src="./.github/mode-desktop-2.jpg" width="400px"> 
+  <img alt="FlexTurismos no computador: os três cartões de planos lado a lado e o rodapé" title="#FlexTurismos" src="./.github/mode-desktop-3.jpg" width="400px">
 </p>
 
 ### Versão 2 — Flex Turismos Mobile
@@ -51,11 +51,11 @@ Com a base em 62.5%, cada `1rem` equivale a 10px — o que simplifica a convers�
 Ajustes na media query na dimensão 992px, refinando o comportamento mobile.
 
 <p align="center">  
-  <img alt="Mobile 1" title="#FlexTurismos" src="./.github/mode-mobile-1.PNG" height="400px"> 
-  <img alt="Mobile 2" title="#FlexTurismos" src="./.github/mode-mobile-2.PNG" height="400px"> 
-  <img alt="Mobile 3" title="#FlexTurismos" src="./.github/mode-mobile-4.PNG" height="400px">
-  <img alt="Mobile 4" title="#FlexTurismos" src="./.github/mode-mobile-5.PNG" height="400px">
-  <img alt="Mobile 5" title="#FlexTurismos" src="./.github/mode-mobile-3.PNG" height="400px">
+  <img alt="FlexTurismos no celular: o menu no topo, a ilustração de viagem e o começo do título" title="#FlexTurismos" src="./.github/mode-mobile-1.PNG" height="400px"> 
+  <img alt="FlexTurismos no celular: o título, o botão Saiba Mais! e a seção Quem somos" title="#FlexTurismos" src="./.github/mode-mobile-2.PNG" height="400px"> 
+  <img alt="FlexTurismos no celular: a seção Planos, com os cartões um embaixo do outro" title="#FlexTurismos" src="./.github/mode-mobile-4.PNG" height="400px">
+  <img alt="FlexTurismos no celular: os dois últimos planos e o rodapé" title="#FlexTurismos" src="./.github/mode-mobile-5.PNG" height="400px">
+  <img alt="FlexTurismos no celular: a seção Serviços, com hospedagens, pacotes de viagens e roteiros personalizados" title="#FlexTurismos" src="./.github/mode-mobile-3.PNG" height="400px">
 </p>
 
 ## 🧭 Hospedagem

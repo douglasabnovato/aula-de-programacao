@@ -3,7 +3,7 @@
 </h4>
 
 <p align="center">
-  <img alt="Tela do projeto" title="#pokedex" src="./.github/tela-1.jpg">
+  <img alt="Pokedex no computador: oito cartões, de Bulbasaur a Wartortle, com número, nome e tipo" title="#pokedex" src="./.github/tela-1.jpg">
 </p> 
 
 ## 💻 Sobre o projeto
@@ -40,8 +40,8 @@ Pokedex construída consumindo a [PokeAPI](https://pokeapi.co/docs/v2), exibindo
 ## 🖥️ Telas
 
 <p align="center">
-  <img alt="Tela 1" title="#pokedex" src="./.github/tela-1.jpg" width="400px">
-  <img alt="Tela 2" title="#pokedex" src="./.github/tela-2.jpg" height="400px">
+  <img alt="Pokedex no computador: oito cartões, de Bulbasaur a Wartortle, com número, nome e tipo" title="#pokedex" src="./.github/tela-1.jpg" width="400px">
+  <img alt="Pokedex no celular: os cartões de Bulbasaur e Ivysaur um embaixo do outro" title="#pokedex" src="./.github/tela-2.jpg" height="400px">
 </p> 
 
 ## 📋 Próximo passo
