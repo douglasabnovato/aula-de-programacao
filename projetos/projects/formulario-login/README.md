@@ -1,5 +1,5 @@
 <h1 align="center">
-    <img alt="FormulariodeLogin" title="#FormulariodeLogin" src="./assets/tela-1.jpg" />
+    <img alt="Formulário Entrar no Nexus, com e-mail, senha e o botão Acessar Foguete" title="#FormulariodeLogin" src="./assets/tela-1.jpg" />
 </h1>
 
 <h4 align="center"> 
@@ -42,7 +42,7 @@ Um formulário de login com design animado criado com js puro e css animation, c
 ### Web - v1.0
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="SignatureCardBlockGenerator" title="#SignatureCardBlockGenerator" src="./assets/tela-1.jpg" width="400px"> 
+  <img alt="Formulário Entrar no Nexus, com e-mail, senha e o botão Acessar Foguete" title="#FormulariodeLogin" src="./assets/tela-1.jpg" width="400px"> 
 </p>
 
 ## 🛠 Tecnologias
