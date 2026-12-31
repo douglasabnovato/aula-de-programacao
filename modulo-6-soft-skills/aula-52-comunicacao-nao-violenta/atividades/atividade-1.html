@@ -73,6 +73,8 @@
         }
 
         .voltar:hover { text-decoration: underline; }
+        /* Texto só para leitor de tela */
+        .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     </style>
 </head>
 
@@ -86,26 +88,26 @@
         é avaliação. E avaliação, ouvida como acusação, faz a pessoa se defender antes de escutar
         o resto da frase.</p></div>
 
-        <pre>✘ "Você nunca responde minhas mensagens."
-✔ "Mandei três mensagens na terça e na quarta e não tive retorno."
+        <pre><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Você nunca responde minhas mensagens."
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Mandei três mensagens na terça e na quarta e não tive retorno."
 
-✘ "Você entregou o código mal feito."
-✔ "O PR chegou sem testes e com dois console.log."
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Você entregou o código mal feito."
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "O PR chegou sem testes e com dois console.log."
 
-✘ "A equipe está desengajada."
-✔ "Nas últimas três dailies, quatro pessoas não falaram nada."</pre>
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "A equipe está desengajada."
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Nas últimas três dailies, quatro pessoas não falaram nada."</pre>
         <p>Repare no que sai: "nunca", "mal feito", "desengajada". São julgamentos que parecem fatos.</p>
 
         <h2>Sentimento: o teste do disfarce</h2>
         <p>Se a palavra descreve o que o <strong>outro fez</strong>, não é sentimento seu:</p>
-        <pre>✘ "Me senti ignorado."      → ignorado é o que você fez comigo
-✔ "Me senti frustrado."
+        <pre><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Me senti ignorado."      → ignorado é o que você fez comigo
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Me senti frustrado."
 
-✘ "Me senti manipulado."    → acusação
-✔ "Me senti desconfortável."
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Me senti manipulado."    → acusação
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Me senti desconfortável."
 
-✘ "Me senti desrespeitado." → julgamento sobre a conduta alheia
-✔ "Me senti tenso."</pre>
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Me senti desrespeitado." → julgamento sobre a conduta alheia
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Me senti tenso."</pre>
 
         <h2>Necessidade: o que estava em jogo para você</h2>
         <pre>previsibilidade · clareza · reconhecimento · autonomia
@@ -114,10 +116,10 @@ colaboração · descanso · confiança · aprendizado · segurança</pre>
         é pedido. "Preciso de previsibilidade para planejar" é.</p>
 
         <h2>Pedido: o teste do sim ou não</h2>
-        <pre>✘ "Seja mais colaborativo."          → não dá para aceitar nem recusar
-✘ "Me respeite mais."                → vago
-✔ "Você consegue avisar no canal quando for mexer no banco?"
-✔ "Podemos combinar de abrir o PR até quinta, para eu revisar na sexta?"</pre>
+        <pre><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Seja mais colaborativo."          → não dá para aceitar nem recusar
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Me respeite mais."                → vago
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Você consegue avisar no canal quando for mexer no banco?"
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Podemos combinar de abrir o PR até quinta, para eu revisar na sexta?"</pre>
 
         <h2>Os quatro passos, juntos</h2>
         <pre>"Nas últimas duas sprints, três tarefas entraram depois do planejamento

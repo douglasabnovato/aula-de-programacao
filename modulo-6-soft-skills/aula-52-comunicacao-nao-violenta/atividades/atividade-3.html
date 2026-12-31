@@ -73,6 +73,8 @@
         }
 
         .voltar:hover { text-decoration: underline; }
+        /* Texto só para leitor de tela */
+        .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     </style>
 </head>
 
@@ -114,16 +116,16 @@
    Onde: ___   Quando: ___</pre>
 
         <h2>Aberturas que fecham a porta</h2>
-        <pre>✘ "Precisamos conversar."            → gera medo antes do assunto
-✘ "Você tem um problema com prazo." → diagnóstico da pessoa
-✘ "Sem querer te criticar, mas..."  → o "mas" apaga o que veio antes
-✘ "Todo mundo está comentando..."   → esconde quem fala</pre>
+        <pre><span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Precisamos conversar."            → gera medo antes do assunto
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Você tem um problema com prazo." → diagnóstico da pessoa
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Sem querer te criticar, mas..."  → o "mas" apaga o que veio antes
+<span aria-hidden="true">✘</span><span class="so-leitor">Errado:</span> "Todo mundo está comentando..."   → esconde quem fala</pre>
 
         <h2>Aberturas que mantêm a porta aberta</h2>
-        <pre>✔ "Queria falar sobre os prazos das últimas duas entregas.
+        <pre><span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Queria falar sobre os prazos das últimas duas entregas.
    Tenho a minha leitura, mas quero ouvir a sua primeiro."
 
-✔ "Tem uma coisa que está me incomodando e prefiro falar
+<span aria-hidden="true">✔</span><span class="so-leitor">Certo:</span> "Tem uma coisa que está me incomodando e prefiro falar
    direto com você do que ficar remoendo. Posso?"</pre>
         <p>As duas nomeiam o assunto, não julgam a pessoa, e abrem espaço para a outra versão.</p>
 

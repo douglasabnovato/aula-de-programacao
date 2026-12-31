@@ -970,6 +970,8 @@
       .compare-table tr:hover td.hi {
         background: rgba(232, 255, 71, 0.07);
       }
+      /* Texto só para leitor de tela */
+      .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       .chk {
         color: var(--accent);
       }

@@ -33,7 +33,7 @@
         .valid { border-color: var(--success) !important; box-shadow: 0 0 10px rgba(158, 206, 106, 0.2); }
         .invalid { border-color: var(--danger) !important; }
 
-        .regex-hint { font-size: 0.7rem; color: #565f89; margin-top: 5px; }
+        .regex-hint { font-size: 0.7rem; color: #9aa5ce; margin-top: 5px; }
         
         .badge {
             display: inline-block; padding: 2px 8px; border-radius: 4px;
@@ -55,7 +55,7 @@
         </div>
 
         <div class="input-group">
-            <span class="badge" style="background: var(--danger); color: white;">MEDTREM</span>
+            <span class="badge" style="background: var(--danger); color: #1a1b26;">MEDTREM</span>
             <label>ID de Protocolo (Ex: MED-2026-X99):</label>
             <input type="text" id="protocolo" placeholder="MED-YYYY-A00" oninput="validar(this, /^MED-\d{4}-[A-Z]\d{2}$/)">
             <div class="regex-hint">Pattern: <code>/^MED-\d{4}-[A-Z]\d{2}$/</code></div>

@@ -71,7 +71,7 @@
 
       button {
         padding: 12px 24px;
-        background-color: #3498db;
+        background-color: #2471a3;
         border: none;
         color: white;
         border-radius: 6px;
@@ -81,14 +81,14 @@
       }
 
       button:hover {
-        background-color: #2980b9;
+        background-color: #1f618d;
       }
 
       #senhaAtual {
         font-family: monospace;
         font-size: 1.2rem;
         font-weight: bold;
-        color: #27ae60;
+        color: #1e8449;
         background: #f0fff4;
         padding: 5px 10px;
         border-radius: 4px;
@@ -108,7 +108,7 @@
         padding: 10px;
         background: #f8f9fa;
         border-radius: 6px;
-        border-left: 4px solid #3498db;
+        border-left: 4px solid #2471a3;
       }
 
       #historicoSenhas li span {
@@ -120,7 +120,7 @@
       .btn-copiar {
         padding: 5px 10px;
         font-size: 0.75rem;
-        background-color: #95a5a6;
+        background-color: #5f6b6d;
       }
 
       @media (max-width: 600px) {
@@ -170,7 +170,7 @@
 
       <aside>
         <h2>Histórico</h2>
-        <p style="font-size: 0.8rem; color: #7f8c8d">Últimas 5 geradas:</p>
+        <p style="font-size: 0.8rem; color: #5f6b6d">Últimas 5 geradas:</p>
         <ul id="historicoSenhas"></ul>
       </aside>
     </div>
@@ -245,10 +245,10 @@
             navigator.clipboard.writeText(senha);
             const originalText = btnCopiar.innerText;
             btnCopiar.innerText = "Copiado!";
-            btnCopiar.style.backgroundColor = "#27ae60";
+            btnCopiar.style.backgroundColor = "#1e8449";
             setTimeout(() => {
               btnCopiar.innerText = originalText;
-              btnCopiar.style.backgroundColor = "#95a5a6";
+              btnCopiar.style.backgroundColor = "#5f6b6d";
             }, 1000);
           });
 
