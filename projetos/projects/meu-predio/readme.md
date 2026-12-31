@@ -1,4 +1,4 @@
-# 🏢 Diretório Digital: Edifício Stella Central
+# 🏢 Diretório Digital: Edifício Exemplo
 
 > **Status do Projeto:** 🚀 Concluído & Funcional  
 > Uma solução moderna para localização de estabelecimentos comerciais, focada em UX e Design responsivo.
@@ -39,10 +39,10 @@ Este projeto transforma a sinalética física de um prédio comercial numa inter
  
 ## 🧠 Tomadas de Decisão de Engenharia e Arquitetura do Projeto
 
-Nesta seção, detalhamos os 10 pontos fundamentais que guiaram o desenvolvimento do **Diretório Stella Central**, focando em performance, UX e escalabilidade.
+Nesta seção, detalhamos os 10 pontos fundamentais que guiaram o desenvolvimento do **Diretório do Edifício Exemplo**, focando em performance, UX e escalabilidade.
 
 ### 1. 📂 Engenharia e Inserção de Dados
-* **Dados Reais:** Transcrição integral de todos os profissionais (advogados, dentistas, psicólogos, laboratórios) a partir das imagens do diretório físico.
+* **Dados de exemplo:** os profissionais, as empresas e as salas são inventados. A página avisa isso logo abaixo da busca.
 * **Mapeamento de Vacância:** Identificação estratégica de salas sem placa através da propriedade `vazia: true`, permitindo um tratamento diferenciado no sistema.
 * **Lógica de Ordenação:** O script organiza os andares do 12º para o 1º, deixando o "Intermediário" e "Garagem" por último, simulando a vista real de quem entra no prédio.
 * **Otimização de Performance:** Renderização via `.map().join('')`, garantindo que a lista gigante carregue de forma fluida e rápida.
@@ -51,7 +51,7 @@ Nesta seção, detalhamos os 10 pontos fundamentais que guiaram o desenvolviment
 * **Objetivo de Marketing:** Ao filtrar por "Salas Vazias", o sistema ignora categorias padrão e foca na captação de parceiros ("Venha ser parceiro").
 * **Filtro Inteligente:** Categorias como "Saúde" ou "Direito" escondem automaticamente salas vazias (`!e.vazia`), mantendo a lista limpa e profissional.
 * **Persistência de Preferências:** Uso de `localStorage` para salvar a escolha do tema (Claro/Escuro), evitando que o site "pisque" ao recarregar.
-* **Busca Nível Google:** Função de normalização **NFD** que ignora acentos e cedilhas, facilitando a localização de nomes como "Tânia".
+* **Busca Nível Google:** Função de normalização **NFD** que ignora acentos e cedilhas, facilitando a localização de nomes como "Cecília".
 
 ### 3. 🎨 Design System e UI "Senior"
 * **Semântica Visual:** Uso de bordas `dashed` (tracejadas) para salas vazias, uma convenção de design que sugere espaço disponível para ocupação.
