@@ -1150,7 +1150,7 @@
                 const emVideo = document.getElementById("playerView").style.display === "flex";
                 const emConstrucao = document.getElementById("construcaoView").style.display === "flex";
                 const emErro = document.getElementById("erroAulaView").style.display === "flex";
-                if (emAula || emVideo || emConstrucao || emErro) voltarHome();
+                if (emAula || emVideo || emConstrucao || emErro || aulaCarregando) voltarHome();
             });
 
             // Endereço com #aula-N ou #projetos (colado na barra ou vindo do
@@ -1377,9 +1377,12 @@
 
         // Muda a cada troca de tela: a aula que responde atrasada vê que o aluno já saiu (#67).
         let trocaDeTela = 0;
+        // Entre o clique e a resposta nenhuma tela aparece: o Esc precisa saber que há uma aula a caminho.
+        let aulaCarregando = false;
 
         function esconderTodasAsTelas() {
             trocaDeTela += 1;
+            aulaCarregando = false;
             document.getElementById("welcomeView").style.display = "none";
             document.getElementById("hubExperimentalView").style.display = "none";
             document.getElementById("playlistDetailView").style.display = "none";
@@ -1556,6 +1559,7 @@
             marcarNoHistorico(numero ? `aula-${numero}` : "aula");
             nomearAba(nomeDaAula(numero));
             const minhaTroca = trocaDeTela;
+            aulaCarregando = true;
             let motivo = "";
             try {
                 const resposta = await fetch(caminhoArquivo, { method: "HEAD", cache: "no-store" });
@@ -1564,6 +1568,7 @@
                 motivo = "Sem conexão com o site. Confira a internet e tente de novo.";
             }
             if (minhaTroca !== trocaDeTela) return;
+            aulaCarregando = false;
             if (motivo) {
                 exibirErroDaAula(motivo, caminhoArquivo, elementoMenu, numero);
                 return;

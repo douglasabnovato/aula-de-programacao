@@ -53,6 +53,17 @@ for (const [nome, resposta] of [['sucesso', certo], ['falha', falha]]) {
   });
 }
 
+test('Esc com a aula ainda carregando volta ao Início, e a resposta atrasada não abre a aula', async ({ page }) => {
+  const soltar = await aulaUmAtrasada(page, certo);
+  await expect(page).toHaveURL(/#aula-1$/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#welcomeView')).toBeVisible();
+  await soltar();
+  await expect(page.locator('#welcomeView')).toBeVisible();
+  await expect(page.locator('#aulaFrame')).toBeHidden();
+  await expect(page).not.toHaveURL(/#aula-1$/);
+});
+
 async function noCatalogo(page) {
   await expect(page).toHaveURL(/#projetos$/);
   await expect(page.locator('#aulaFrame')).toBeVisible();
