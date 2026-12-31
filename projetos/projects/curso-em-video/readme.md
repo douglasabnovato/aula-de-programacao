@@ -3,7 +3,7 @@
 </h4> 
 
 <h1 align="center">
-    <img alt="versão lts do projeto" title="#FundamentosdoJavascript" src="../.github/curso-em-video/verificador-idade.jpg">
+    <img alt="Calcular Tabuada: o número 3 e a tabuada de 3 x 1 a 3 x 10" title="#FundamentosdoJavascript" src="../sidebar-stack/.github/curso-em-video/calcular-tabuada.jpg">
 </h1>
 
 ### Instrução de execução
@@ -20,10 +20,9 @@
 ### Layout
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1.0 do projeto" title="#FundamentosdoJavascript" src="../.github/curso-em-video/calcular-tabuada.jpg" width="400px">
-  <img alt="versão 1.0 do projeto" title="#FundamentosdoJavascript" src="../.github/curso-em-video/hora-do-dia.jpg" width="400px">
-  <img alt="versão 1.0 do projeto" title="#FundamentosdoJavascript" src="../.github/curso-em-video/vamos-contar.jpg" width="400px">
-  <img alt="versão 1.0 do projeto" title="#FundamentosdoJavascript" src="../.github/curso-em-video/verificador-idade.jpg" width="400px">
+  <img alt="Calcular Tabuada: o número 3 e a tabuada de 3 x 1 a 3 x 10" title="#FundamentosdoJavascript" src="../sidebar-stack/.github/curso-em-video/calcular-tabuada.jpg" width="400px">
+  <img alt="Hora do dia: Agora são 11 horas, com uma foto do mar" title="#FundamentosdoJavascript" src="../sidebar-stack/.github/curso-em-video/hora-do-dia.jpg" width="400px">
+  <img alt="Vamos contar: de 2 a 24, de 3 em 3" title="#FundamentosdoJavascript" src="../sidebar-stack/.github/curso-em-video/vamos-contar.jpg" width="400px">
 </p> 
 
 Fonte: Instruções do Curso em Vídeo por Gustavo Guanabara.

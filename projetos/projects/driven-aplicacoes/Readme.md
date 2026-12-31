@@ -116,10 +116,7 @@ Criado um template Responsive Design para reunir em uma aplicação duas funcion
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
   <img alt="Um kanban de tarefas" title="#KanbanBoard" src="./.github/kanban-board-template-1.jpg" width="400px">
 </p>
-- O fluxo da aplicação é a seguinte:
-<p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Um kanban de tarefas" title="#KanbanBoard" src="./.github/challeng-3.gif" width="600px">
-</p>
+- O fluxo da aplicação é o seguinte: a tarefa entra em "À Fazer", passa por "Fazendo" e termina em "Feito".
 - Inspiração: Desafio da Driven em construir aplicações com os fundamentos de js, html e js em um espaço curto de tempo.
 
 ### 🛠 Construindo 
