@@ -1,5 +1,5 @@
 /**
- * DADOS DE EXEMPLO: nomes, atividades e salas são inventados
+ * DADOS DE EXEMPLO: nomes e atividades são inventados
  */
 const estabelecimentos = [
   // --- ANDAR INTERMEDIÁRIO / TÉRREO ---

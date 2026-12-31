@@ -42,7 +42,7 @@ Este projeto transforma a sinalética física de um prédio comercial numa inter
 Nesta seção, detalhamos os 10 pontos fundamentais que guiaram o desenvolvimento do **Diretório do Edifício Exemplo**, focando em performance, UX e escalabilidade.
 
 ### 1. 📂 Engenharia e Inserção de Dados
-* **Dados de exemplo:** os profissionais, as empresas e as salas são inventados. A página avisa isso logo abaixo da busca.
+* **Dados de exemplo:** os nomes dos profissionais e das empresas e as atividades são inventados. A página avisa isso logo abaixo da busca.
 * **Mapeamento de Vacância:** Identificação estratégica de salas sem placa através da propriedade `vazia: true`, permitindo um tratamento diferenciado no sistema.
 * **Lógica de Ordenação:** O script organiza os andares do 12º para o 1º, deixando o "Intermediário" e "Garagem" por último, simulando a vista real de quem entra no prédio.
 * **Otimização de Performance:** Renderização via `.map().join('')`, garantindo que a lista gigante carregue de forma fluida e rápida.
