@@ -161,7 +161,8 @@ test('colar #aula-N na barra com o site aberto abre a aula', async ({ page }) =>
   await expect(page.locator('#welcomeView')).toBeVisible();
   await page.evaluate(() => { location.hash = '#aula-12'; });
   await expect(page.locator('#aulaFrame')).toBeVisible();
-  await expect(page.locator('#aulaFrame')).toHaveAttribute('src', /modulo-2-frontend-moderno\/aula-12-props-comunicacao\/index\.html$/);
+  await expect.poll(() => page.locator('#aulaFrame').evaluate((q) => q.contentWindow.location.pathname))
+    .toMatch(/modulo-2-frontend-moderno\/aula-12-props-comunicacao\/index\.html$/);
   await expect(page).toHaveURL(/#aula-12$/);
 });
 
