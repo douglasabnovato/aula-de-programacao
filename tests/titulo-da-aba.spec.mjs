@@ -1,5 +1,6 @@
 /* O título da aba diz qual tela está aberta (#70) */
 import { expect, test } from '@playwright/test';
+import { servirDoGit } from './do-git.mjs';
 
 const INICIO = 'Aula de Programação | da ByteClass para o Aluno';
 const AULA_2 = 'Aula 2: Card de Perfil, HTML Semântico e Box Model | Aula de Programação';
@@ -49,7 +50,8 @@ test('o histórico guarda o nome de cada tela, sem trocar o da anterior', async 
   expect(entries.filter((e) => /#aula-/.test(e.url)).map((e) => e.title)).toEqual([AULA_2, AULA_5]);
 });
 
-test('os Projetos e o projeto aberto têm título próprio, também no Voltar e no Avançar', async ({ page }) => {
+test('os Projetos e o projeto aberto têm título próprio, também no Voltar e no Avançar', async ({ page, context }) => {
+  await servirDoGit(context); // a CI não baixa projetos/
   await page.route('**/projetos/projects/pokedex/index.html', (r) => r.fulfill({ contentType: 'text/html', body: '<h1>Pokedex</h1>' }));
   await page.goto('/#projetos');
   await expect(page).toHaveTitle('Projetos | Aula de Programação');
