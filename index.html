@@ -1029,7 +1029,7 @@
                 <p id="erroAulaMotivo">Confira a conexão e tente de novo.</p>
                 <div class="erro-aula__acoes">
                     <button type="button" id="erroAulaTentar" class="erro-aula__botao">Tentar de novo</button>
-                    <button type="button" id="erroAulaVoltar" class="erro-aula__botao erro-aula__botao--secundario" onclick="voltarHome()">Voltar ao painel</button>
+                    <button type="button" id="erroAulaVoltar" class="erro-aula__botao erro-aula__botao--secundario">Voltar ao painel</button>
                 </div>
             </div>
         </div>
@@ -1150,7 +1150,8 @@
                 const emVideo = document.getElementById("playerView").style.display === "flex";
                 const emConstrucao = document.getElementById("construcaoView").style.display === "flex";
                 const emErro = document.getElementById("erroAulaView").style.display === "flex";
-                if (emAula || emVideo || emConstrucao || emErro || aulaCarregando) voltarHome();
+                if (emErro) sairDoErro();
+                else if (emAula || emVideo || emConstrucao || aulaCarregando) voltarHome();
             });
 
             // Endereço com #aula-N ou #projetos (colado na barra ou vindo do
@@ -1417,7 +1418,7 @@
             const motivo = await conferirPagina("projetos/index.html", "A página dos Projetos");
             if (minhaTroca !== trocaDeTela) return;
             aulaCarregando = false;
-            if (motivo) exibirErroDosProjetos("Não foi possível abrir os Projetos", motivo, "Os Projetos não abriram", abrirProjetos);
+            if (motivo) exibirErroDosProjetos("Não foi possível abrir os Projetos", motivo, "Os Projetos não abriram", abrirProjetos, SAIDA_PAINEL);
             else mostrarNoQuadro("projetos/index.html");
         }
 
@@ -1452,7 +1453,9 @@
             const motivo = await conferirPagina(caminho, "A página do projeto");
             if (minhaTroca !== trocaDeTela) return;
             if (motivo) {
-                exibirErroDosProjetos("Não foi possível abrir o projeto", motivo, `${titulo || "O projeto"} não abriu`, () => abrirProjetoDoCatalogo(url, titulo));
+                // Entrada própria no histórico: o Voltar do navegador sai do erro para a lista.
+                if (history.state?.tela !== "erro-do-projeto") history.pushState({ tela: "erro-do-projeto" }, "", "#projetos");
+                exibirErroDosProjetos("Não foi possível abrir o projeto", motivo, `${titulo || "O projeto"} não abriu`, () => abrirProjetoDoCatalogo(url, titulo), SAIDA_PROJETOS);
                 return;
             }
             esconderTodasAsTelas();
@@ -1599,18 +1602,24 @@
         // o foco vai para "Voltar ao painel".
         function exibirErroDaAula(motivo, caminhoArquivo, elementoMenu, numero) {
             const tentar = caminhoArquivo ? () => carregarAula(caminhoArquivo, elementoMenu, numero) : null;
-            exibirErro("Aula indisponível", "Não foi possível abrir a aula", motivo, tentar);
+            exibirErro("Aula indisponível", "Não foi possível abrir a aula", motivo, tentar, SAIDA_PAINEL);
             nomearAba(numero ? `Aula ${numero} não abriu` : "Aula não encontrada");
         }
 
         // O catálogo e cada projeto usam a mesma tela de erro das aulas.
-        function exibirErroDosProjetos(titulo, motivo, nomeDaAba, tentar) {
-            exibirErro("Projetos indisponíveis", titulo, motivo, tentar);
+        function exibirErroDosProjetos(titulo, motivo, nomeDaAba, tentar, saida) {
+            exibirErro("Projetos indisponíveis", titulo, motivo, tentar, saida);
             document.getElementById("menu-projetos")?.classList.add("ativo");
             nomearAba(nomeDaAba);
         }
 
-        function exibirErro(selo, titulo, motivo, tentar) {
+        // Quem não conseguiu abrir um projeto quer escolher outro: o botão e o Esc voltam
+        // à lista. Nos outros erros, voltam ao painel.
+        const SAIDA_PAINEL = { texto: "Voltar ao painel", ir: () => voltarHome() };
+        const SAIDA_PROJETOS = { texto: "Voltar aos Projetos", ir: () => history.back() };
+        let sairDoErro = SAIDA_PAINEL.ir;
+
+        function exibirErro(selo, titulo, motivo, tentar, saida) {
             esconderTodasAsTelas();
             document.getElementById("erroAulaSelo").textContent = selo;
             document.getElementById("erroAulaTitulo").textContent = titulo;
@@ -1618,8 +1627,12 @@
             const botao = document.getElementById("erroAulaTentar");
             botao.hidden = !tentar;
             botao.onclick = tentar;
+            const voltar = document.getElementById("erroAulaVoltar");
+            voltar.textContent = saida.texto;
+            voltar.onclick = saida.ir;
+            sairDoErro = saida.ir;
             document.getElementById("erroAulaView").style.display = "flex";
-            (tentar ? botao : document.getElementById("erroAulaVoltar")).focus();
+            (tentar ? botao : voltar).focus();
         }
 
         function exibirTelaEmConstrucao(numero, titulo, elementoMenu) {
