@@ -1,4 +1,5 @@
 /* Voltar de um projeto para a lista: uma entrada só no histórico e a busca como estava */
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { servirDoGit } from './do-git.mjs';
 
@@ -97,4 +98,49 @@ test('o que a pessoa digita antes de a lista chegar já filtra', async ({ page }
   soltar();
   await expect(contador(page)).toHaveText(/^\d+ de \d+ projetos$/);
   await expect(quadro(page).locator('#campoBusca')).toHaveValue('pokedex');
+});
+
+test('a 320 px, "Limpar filtros" leva de uma busca sem resultado à lista inteira', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/#projetos');
+  const limpar = quadro(page).getByRole('button', { name: 'Limpar filtros' });
+  await expect(contador(page)).toHaveText(/^Conheça nossos/);
+  await expect(limpar).toBeHidden();
+  const altura = (await quadro(page).locator('#campoBusca').boundingBox()).y;
+  await quadro(page).getByRole('button', { name: /^APIs & Dados/ }).click();
+  await quadro(page).locator('#campoBusca').fill('xadrez quantico');
+  await expect(quadro(page).locator('.grade-vazia')).toHaveText('Nenhum projeto encontrado para xadrez quantico em APIs & Dados.');
+  await expect(limpar).toBeInViewport({ ratio: 1 });
+  expect((await quadro(page).locator('#campoBusca').boundingBox()).y).toBe(altura);
+  expect(await quadro(page).locator('html').evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+  const { violations } = await new AxeBuilder({ page }).include(['#aulaFrame', '.hub-content']).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+
+  await limpar.press('Enter');
+  await expect(contador(page)).toHaveText(/^Conheça nossos/);
+  await expect(contador(page)).toBeFocused();
+  await expect(quadro(page).locator('#campoBusca')).toHaveValue('');
+  await expect(quadro(page).getByRole('button', { name: /^Todos/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(limpar).toBeHidden();
+
+  // A limpeza também fica guardada
+  await page.reload();
+  await expect(contador(page)).toHaveText(/^Conheça nossos/);
+});
+
+test('com o armazenamento do navegador bloqueado, a lista abre e filtra sem erro', async ({ page }) => {
+  const erros = [];
+  page.on('pageerror', (e) => erros.push(e.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', { get() { throw new DOMException('bloqueado', 'SecurityError'); } });
+  });
+  await page.goto('/#projetos');
+  await expect(contador(page)).toHaveText(/^Conheça nossos/);
+  await quadro(page).locator('#campoBusca').fill('pokedex');
+  await expect(contador(page)).toHaveText(/^\d+ de \d+ projetos$/);
+  await pokedex(page).click();
+  await expect(quadro(page).locator('h1')).toHaveText('Pokedex');
+  await andar(page, -1);
+  await expect(contador(page)).toHaveText(/^Conheça nossos/);
+  expect(erros).toEqual([]);
 });

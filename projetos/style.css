@@ -76,6 +76,13 @@ body {
   margin-bottom: 18px;
 }
 
+.controle__linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px; /* "Limpar filtros" aparece sem empurrar a busca */
+}
+
 .controle__titulo {
   font-size: 1.05rem;
   font-weight: 700;
@@ -154,6 +161,10 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: color var(--transicao), border-color var(--transicao), background-color var(--transicao);
+}
+
+.filtro[hidden] {
+  display: none;
 }
 
 .filtro:hover {

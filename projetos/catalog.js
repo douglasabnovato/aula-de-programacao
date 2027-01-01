@@ -130,10 +130,12 @@ function renderizarGrade() {
   if (lista.length === 0) {
     grade.innerHTML = `<p class="grade-vazia">Nenhum projeto encontrado para <strong>${escapar(
       Hub.busca
-    )}</strong>.</p>`;
+    )}</strong>${Hub.filtro === TODOS ? "" : ` em ${escapar(Hub.filtro)}`}.</p>`;
   } else {
     grade.innerHTML = lista.map(montarCard).join("");
   }
+
+  document.getElementById("limparFiltros").hidden = Hub.filtro === TODOS && !Hub.busca.trim();
 
   const total = Hub.itens.length;
   contador.innerHTML =
@@ -201,6 +203,18 @@ function ligarEventos() {
     Hub.busca = campo.value;
     guardarFiltro();
     renderizarGrade();
+  });
+
+  // "Todos" só desmarca a tecnologia; este botão apaga também a busca. Ele some
+  // depois do clique, então o foco vai para a contagem.
+  document.getElementById("limparFiltros").addEventListener("click", () => {
+    campo.value = "";
+    Hub.busca = "";
+    Hub.filtro = TODOS;
+    guardarFiltro();
+    renderizarFiltros();
+    renderizarGrade();
+    document.getElementById("contador").focus();
   });
 
   document.addEventListener("keydown", (evento) => {
