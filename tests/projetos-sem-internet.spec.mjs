@@ -92,21 +92,19 @@ test('dois projetos clicados em seguida: fica o segundo, mesmo que o primeiro re
   const espera = new Promise((ok) => { soltar = ok; });
   await page.route('**/projetos/projects/*/index.html', async (rota) => {
     const nome = /projects\/([^/]+)/.exec(rota.request().url())[1];
-    if (nome === 'pokedex') await espera;
+    // O segundo também demora: enquanto isso, o quadro ainda mostra a lista
+    await (nome === 'pokedex' ? espera : new Promise((ok) => { setTimeout(ok, 300); }));
     await rota.fulfill({ contentType: 'text/html', body: `<h1>${nome}</h1>` });
   });
   await page.goto('/#projetos');
-  const lista = page.frameLocator('#aulaFrame').locator('.project-card');
   await page.frameLocator('#aulaFrame').getByRole('button', { name: 'Abrir Pokedex' }).click();
   const outro = page.frameLocator('#aulaFrame').locator('.project-card:not([data-slug="pokedex"])').first();
-  await expect(lista.first()).toBeVisible();
+  const segundo = await outro.getAttribute('data-slug');
   await outro.click();
-  await expect(quadro(page)).toBeVisible();
-  const aberto = await quadro(page).innerText();
-  expect(aberto).not.toBe('pokedex');
+  await expect(quadro(page)).toHaveText(segundo);
   soltar();
   await page.waitForTimeout(400);
-  await expect(quadro(page)).toHaveText(aberto);
+  await expect(quadro(page)).toHaveText(segundo);
 });
 
 test('depois do erro dos Projetos, o Esc volta ao Início, e o erro de uma aula fala da aula', async ({ page }) => {
