@@ -1077,7 +1077,7 @@
 
         // Lê o endereço (#68): "#projetos" abre o catálogo e "#aula-N", a aula.
         function abrirDoEndereco() {
-            if (location.hash === "#projetos") abrirProjetos();
+            if (location.hash === "#projetos") abrirProjetos(true);
             else abrirAulaDoEndereco();
         }
 
@@ -1157,7 +1157,9 @@
             // Endereço com #aula-N ou #projetos (colado na barra ou vindo do
             // histórico) abre a tela; qualquer outro volta ao painel.
             window.addEventListener("popstate", () => {
-                if (/^#(aula-\d+|projetos)$/.test(location.hash)) abrirDoEndereco();
+                const projeto = history.state?.tela === "projeto" && history.state;
+                if (projeto) abrirProjetoDoCatalogo(projeto.url, projeto.titulo);
+                else if (/^#(aula-\d+|projetos)$/.test(location.hash)) abrirDoEndereco();
                 else voltarHome();
             });
         }
@@ -1407,7 +1409,9 @@
         // Abre o catálogo de projetos no frame do painel. O rastro fica fora do
         // iframe de propósito: é ele que garante a volta, sem depender do
         // histórico do navegador, que a navegação interna do frame polui.
-        async function abrirProjetos() {
+        // Pelo endereço ou pelo Voltar (manter = true), a lista que já está no quadro fica
+        // como está: carregar de novo apagaria o que a pessoa acabou de digitar.
+        async function abrirProjetos(manter) {
             esconderTodasAsTelas();
             document.getElementById("menu-projetos")?.classList.add("ativo");
             document.querySelectorAll(".aulas-sublist a").forEach((i) => i.classList.remove("ativo"));
@@ -1419,7 +1423,14 @@
             if (minhaTroca !== trocaDeTela) return;
             aulaCarregando = false;
             if (motivo) exibirErroDosProjetos("Não foi possível abrir os Projetos", motivo, "Os Projetos não abriram", abrirProjetos, SAIDA_PAINEL);
+            else if (manter === true && listaNoQuadro()) document.getElementById("aulaFrame").style.display = "block";
             else mostrarNoQuadro("projetos/index.html");
+        }
+
+        function listaNoQuadro() {
+            try {
+                return document.getElementById("aulaFrame").contentWindow.location.pathname === new URL("projetos/index.html", document.baseURI).pathname;
+            } catch { return false; }
         }
 
         // Sem título, o rastro e a aba mostram só "Projetos".
@@ -1440,7 +1451,7 @@
                 if (!document.getElementById("rastroProjetos").classList.contains("ativo")) return;
                 let caminho;
                 try { caminho = frame.contentWindow.location.pathname; } catch { return; }
-                if (caminho === new URL("projetos/index.html", document.baseURI).pathname) mostrarNoRastro("");
+                if (listaNoQuadro()) mostrarNoRastro("");
                 else if (projetosAbertos.has(caminho)) mostrarNoRastro(projetosAbertos.get(caminho));
             });
         }
@@ -1452,17 +1463,26 @@
             const minhaTroca = (trocaDeTela += 1);
             const motivo = await conferirPagina(caminho, "A página do projeto");
             if (minhaTroca !== trocaDeTela) return;
+            // Entrada própria no histórico para o erro: o Voltar do navegador sai dele para a
+            // lista. Se o projeto abre depois, fica no lugar do erro, sem somar outra entrada.
+            const temEntrada = ["erro-do-projeto", "projeto"].includes(history.state?.tela);
             if (motivo) {
-                // Entrada própria no histórico: o Voltar do navegador sai do erro para a lista.
-                if (history.state?.tela !== "erro-do-projeto") history.pushState({ tela: "erro-do-projeto" }, "", "#projetos");
+                const estado = { tela: "erro-do-projeto" };
+                if (temEntrada) history.replaceState(estado, "", "#projetos");
+                else history.pushState(estado, "", "#projetos");
                 exibirErroDosProjetos("Não foi possível abrir o projeto", motivo, `${titulo || "O projeto"} não abriu`, () => abrirProjetoDoCatalogo(url, titulo), SAIDA_PROJETOS);
                 return;
             }
             esconderTodasAsTelas();
-            const frame = document.getElementById("aulaFrame");
-            frame.style.display = "block";
-            frame.src = caminho;
-            projetosAbertos.set(new URL(frame.src).pathname, titulo);
+            projetosAbertos.set(new URL(caminho, document.baseURI).pathname, titulo);
+            if (temEntrada) {
+                history.replaceState({ tela: "projeto", url, titulo }, "", "#projetos");
+                mostrarNoQuadro(caminho);
+            } else {
+                const frame = document.getElementById("aulaFrame");
+                frame.style.display = "block";
+                frame.src = caminho;
+            }
             mostrarNoRastro(titulo);
             document.getElementById("menu-projetos")?.classList.add("ativo");
         }

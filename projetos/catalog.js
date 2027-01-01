@@ -38,6 +38,29 @@ const Hub = {
   busca: "",
 };
 
+/* A busca e a tecnologia ficam guardadas na aba do navegador: quem abre um projeto
+   e volta encontra a lista como deixou. */
+const GUARDADO = "filtro-dos-projetos";
+
+function guardarFiltro() {
+  try {
+    sessionStorage.setItem(GUARDADO, JSON.stringify({ filtro: Hub.filtro, busca: Hub.busca }));
+  } catch (e) {
+    void e; // sem armazenamento, a lista só não lembra
+  }
+}
+
+function lembrarFiltro() {
+  try {
+    const { filtro, busca } = JSON.parse(sessionStorage.getItem(GUARDADO)) || {};
+    if (typeof filtro === "string") Hub.filtro = filtro;
+    if (typeof busca === "string") Hub.busca = busca;
+  } catch (e) {
+    void e;
+  }
+  document.getElementById("campoBusca").value = Hub.busca;
+}
+
 /* Neutraliza marcação antes de interpolar dado do catálogo em HTML. */
 function escapar(texto) {
   return String(texto ?? "").replace(
@@ -99,6 +122,7 @@ function filtrar() {
 
 /* Desenha a grade e atualiza o contador. */
 function renderizarGrade() {
+  if (Hub.itens.length === 0) return; // a lista ainda não chegou
   const grade = document.getElementById("main-grid");
   const contador = document.getElementById("contador");
   const lista = filtrar();
@@ -106,10 +130,12 @@ function renderizarGrade() {
   if (lista.length === 0) {
     grade.innerHTML = `<p class="grade-vazia">Nenhum projeto encontrado para <strong>${escapar(
       Hub.busca
-    )}</strong>.</p>`;
+    )}</strong>${Hub.filtro === TODOS ? "" : ` em ${escapar(Hub.filtro)}`}.</p>`;
   } else {
     grade.innerHTML = lista.map(montarCard).join("");
   }
+
+  document.getElementById("limparFiltros").hidden = Hub.filtro === TODOS && !Hub.busca.trim();
 
   const total = Hub.itens.length;
   contador.innerHTML =
@@ -162,6 +188,7 @@ function ligarEventos() {
     const pastilha = evento.target.closest("[data-filtro]");
     if (!pastilha) return;
     Hub.filtro = pastilha.dataset.filtro;
+    guardarFiltro();
     renderizarFiltros();
     renderizarGrade();
   });
@@ -174,7 +201,20 @@ function ligarEventos() {
   const campo = document.getElementById("campoBusca");
   campo.addEventListener("input", () => {
     Hub.busca = campo.value;
+    guardarFiltro();
     renderizarGrade();
+  });
+
+  // "Todos" só desmarca a tecnologia; este botão apaga também a busca. Ele some
+  // depois do clique, então o foco vai para a contagem.
+  document.getElementById("limparFiltros").addEventListener("click", () => {
+    campo.value = "";
+    Hub.busca = "";
+    Hub.filtro = TODOS;
+    guardarFiltro();
+    renderizarFiltros();
+    renderizarGrade();
+    document.getElementById("contador").focus();
   });
 
   document.addEventListener("keydown", (evento) => {
@@ -186,6 +226,7 @@ function ligarEventos() {
     if (evento.key === "Escape" && document.activeElement === campo) {
       campo.value = "";
       Hub.busca = "";
+      guardarFiltro();
       renderizarGrade();
       campo.blur();
     }
@@ -195,6 +236,10 @@ function ligarEventos() {
 /* Ponto de partida. */
 async function iniciar() {
   const grade = document.getElementById("main-grid");
+
+  // Antes da lista: o que a pessoa digita enquanto ela carrega já vale
+  lembrarFiltro();
+  ligarEventos();
 
   try {
     const resposta = await fetch(ARQUIVO);
@@ -208,9 +253,9 @@ async function iniciar() {
     return;
   }
 
+  if (!Hub.itens.some((p) => p.category === Hub.filtro)) Hub.filtro = TODOS;
   renderizarFiltros();
   renderizarGrade();
-  ligarEventos();
 }
 
 document.addEventListener("DOMContentLoaded", iniciar);

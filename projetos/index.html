@@ -28,7 +28,10 @@
   <body>
     <main class="hub-content">
       <div class="controle">
-        <h1 class="controle__titulo" id="contador">Carregando projetos…</h1>
+        <div class="controle__linha">
+          <h1 class="controle__titulo" id="contador" tabindex="-1">Carregando projetos…</h1>
+          <button type="button" class="filtro" id="limparFiltros" hidden>Limpar filtros</button>
+        </div>
 
         <div class="busca">
           <label for="campoBusca" class="sr-only" hidden>Buscar projeto</label>
